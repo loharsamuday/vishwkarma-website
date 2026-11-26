@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Settings - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Video Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link active">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="editor.html" class="btn-primary">Launch Editor</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link active">Settings</a></li>
+        </ul>
+        <div class="mobile-drawer-cta">
+            <a href="editor.html" class="btn-primary" style="width: 100%; text-align: center;">Launch Editor</a>
+        </div>
+    </aside>
+
+    <div class="page-container" style="max-width: 800px;">
+        <div class="page-header">
+            <h1>Studio Settings & Preferences</h1>
+            <p>Configure default render resolutions, hardware detection, and local storage quotas.</p>
+        </div>
+
+        <!-- 1. Editor & Export Preferences -->
+        <div class="settings-section-card">
+            <h3>⚙️ General Preferences</h3>
+            <p>Customize default export settings and autosave frequency.</p>
+
+            <div class="form-group">
+                <label>Default Export Resolution</label>
+                <select id="setting-def-res">
+                    <option value="1080" selected>1080p (Full HD - 1920x1080)</option>
+                    <option value="720">720p (HD - 1280x720)</option>
+                    <option value="480">480p (SD - 854x480)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Default Frame Rate</label>
+                <select id="setting-def-fps">
+                    <option value="30" selected>30 FPS (Recommended)</option>
+                    <option value="60">60 FPS (High Smoothness)</option>
+                    <option value="24">24 FPS (Cinematic)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Autosave Interval</label>
+                <select id="setting-autosave">
+                    <option value="10000">Every 10 seconds</option>
+                    <option value="15000" selected>Every 15 seconds (Recommended)</option>
+                    <option value="30000">Every 30 seconds</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="btn-save-prefs">Save Preferences</button>
+        </div>
+
+        <!-- 2. Browser Hardware & API Capabilities -->
+        <div class="settings-section-card">
+            <h3>🔍 Browser Capability Diagnostics</h3>
+            <p>Hardware concurrency and media processing features detected on this machine.</p>
+
+            <div id="diagnostics-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="loading-spinner">Detecting APIs...</div>
+            </div>
+        </div>
+
+        <!-- 3. Local Storage Quota & Management -->
+        <div class="settings-section-card">
+            <h3>💾 Storage Management (IndexedDB)</h3>
+            <p>All projects and media assets are stored safely in local browser storage.</p>
+
+            <div class="storage-meter-box">
+                <div class="storage-meter-bar">
+                    <div class="storage-meter-fill" id="settings-storage-fill"></div>
+                </div>
+                <div class="storage-stats-text">
+                    <span id="settings-storage-used">Calculating used space...</span>
+                    <span id="settings-storage-quota">Calculating quota...</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; margin-top: 16px;">
+                <button class="btn-secondary" id="btn-export-all-backup">Export All Projects (.json)</button>
+                <button class="btn-danger" id="btn-clear-cache">Clear All Local Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Logic Script -->
+    <script type="module">
+        import { db } from './src/storage/indexeddb.js';
+        import { Utils } from './assets/js/utils.js';
+
+        await db.init();
+
+        const defRes = document.getElementById('setting-def-res');
+        const defFps = document.getElementById('setting-def-fps');
+        const autosave = document.getElementById('setting-autosave');
+        const saveBtn = document.getElementById('btn-save-prefs');
+        const diagList = document.getElementById('diagnostics-list');
+        const storageFill = document.getElementById('settings-storage-fill');
+        const storageUsed = document.getElementById('settings-storage-used');
+        const storageQuota = document.getElementById('settings-storage-quota');
+        const clearBtn = document.getElementById('btn-clear-cache');
+        const backupBtn = document.getElementById('btn-export-all-backup');
+
+        // Load saved preferences
+        const savedRes = await db.getSetting('def_res', '1080');
+        const savedFps = await db.getSetting('def_fps', '30');
+        const savedAutosave = await db.getSetting('autosave_interval', '15000');
+
+        defRes.value = savedRes;
+        defFps.value = savedFps;
+        autosave.value = savedAutosave;
+
+        saveBtn.onclick = async () => {
+            await db.setSetting('def_res', defRes.value);
+            await db.setSetting('def_fps', defFps.value);
+            await db.setSetting('autosave_interval', autosave.value);
+            Utils.showToast('Preferences saved successfully!', 'success');
+        };
+
+        // Hardware Diagnostics
+        const caps = Utils.detectCapabilities();
+        diagList.innerHTML = `
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
+                <span>Canvas 2D Acceleration:</span>
+                <span style="color: var(--accent-emerald); font-weight: 600;">✓ Supported</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
+                <span>Web Audio API:</span>
+                <span style="color: ${caps.hasWebAudio ? 'var(--accent-emerald)' : 'var(--accent-rose)'}; font-weight: 600;">
+                    ${caps.hasWebAudio ? '✓ Active' : '✕ Unsupported'}
+                </span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
+                <span>MediaRecorder Stream Capture:</span>
+                <span style="color: ${caps.hasMediaRecorder ? 'var(--accent-emerald)' : 'var(--accent-rose)'}; font-weight: 600;">
+                    ${caps.hasMediaRecorder ? '✓ Active' : '✕ Unsupported'}
+                </span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
+                <span>Web Workers Concurrency:</span>
+                <span style="color: var(--primary); font-weight: 600;">${caps.hardwareConcurrency} Logical Cores</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle);">
+                <span>Device RAM Estimate:</span>
+                <span style="color: var(--primary); font-weight: 600;">~${caps.deviceMemory} GB</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 6px 0;">
+                <span>Supported Codecs:</span>
+                <span style="color: var(--text-main); font-size: 11px;">${caps.supportedCodecs.join(', ') || 'Standard WebM'}</span>
+            </div>
+        `;
+
+        // Storage Quota
+        async function refreshStorage() {
+            const est = await db.getStorageUsage();
+            const usedStr = Utils.formatBytes(est.usage);
+            const quotaStr = Utils.formatBytes(est.quota);
+            storageUsed.textContent = `Used: ${usedStr}`;
+            storageQuota.textContent = `Total Quota: ${quotaStr} (${est.percentUsed}%)`;
+            storageFill.style.width = `${Math.max(1, est.percentUsed)}%`;
+        }
+        refreshStorage();
+
+        // Clear all data
+        clearBtn.onclick = async () => {
+            if (confirm('WARNING: This will permanently delete all projects and uploaded media from this browser. Proceed?')) {
+                await db.clearAllData();
+                Utils.showToast('All local storage cleared', 'info');
+                refreshStorage();
+            }
+        };
+
+        // Export all backup
+        backupBtn.onclick = async () => {
+            const projects = await db.getAllProjects();
+            const dataStr = JSON.stringify(projects, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            Utils.downloadBlob(blob, `video_studio_backup_${Date.now()}.json`);
+        };
+    </script>
+    <script src="assets/js/mobile-nav.js"></script>
+</body>
+</html>

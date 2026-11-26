@@ -5,7 +5,7 @@ function isActiveNav($page, $current_page) {
     return ($page == $current_page) ? 'active text-warning fw-bold' : '';
 }
 function isServicesActive($current_page) {
-    $services = ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php'];
+    $services = ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php', 'download-software.php', 'video-downloader.php', 'dashboard.html'];
     return in_array($current_page, $services) ? 'active text-warning fw-bold' : '';
 }
 ?>
@@ -66,6 +66,9 @@ function isServicesActive($current_page) {
             <li><a class="dropdown-item" href="<?= BASE_URL ?>jobs.php">Jobs</a></li>
             <li><a class="dropdown-item" href="<?= BASE_URL ?>education.php">Education & Scholarships</a></li>
             <li><a class="dropdown-item" href="<?= BASE_URL ?>blood-bank.php">Blood Bank</a></li>
+            <li><a class="dropdown-item" href="<?= BASE_URL ?>download-software.php">Download Software</a></li>
+            <li><a class="dropdown-item" href="<?= BASE_URL ?>video_tool/professional-video-studio/dashboard.html"><i class="fa-solid fa-video me-1" aria-hidden="true"></i> Video Tool</a></li>
+            <li><a class="dropdown-item <?= isActiveNav('video-downloader.php', $current_page) ?>" href="<?= BASE_URL ?>video-downloader.php"><i class="fa-solid fa-cloud-arrow-down me-1" aria-hidden="true"></i> Video Downloader</a></li>
           </ul>
         </li>
         <li class="nav-item">
@@ -237,6 +240,9 @@ function isServicesActive($current_page) {
       <li class="nav-item">
         <a class="nav-link <?= isServicesActive($current_page) ?>" href="<?= BASE_URL ?>community-directory.php">Community Services</a>
         <a class="nav-link <?= isActiveNav('web-services.php', $current_page) ?> fw-bold text-primary" href="<?= BASE_URL ?>web-services.php">IT & Web Services <span class="badge bg-danger ms-1">New</span></a>
+        <a class="nav-link <?= isActiveNav('download-software.php', $current_page) ?>" href="<?= BASE_URL ?>download-software.php">Download Software</a>
+        <a class="nav-link <?= isActiveNav('dashboard.html', $current_page) ?>" href="<?= BASE_URL ?>video_tool/professional-video-studio/dashboard.html"><i class="fa-solid fa-video me-1" aria-hidden="true"></i> Video Tool</a>
+        <a class="nav-link <?= isActiveNav('video-downloader.php', $current_page) ?>" href="<?= BASE_URL ?>video-downloader.php"><i class="fa-solid fa-cloud-arrow-down me-1" aria-hidden="true"></i> Video Downloader</a>
       </li>
       <li class="nav-item">
         <a class="nav-link <?= isActiveNav('contact.php', $current_page) ?>" href="<?= BASE_URL ?>contact.php">Contact Us</a>

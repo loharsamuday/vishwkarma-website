@@ -1,0 +1,7 @@
+.software-download-page { background: #f7f9fc; }
+.software-download-banner { background: linear-gradient(135deg, #162638 0%, #203a56 100%); }
+.software-card { border: 0; border-radius: 18px; box-shadow: 0 10px 30px rgba(20, 35, 55, .08); transition: transform .25s ease, box-shadow .25s ease; height: 100%; }
+.software-card:hover { transform: translateY(-5px); box-shadow: 0 16px 38px rgba(20, 35, 55, .14); }
+.software-icon { width: 78px; height: 78px; border-radius: 18px; object-fit: cover; background: #fff4d6; }
+.software-placeholder { display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; color: #d88912; }
+.software-download-btn { border-radius: 999px; padding: .65rem 1.25rem; }

@@ -74,6 +74,7 @@ function daemonLog($msg, $logFile) {
 daemonLog("=== Vishwakarma Telegram Quiz Daemon Started (PID: " . getmypid() . ") ===", $logFile);
 
 $idleSeconds = 0;
+$lastUpdateDrainTime = 0;
 $lastPollSyncTime = 0;
 $lastStatusTickTime = 0;
 
@@ -109,7 +110,7 @@ while (true) {
         }
 
         // Drain Telegram updates in polling mode (every 1 second)
-        if (($now - $lastPollSyncTime) >= 1) {
+        if (($now - $lastUpdateDrainTime) >= 1) {
             $token = getActiveBotToken($pdo);
             if (!empty($token)) {
                 $botRow = $pdo->query("SELECT id, last_update_id FROM tg_bots WHERE is_active = 1 LIMIT 1")->fetch(PDO::FETCH_ASSOC);
@@ -128,8 +129,14 @@ while (true) {
                             if ($uId >= $offset) {
                                 $offset = $uId + 1;
                             }
-                            $uType = isset($u['callback_query']) ? 'callback_query (' . ($u['callback_query']['data'] ?? '') . ')' : (isset($u['message']) ? 'message (' . ($u['message']['text'] ?? '') . ')' : 'other');
+                            $uType = isset($u['callback_query']) ? 'callback_query (' . ($u['callback_query']['data'] ?? '') . ')' : (isset($u['message']) ? 'message (' . ($u['message']['text'] ?? '') . ')' : (isset($u['poll_answer']) ? 'poll_answer' : 'other'));
                             daemonLog("Processing Telegram update #{$uId}: {$uType}", $logFile);
+
+                            // Directly record poll answers into tg_quiz_responses for standard sessions
+                            if (isset($u['poll_answer'])) {
+                                $ansRecorded = function_exists('recordTelegramPollAnswer') ? recordTelegramPollAnswer($pdo, $u['poll_answer']) : false;
+                                daemonLog("Update #{$uId} (poll_answer) recorded in DB: " . ($ansRecorded ? 'YES' : 'NO'), $logFile);
+                            }
 
                             $updRes = TelegramPlayableQuizEngine::handleTelegramUpdate($pdo, $u, $token);
                             daemonLog("Update #{$uId} outcome: " . json_encode($updRes), $logFile);
@@ -139,7 +146,7 @@ while (true) {
                     }
                 }
             }
-            $lastPollSyncTime = $now;
+            $lastUpdateDrainTime = $now;
         }
 
         $hasWork = (!empty($activeSessions) || !empty($activeLiveGroupSessions));

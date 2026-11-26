@@ -107,63 +107,8 @@ switch ($action) {
                 foreach ($updates as $update) {
                     try {
                         $answer = $update['poll_answer'] ?? null;
-                        if ($answer) {
-                            $pollId = (string)($answer['poll_id'] ?? '');
-                            $userId = (int)($answer['user']['id'] ?? 0);
-                            $options = $answer['option_ids'] ?? [];
-
-                            if ($pollId !== '' && $userId > 0) {
-                                $questionStmt = $pdo->prepare("
-                                    SELECT l.session_id, l.question_id, l.question_number,
-                                           q.correct_answer, q.option_a, q.option_b, q.option_c, q.option_d
-                                    FROM tg_quiz_logs l
-                                    JOIN tg_quiz_sessions s ON s.id = l.session_id
-                                    JOIN tg_quiz_questions q ON q.id = l.question_id
-                                    WHERE l.telegram_poll_id = ? AND l.status = 'SENT'
-                                      AND s.status IN ('RUNNING', 'COMPLETED') AND s.admin_id = ?
-                                    LIMIT 1
-                                ");
-                                $questionStmt->execute([$pollId, $bot['admin_id']]);
-                                $question = $questionStmt->fetch(PDO::FETCH_ASSOC);
-
-                                if ($question && !$options) {
-                                    $pdo->prepare("
-                                        DELETE FROM tg_quiz_responses
-                                        WHERE telegram_poll_id = ? AND user_id = ?
-                                    ")->execute([$pollId, $userId]);
-                                } elseif ($question && $options) {
-                                    $letters = [];
-                                    foreach (['A' => 'option_a', 'B' => 'option_b', 'C' => 'option_c', 'D' => 'option_d'] as $letter => $field) {
-                                        if (!empty($question[$field])) $letters[] = $letter;
-                                    }
-                                    $correctLetter = strtoupper($question['correct_answer'] ?? 'A');
-                                    $correctIndex = array_search($correctLetter, $letters, true);
-                                    if ($correctIndex === false) $correctIndex = 0;
-                                    $selectedIndex = (int)$options[0];
-                                    $user = $answer['user'] ?? [];
-
-                                    $saveStmt = $pdo->prepare("
-                                        INSERT INTO tg_quiz_responses
-                                            (session_id, question_id, question_number, telegram_poll_id,
-                                             user_id, username, first_name, last_name, selected_option_id, is_correct)
-                                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                                        ON DUPLICATE KEY UPDATE
-                                            question_id = VALUES(question_id),
-                                            question_number = VALUES(question_number),
-                                            username = VALUES(username),
-                                            first_name = VALUES(first_name),
-                                            last_name = VALUES(last_name),
-                                            selected_option_id = VALUES(selected_option_id),
-                                            is_correct = VALUES(is_correct),
-                                            answered_at = NOW()
-                                    ");
-                                    $saveStmt->execute([
-                                        $question['session_id'], $question['question_id'], $question['question_number'],
-                                        $pollId, $userId, $user['username'] ?? null, $user['first_name'] ?? null,
-                                        $user['last_name'] ?? null, $selectedIndex, (int)($selectedIndex === $correctIndex),
-                                    ]);
-                                }
-                            }
+                        if ($answer && function_exists('recordTelegramPollAnswer')) {
+                            recordTelegramPollAnswer($pdo, $answer);
                         }
 
                         $pdo->prepare("UPDATE tg_bots SET last_update_id = ? WHERE id = ?")

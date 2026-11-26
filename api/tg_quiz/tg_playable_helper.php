@@ -448,11 +448,12 @@ class TelegramPlayableQuizEngine {
 
         if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
             $msgId = (int)$res['result']['message_id'];
+            $nowDt = date('Y-m-d H:i:s');
             $pdo->prepare("
                 UPDATE tg_individual_quiz_sessions
-                SET current_message_id = ?, question_started_at = NOW(), updated_at = NOW()
+                SET current_message_id = ?, question_started_at = ?, updated_at = ?
                 WHERE id = ?
-            ")->execute([$msgId, (int)$session['id']]);
+            ")->execute([$msgId, $nowDt, $nowDt, (int)$session['id']]);
         }
 
         return [
@@ -561,6 +562,7 @@ class TelegramPlayableQuizEngine {
         }
 
         // Record Answer
+        $nowDt = date('Y-m-d H:i:s');
         $pdo->beginTransaction();
         try {
             $insAns = $pdo->prepare("
@@ -569,11 +571,11 @@ class TelegramPlayableQuizEngine {
                      selected_option, correct_option, is_correct, marks_awarded, time_taken_seconds, answered_at)
                 VALUES
                     (?, ?, ?, ?,
-                     ?, ?, ?, ?, ?, NOW())
+                     ?, ?, ?, ?, ?, ?)
             ");
             $insAns->execute([
                 (int)$session['id'], $userId, $qIdx, $questionId,
-                $selectedOption, $correctOption, $isCorrect, $marksAwarded, $timeTaken
+                $selectedOption, $correctOption, $isCorrect, $marksAwarded, $timeTaken, $nowDt
             ]);
 
             $upd = $pdo->prepare("
@@ -582,13 +584,14 @@ class TelegramPlayableQuizEngine {
                     score                  = score + ?,
                     correct_count          = correct_count + ?,
                     wrong_count            = wrong_count + ?,
-                    updated_at             = NOW()
+                    updated_at             = ?
                 WHERE id = ?
             ");
             $upd->execute([
                 $marksAwarded,
                 $isCorrect ? 1 : 0,
                 $isCorrect ? 0 : 1,
+                $nowDt,
                 (int)$session['id']
             ]);
 
@@ -639,11 +642,12 @@ class TelegramPlayableQuizEngine {
         $accuracy  = $attempted > 0 ? round(($correct / $attempted) * 100, 1) : 0.0;
         $promo     = getTelegramPromoSettings($pdo);
 
+        $nowDt = date('Y-m-d H:i:s');
         $pdo->prepare("
             UPDATE tg_individual_quiz_sessions
-            SET status = 'COMPLETED', unattempted_count = ?, completed_at = NOW(), updated_at = NOW()
+            SET status = 'COMPLETED', unattempted_count = ?, completed_at = ?, updated_at = ?
             WHERE id = ?
-        ")->execute([$unatt, $sessionId]);
+        ")->execute([$unatt, $nowDt, $nowDt, $sessionId]);
 
         $titleHtml = escapeTelegramHtml(mb_strtoupper($session['quiz_title'], 'UTF-8'));
         $nameHtml  = escapeTelegramHtml($session['telegram_first_name'] ?: 'Participant');
@@ -739,6 +743,8 @@ class TelegramPlayableQuizEngine {
         $totalQ = count($questionIds);
         $timer = max(5, (int)$shared['timer_seconds']);
 
+        $nowDt = date('Y-m-d H:i:s');
+        $deadlineDt = date('Y-m-d H:i:s', time() + $timer);
         $ins = $pdo->prepare("
             INSERT INTO tg_group_quiz_sessions
                 (shared_quiz_id, quiz_type, quiz_id, quiz_title, admin_id,
@@ -749,12 +755,13 @@ class TelegramPlayableQuizEngine {
                 (?, ?, ?, ?, ?,
                  ?, 'RUNNING', 0, ?,
                  ?, ?, ?, ?,
-                 NOW(), DATE_ADD(NOW(), INTERVAL ? SECOND), NOW(), NOW())
+                 ?, ?, ?, ?)
         ");
         $ins->execute([
             $shared['id'], $shared['quiz_type'], (int)$shared['quiz_id'], $shared['quiz_title'], $admin_id,
             $chatId, $totalQ, json_encode($questionIds), $timer,
-            $shared['correct_mark'], $shared['wrong_mark'], $timer
+            $shared['correct_mark'], $shared['wrong_mark'],
+            $nowDt, $deadlineDt, $nowDt, $nowDt
         ]);
         $groupSessionId = (int)$pdo->lastInsertId();
 
@@ -843,15 +850,23 @@ class TelegramPlayableQuizEngine {
 
         if (!empty($res['ok']) && !empty($res['result']['message_id'])) {
             $msgId = (int)$res['result']['message_id'];
+            $nowDt = date('Y-m-d H:i:s');
+            $deadlineDt = date('Y-m-d H:i:s', time() + $timer);
             $pdo->prepare("
                 UPDATE tg_group_quiz_sessions
-                SET current_message_id = ?,
-                    question_started_at = NOW(),
-                    question_deadline = DATE_ADD(NOW(), INTERVAL ? SECOND),
+                SET current_message_id = :msg_id,
+                    question_started_at = :start_dt,
+                    question_deadline = :deadline_dt,
                     answers_count = 0,
-                    updated_at = NOW()
-                WHERE id = ?
-            ")->execute([$msgId, $timer, $groupSessionId]);
+                    updated_at = :upd_dt
+                WHERE id = :id
+            ")->execute([
+                ':msg_id'      => $msgId,
+                ':start_dt'    => $nowDt,
+                ':deadline_dt' => $deadlineDt,
+                ':upd_dt'      => $nowDt,
+                ':id'          => $groupSessionId
+            ]);
 
             return ['success' => true, 'question_num' => $qNum, 'message_id' => $msgId];
         }
@@ -905,8 +920,8 @@ class TelegramPlayableQuizEngine {
             return ['success' => false, 'message' => 'Question expired'];
         }
 
-        // Deadline check
-        if (!empty($session['question_deadline']) && strtotime($session['question_deadline']) < time()) {
+        // Deadline check with 2s network latency grace period
+        if (!empty($session['question_deadline']) && (strtotime($session['question_deadline']) + 2) < time()) {
             callTelegramAPI($token, 'answerCallbackQuery', [
                 'callback_query_id' => $callbackQueryId,
                 'text'              => '⏱ Time is up for this question!',
@@ -950,6 +965,7 @@ class TelegramPlayableQuizEngine {
 
         // Record Answer
         try {
+            $nowDt = date('Y-m-d H:i:s');
             $ins = $pdo->prepare("
                 INSERT INTO tg_group_quiz_answers
                     (group_session_id, telegram_group_id, question_index, question_id,
@@ -958,12 +974,12 @@ class TelegramPlayableQuizEngine {
                 VALUES
                     (?, ?, ?, ?,
                      ?, ?, ?, ?,
-                     ?, ?, ?, ?, ?, NOW())
+                     ?, ?, ?, ?, ?, ?)
             ");
             $ins->execute([
                 $groupSessionId, $session['telegram_group_id'], $qIdx, $questionId,
                 $userId, $user['username'] ?? null, $user['first_name'] ?? null, $user['last_name'] ?? null,
-                $selectedOption, $correctOption, $isCorrect, $marksAwarded, $timeTaken
+                $selectedOption, $correctOption, $isCorrect, $marksAwarded, $timeTaken, $nowDt
             ]);
 
             $pdo->prepare("UPDATE tg_group_quiz_sessions SET answers_count = answers_count + 1 WHERE id = ?")
@@ -1205,15 +1221,21 @@ class TelegramPlayableQuizEngine {
         if (!$session) return ['success' => false, 'message' => 'Paused session not found'];
 
         $rem = max(5, (int)$session['timer_seconds']);
+        $nowDt = date('Y-m-d H:i:s');
+        $deadlineDt = date('Y-m-d H:i:s', time() + $rem);
 
         $pdo->prepare("
             UPDATE tg_group_quiz_sessions
             SET status = 'RUNNING',
-                question_deadline = DATE_ADD(NOW(), INTERVAL ? SECOND),
+                question_deadline = :deadline_dt,
                 paused_at = NULL,
-                updated_at = NOW()
-            WHERE id = ?
-        ")->execute([$rem, $groupSessionId]);
+                updated_at = :upd_dt
+            WHERE id = :id
+        ")->execute([
+            ':deadline_dt' => $deadlineDt,
+            ':upd_dt'      => $nowDt,
+            ':id'          => $groupSessionId
+        ]);
 
         if ($token) {
             callTelegramAPI($token, 'sendMessage', [
@@ -1352,6 +1374,12 @@ class TelegramPlayableQuizEngine {
                     ]);
                 }
             }
+        }
+
+        // ── 3. Poll Answer Update (Standard Quiz Sessions) ───────────
+        elseif (isset($update['poll_answer'])) {
+            $recorded = function_exists('recordTelegramPollAnswer') ? recordTelegramPollAnswer($pdo, $update['poll_answer']) : false;
+            return ['success' => true, 'handled' => 'poll_answer', 'recorded' => $recorded];
         }
 
         return ['success' => true, 'handled' => 'ignored'];

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>My Projects - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .projects-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .storage-pill {
+            font-size: 12px;
+            color: var(--text-muted);
+            background-color: var(--bg-surface);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Video Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link active">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="editor.html" class="btn-primary">+ New Project</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link active">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+        <div class="mobile-drawer-cta">
+            <a href="editor.html" class="btn-primary" style="width: 100%; text-align: center;">+ New Project</a>
+        </div>
+    </aside>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1>My Video Projects</h1>
+            <p>Locally saved projects in your browser's IndexedDB storage.</p>
+        </div>
+
+        <!-- Projects Toolbar -->
+        <div class="projects-toolbar">
+            <div style="display: flex; gap: 10px;">
+                <a href="editor.html" class="btn-primary">+ New Blank Project</a>
+                <label class="btn-secondary" style="cursor: pointer;">
+                    📁 Import .vproj JSON
+                    <input type="file" id="btn-import-project-file" accept=".vproj,.json" style="display: none;" />
+                </label>
+            </div>
+
+            <div class="storage-pill">
+                <span id="storage-pill-text">Checking local storage quota...</span>
+            </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="my-projects-grid">
+            <div class="loading-spinner">Loading projects...</div>
+        </div>
+    </div>
+
+    <!-- Interactive Projects Manager Script -->
+    <script type="module">
+        import { db } from './src/storage/indexeddb.js';
+        import { ProjectStorage } from './src/storage/project-storage.js';
+        import { Utils } from './assets/js/utils.js';
+
+        const grid = document.getElementById('my-projects-grid');
+        const storageText = document.getElementById('storage-pill-text');
+        const importInput = document.getElementById('btn-import-project-file');
+
+        async function loadProjects() {
+            try {
+                await db.init();
+                updateStorageInfo();
+
+                const projects = await ProjectStorage.listAll();
+                if (projects.length === 0) {
+                    grid.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--bg-darker); border: 1px dashed var(--border-medium); border-radius: 12px;">
+                            <div style="font-size: 40px; margin-bottom: 12px; opacity: 0.5;">📁</div>
+                            <h3 style="margin-bottom: 8px;">No Saved Projects Yet</h3>
+                            <p style="color: var(--text-muted); margin-bottom: 20px;">Create a new project or select a template from the dashboard to get started.</p>
+                            <a href="editor.html" class="btn-primary">+ Create New Project</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                grid.innerHTML = projects.map(p => {
+                    const updatedStr = new Date(p.updatedAt || p.createdAt || Date.now()).toLocaleDateString(undefined, {
+                        month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                    });
+                    const durationStr = Utils.formatTime(p.duration || 10);
+                    const clipCount = (p.clips && p.clips.length) || 0;
+
+                    return `
+                        <div class="project-card" data-id="${p.id}">
+                            <div class="project-thumb-box">
+                                ${p.thumbnail ? `<img src="${p.thumbnail}" class="project-thumb-img" alt="${p.title}" />` : `<div class="project-thumb-placeholder">🎬</div>`}
+                                <span class="project-ratio-tag">${p.aspectRatio || '16:9'}</span>
+                            </div>
+                            <div class="project-info-box">
+                                <h3 class="project-card-title" title="${p.title}">${p.title}</h3>
+                                <div class="project-meta">
+                                    <span>⏱ ${durationStr}</span>
+                                    <span>•</span>
+                                    <span>🎞 ${clipCount} clips</span>
+                                    <span>•</span>
+                                    <span>${updatedStr}</span>
+                                </div>
+                                <div class="project-card-actions">
+                                    <div style="display: flex; gap: 6px;">
+                                        <button class="tool-btn btn-duplicate" title="Duplicate Project">Copy</button>
+                                        <button class="tool-btn btn-export-vproj" title="Export .vproj JSON">Save .vproj</button>
+                                        <button class="tool-btn btn-danger btn-delete" title="Delete Project">✕</button>
+                                    </div>
+                                    <a href="editor.html?id=${p.id}" class="btn-primary" style="padding: 4px 12px; font-size: 12px;">Open</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                attachCardEvents();
+            } catch (err) {
+                grid.innerHTML = `<div class="studio-toast toast-error">Failed to load projects: ${err.message}</div>`;
+            }
+        }
+
+        function attachCardEvents() {
+            grid.querySelectorAll('.project-card').forEach(card => {
+                const id = card.dataset.id;
+
+                card.querySelector('.btn-duplicate').onclick = async (e) => {
+                    e.stopPropagation();
+                    await ProjectStorage.duplicate(id);
+                    Utils.showToast('Project duplicated successfully!', 'success');
+                    loadProjects();
+                };
+
+                card.querySelector('.btn-export-vproj').onclick = async (e) => {
+                    e.stopPropagation();
+                    const project = await ProjectStorage.load(id);
+                    ProjectStorage.exportToJSON(project);
+                };
+
+                card.querySelector('.btn-delete').onclick = async (e) => {
+                    e.stopPropagation();
+                    if (confirm('Are you sure you want to delete this project? This action cannot be undone.')) {
+                        await ProjectStorage.delete(id);
+                        Utils.showToast('Project deleted', 'info');
+                        loadProjects();
+                    }
+                };
+            });
+        }
+
+        async function updateStorageInfo() {
+            const est = await db.getStorageUsage();
+            if (est.quota > 0) {
+                storageText.textContent = `IndexedDB Storage: ${Utils.formatBytes(est.usage)} used of ${Utils.formatBytes(est.quota)} (${est.percentUsed}%)`;
+            } else {
+                storageText.textContent = `IndexedDB Storage: Ready (Local)`;
+            }
+        }
+
+        importInput.onchange = async (e) => {
+            if (e.target.files.length) {
+                try {
+                    const imported = await ProjectStorage.importFromJSON(e.target.files[0]);
+                    Utils.showToast(`Imported "${imported.title}"`, 'success');
+                    loadProjects();
+                } catch (err) {
+                    Utils.showToast(`Import failed: ${err.message}`, 'error');
+                }
+            }
+        };
+
+        loadProjects();
+    </script>
+    <script src="assets/js/mobile-nav.js"></script>
+</body>
+</html>

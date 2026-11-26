@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <title>Aadhaar Photo Resizer - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/photo-studio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="pan-card.html" class="btn-primary">💳 PAN Card Resizer</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Studio Workspace Layout (3-Panel) -->
+    <div class="photo-studio-workspace">
+        <!-- 1. Left Sidebar: 17 Tools & Aadhaar Specs -->
+        <aside class="photo-tool-sidebar">
+            <div class="photo-sidebar-header">
+                <span class="photo-sidebar-title">Photo Studio Tools</span>
+                <span class="photo-nav-badge">17 Tools</span>
+            </div>
+            <nav class="photo-tools-nav">
+                <div class="photo-nav-category">Main Studio</div>
+                <a href="photo-studio.html" class="photo-nav-item" data-tool="dashboard">
+                    <span class="photo-nav-icon">📊</span>
+                    <span>Studio Dashboard</span>
+                </a>
+
+                <div class="photo-nav-category">ID & Passport Photos</div>
+                <a href="passport-photo.html" class="photo-nav-item" data-tool="passport-photo">
+                    <span class="photo-nav-icon">🪪</span>
+                    <span>Passport Photo Maker</span>
+                </a>
+                <a href="indian-passport.html" class="photo-nav-item" data-tool="indian-passport">
+                    <span class="photo-nav-icon">🇮🇳</span>
+                    <span>Indian Passport Photo</span>
+                    <span class="photo-nav-badge">35x45</span>
+                </a>
+                <a href="visa-photo.html" class="photo-nav-item" data-tool="visa-photo">
+                    <span class="photo-nav-icon">✈️</span>
+                    <span>Visa Photo Maker</span>
+                </a>
+                <a href="aadhaar-photo.html" class="photo-nav-item active" data-tool="aadhaar-photo">
+                    <span class="photo-nav-icon">🆔</span>
+                    <span>Aadhaar Photo Resizer</span>
+                </a>
+                <a href="pan-card.html" class="photo-nav-item" data-tool="pan-card">
+                    <span class="photo-nav-icon">💳</span>
+                    <span>PAN Card Photo Resizer</span>
+                    <span class="photo-nav-badge">&lt;50KB</span>
+                </a>
+                <a href="exam-photo.html" class="photo-nav-item" data-tool="exam-photo">
+                    <span class="photo-nav-icon">📝</span>
+                    <span>Exam Form Photo Resizer</span>
+                </a>
+                <a href="signature-resizer.html" class="photo-nav-item" data-tool="signature-resizer">
+                    <span class="photo-nav-icon">✍️</span>
+                    <span>Signature Resizer</span>
+                    <span class="photo-nav-badge">Ink</span>
+                </a>
+
+                <div class="photo-nav-category">Dimensions & Quality</div>
+                <a href="pixel-resizer.html" class="photo-nav-item" data-tool="pixel-resizer">
+                    <span class="photo-nav-icon">📐</span>
+                    <span>Custom Pixel Resizer</span>
+                </a>
+                <a href="dimension-converter.html" class="photo-nav-item" data-tool="dimension-converter">
+                    <span class="photo-nav-icon">🔄</span>
+                    <span>Image Dimension Converter</span>
+                </a>
+                <a href="image-compressor.html" class="photo-nav-item" data-tool="image-compressor">
+                    <span class="photo-nav-icon">🗜️</span>
+                    <span>Image KB/MB Compressor</span>
+                </a>
+                <a href="crop-rotate.html" class="photo-nav-item" data-tool="crop-rotate">
+                    <span class="photo-nav-icon">✂️</span>
+                    <span>Image Crop & Rotate</span>
+                </a>
+                <a href="background-changer.html" class="photo-nav-item" data-tool="background-changer">
+                    <span class="photo-nav-icon">🎨</span>
+                    <span>Background Changer</span>
+                </a>
+                <a href="format-converter.html" class="photo-nav-item" data-tool="format-converter">
+                    <span class="photo-nav-icon">🔀</span>
+                    <span>Image Format Converter</span>
+                </a>
+
+                <div class="photo-nav-category">Batch & Printing</div>
+                <a href="bulk-resizer.html" class="photo-nav-item" data-tool="bulk-resizer">
+                    <span class="photo-nav-icon">📦</span>
+                    <span>Bulk Photo Resizer</span>
+                    <span class="photo-nav-badge">ZIP</span>
+                </a>
+                <a href="print-sheet-4x6.html" class="photo-nav-item" data-tool="print-sheet-4x6">
+                    <span class="photo-nav-icon">🖨️</span>
+                    <span>4x6 Photo Print Sheet</span>
+                    <span class="photo-nav-badge">300 DPI</span>
+                </a>
+                <a href="custom-print-layout.html" class="photo-nav-item" data-tool="custom-print-layout">
+                    <span class="photo-nav-icon">📄</span>
+                    <span>Custom Print Layout</span>
+                </a>
+            </nav>
+
+            <!-- UIDAI Specifications -->
+            <div class="tool-controls-panel">
+                <h4>🆔 UIDAI Guidelines</h4>
+                <div style="background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--primary); padding: 10px; border-radius: var(--radius-sm); font-size: 11px; line-height: 1.5; color: var(--text-secondary);">
+                    <strong>UIDAI Portal Requirements:</strong><br>
+                    • Dimensions: 200 × 240 pixels (or 35×45 mm)<br>
+                    • File Size: Strictly &lt; 50 KB<br>
+                    • High contrast, white background
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+                    <div class="form-group">
+                        <label>Width (px)</label>
+                        <input type="number" id="ctrl-width" value="200">
+                    </div>
+                    <div class="form-group">
+                        <label>Height (px)</label>
+                        <input type="number" id="ctrl-height" value="240">
+                    </div>
+                </div>
+
+                <input type="hidden" id="ctrl-unit" value="px">
+                <input type="hidden" id="ctrl-dpi" value="200">
+
+                <div class="form-group">
+                    <label>Background Fill</label>
+                    <div class="color-swatch-list">
+                        <div class="color-swatch active" style="background: #ffffff;" data-color="#ffffff" title="Pure White"></div>
+                        <div class="color-swatch" style="background: #f8f9fa;" data-color="#f8f9fa" title="Off-White"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Contrast Enhancement</label>
+                    <input type="range" id="ctrl-contrast" min="-20" max="40" value="10">
+                </div>
+                <div class="form-group">
+                    <label>Facial Sharpness</label>
+                    <input type="range" id="ctrl-sharpness" min="0" max="100" value="25">
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Centre Panel: Interactive Canvas -->
+        <main class="photo-center-workspace">
+            <div class="photo-top-toolbar">
+                <div class="photo-tool-title-group">
+                    <h2>Aadhaar Photo Resizer</h2>
+                    <span class="photo-tool-tag">UIDAI portal &lt; 50 KB</span>
+                </div>
+                <div class="photo-canvas-actions">
+                    <button type="button" class="btn-icon-tool" id="btn-rotate-left" title="Rotate 90° Left">↺</button>
+                    <button type="button" class="btn-icon-tool" id="btn-rotate-right" title="Rotate 90° Right">↻</button>
+                    <button type="button" class="btn-icon-tool" id="btn-flip-h" title="Flip Horizontal">⇄</button>
+                    <button type="button" class="btn-icon-tool" id="btn-before-after" title="Hold to Preview Original">👁 Before</button>
+                    <button type="button" class="btn-icon-tool" id="btn-reset-photo" title="Reset All Adjustments">⟲ Reset</button>
+                    <label class="btn-primary" style="font-size: 11px; padding: 5px 12px; cursor: pointer; margin-left: 8px;">
+                        📁 Replace Photo
+                        <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <div class="photo-viewport-container" id="photo-viewport">
+                <div class="photo-empty-dropzone" id="photo-dropzone">
+                    <div class="dropzone-icon">🆔</div>
+                    <h3>Upload Photo for Aadhaar Card Update</h3>
+                    <p>Will be automatically resized to 200×240 px and compressed under 50 KB.<br>Guaranteed acceptable by UIDAI verification portal.</p>
+                    <button type="button" class="btn-primary">Select Photo</button>
+                </div>
+
+                <div class="canvas-wrapper" id="canvas-wrapper" style="display: none;">
+                    <canvas id="photo-preview-canvas"></canvas>
+                    <div class="crop-overlay-box" id="crop-overlay">
+                        <div class="crop-rule-of-thirds"></div>
+                        <div class="passport-guide-line guide-crown"><span class="passport-guide-label">Top of Head</span></div>
+                        <div class="passport-guide-line guide-chin"><span class="passport-guide-label">Chin Line</span></div>
+                        <div class="crop-handle handle-nw" data-handle="nw"></div>
+                        <div class="crop-handle handle-n"  data-handle="n"></div>
+                        <div class="crop-handle handle-ne" data-handle="ne"></div>
+                        <div class="crop-handle handle-e"  data-handle="e"></div>
+                        <div class="crop-handle handle-se" data-handle="se"></div>
+                        <div class="crop-handle handle-s"  data-handle="s"></div>
+                        <div class="crop-handle handle-sw" data-handle="sw"></div>
+                        <div class="crop-handle handle-w"  data-handle="w"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Right Panel: Inspector & Download -->
+        <aside class="photo-inspector-panel">
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>UIDAI Compliance Monitor</span>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald);">Verified</span>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Original Photo</div>
+                        <div class="dim-box-val" id="orig-dimensions">-- × -- px</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Aadhaar Size</div>
+                        <div class="dim-box-val" id="final-dimensions">200 × 240 px</div>
+                    </div>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Original File Size</div>
+                        <div class="dim-box-val" id="orig-filesize">-- KB</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Output File Size</div>
+                        <div class="dim-box-val" id="final-filesize" style="color: var(--accent-emerald);">-- KB</div>
+                    </div>
+                </div>
+                <div id="reduction-badge" class="size-reduction-badge" style="display: none;">-0% Size</div>
+            </div>
+
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>Target File Size Limit</span>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label>Output Format</label>
+                    <select id="ctrl-format">
+                        <option value="image/jpeg" selected>JPG (Required by UIDAI)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>File Size Limit (Strictly &lt; 50 KB)</label>
+                    <input type="number" id="ctrl-target-kb" value="45" min="10" max="50">
+                </div>
+            </div>
+
+            <div class="inspector-section-card" style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="btn-primary" id="btn-download-image" style="width: 100%; justify-content: center; font-size: 14px; padding: 10px;">
+                    📥 Download Aadhaar Photo (JPG)
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                    <button type="button" class="btn-secondary" id="btn-download-jpg" style="font-size: 12px; justify-content: center;">Save JPG</button>
+                    <button type="button" class="btn-secondary" id="btn-download-png" style="font-size: 12px; justify-content: center;">Save PNG</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="libraries/jszip.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/mobile-nav.js"></script>
+    <script src="src/photo/preset-manager.js"></script>
+    <script src="src/photo/image-processor.js"></script>
+    <script src="src/photo/compressor.js"></script>
+    <script src="src/photo/photo-studio-app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new PhotoStudioApp({ activeTool: 'aadhaar-photo' });
+            app.applyToolPreset('aadhaar-photo');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <title>Image KB/MB Compressor - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/photo-studio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="bulk-resizer.html" class="btn-primary">📦 Bulk Resizer</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Studio Workspace Layout (3-Panel) -->
+    <div class="photo-studio-workspace">
+        <!-- 1. Left Sidebar: 17 Tools & Compressor Options -->
+        <aside class="photo-tool-sidebar">
+            <div class="photo-sidebar-header">
+                <span class="photo-sidebar-title">Photo Studio Tools</span>
+                <span class="photo-nav-badge">17 Tools</span>
+            </div>
+            <nav class="photo-tools-nav">
+                <div class="photo-nav-category">Main Studio</div>
+                <a href="photo-studio.html" class="photo-nav-item" data-tool="dashboard">
+                    <span class="photo-nav-icon">📊</span>
+                    <span>Studio Dashboard</span>
+                </a>
+
+                <div class="photo-nav-category">ID & Passport Photos</div>
+                <a href="passport-photo.html" class="photo-nav-item" data-tool="passport-photo">
+                    <span class="photo-nav-icon">🪪</span>
+                    <span>Passport Photo Maker</span>
+                </a>
+                <a href="indian-passport.html" class="photo-nav-item" data-tool="indian-passport">
+                    <span class="photo-nav-icon">🇮🇳</span>
+                    <span>Indian Passport Photo</span>
+                    <span class="photo-nav-badge">35x45</span>
+                </a>
+                <a href="visa-photo.html" class="photo-nav-item" data-tool="visa-photo">
+                    <span class="photo-nav-icon">✈️</span>
+                    <span>Visa Photo Maker</span>
+                </a>
+                <a href="aadhaar-photo.html" class="photo-nav-item" data-tool="aadhaar-photo">
+                    <span class="photo-nav-icon">🆔</span>
+                    <span>Aadhaar Photo Resizer</span>
+                </a>
+                <a href="pan-card.html" class="photo-nav-item" data-tool="pan-card">
+                    <span class="photo-nav-icon">💳</span>
+                    <span>PAN Card Photo Resizer</span>
+                    <span class="photo-nav-badge">&lt;50KB</span>
+                </a>
+                <a href="exam-photo.html" class="photo-nav-item" data-tool="exam-photo">
+                    <span class="photo-nav-icon">📝</span>
+                    <span>Exam Form Photo Resizer</span>
+                </a>
+                <a href="signature-resizer.html" class="photo-nav-item" data-tool="signature-resizer">
+                    <span class="photo-nav-icon">✍️</span>
+                    <span>Signature Resizer</span>
+                    <span class="photo-nav-badge">Ink</span>
+                </a>
+
+                <div class="photo-nav-category">Dimensions & Quality</div>
+                <a href="pixel-resizer.html" class="photo-nav-item" data-tool="pixel-resizer">
+                    <span class="photo-nav-icon">📐</span>
+                    <span>Custom Pixel Resizer</span>
+                </a>
+                <a href="dimension-converter.html" class="photo-nav-item" data-tool="dimension-converter">
+                    <span class="photo-nav-icon">🔄</span>
+                    <span>Image Dimension Converter</span>
+                </a>
+                <a href="image-compressor.html" class="photo-nav-item active" data-tool="image-compressor">
+                    <span class="photo-nav-icon">🗜️</span>
+                    <span>Image KB/MB Compressor</span>
+                </a>
+                <a href="crop-rotate.html" class="photo-nav-item" data-tool="crop-rotate">
+                    <span class="photo-nav-icon">✂️</span>
+                    <span>Image Crop & Rotate</span>
+                </a>
+                <a href="background-changer.html" class="photo-nav-item" data-tool="background-changer">
+                    <span class="photo-nav-icon">🎨</span>
+                    <span>Background Changer</span>
+                </a>
+                <a href="format-converter.html" class="photo-nav-item" data-tool="format-converter">
+                    <span class="photo-nav-icon">🔀</span>
+                    <span>Image Format Converter</span>
+                </a>
+
+                <div class="photo-nav-category">Batch & Printing</div>
+                <a href="bulk-resizer.html" class="photo-nav-item" data-tool="bulk-resizer">
+                    <span class="photo-nav-icon">📦</span>
+                    <span>Bulk Photo Resizer</span>
+                    <span class="photo-nav-badge">ZIP</span>
+                </a>
+                <a href="print-sheet-4x6.html" class="photo-nav-item" data-tool="print-sheet-4x6">
+                    <span class="photo-nav-icon">🖨️</span>
+                    <span>4x6 Photo Print Sheet</span>
+                    <span class="photo-nav-badge">300 DPI</span>
+                </a>
+                <a href="custom-print-layout.html" class="photo-nav-item" data-tool="custom-print-layout">
+                    <span class="photo-nav-icon">📄</span>
+                    <span>Custom Print Layout</span>
+                </a>
+            </nav>
+
+            <!-- Compressor Settings Panel -->
+            <div class="tool-controls-panel">
+                <h4>🗜️ Target File Size</h4>
+
+                <!-- Target Mode Selection -->
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Target Size Mode</label>
+                    <div style="display: flex; gap: 8px;">
+                        <button type="button" class="btn-primary" id="btn-mode-kb" style="flex: 1; font-size: 11px; padding: 6px;">Target KB</button>
+                        <button type="button" class="btn-secondary" id="btn-mode-mb" style="flex: 1; font-size: 11px; padding: 6px;">Target MB</button>
+                    </div>
+                </div>
+
+                <!-- Target KB Quick Presets -->
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Quick Presets</label>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;">
+                        <button type="button" class="btn-secondary preset-kb" data-kb="20" style="font-size: 10px; padding: 4px;">20 KB</button>
+                        <button type="button" class="btn-secondary preset-kb" data-kb="50" style="font-size: 10px; padding: 4px;">50 KB</button>
+                        <button type="button" class="btn-secondary preset-kb" data-kb="100" style="font-size: 10px; padding: 4px;">100 KB</button>
+                        <button type="button" class="btn-secondary preset-kb" data-kb="200" style="font-size: 10px; padding: 4px;">200 KB</button>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label id="lbl-target-size">Target Size (KB)</label>
+                    <input type="number" id="ctrl-target-kb" value="100" min="1" step="1">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Quality Override (1–100%)</label>
+                    <input type="range" id="ctrl-quality" min="1" max="100" value="85">
+                    <div style="display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); margin-top: 2px;">
+                        <span>Max Compression</span>
+                        <span id="ctrl-quality-val" style="color: var(--primary);">85%</span>
+                        <span>Best Quality</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="chk-allow-downscale" checked style="accent-color: var(--primary);">
+                        <span style="font-size: 12px;">Allow downscale if quality limit reached</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Centre Panel: Interactive Canvas & Comparison View -->
+        <main class="photo-center-workspace">
+            <div class="photo-top-toolbar">
+                <div class="photo-tool-title-group">
+                    <h2>Image KB / MB Compressor</h2>
+                    <span class="photo-tool-tag" id="active-compress-tag">Binary-Search Optimization Engine</span>
+                </div>
+                <div class="photo-canvas-actions">
+                    <button type="button" class="btn-icon-tool" id="btn-before-after" title="Hold to Preview Original">👁 Before</button>
+                    <button type="button" class="btn-icon-tool" id="btn-reset-photo" title="Reset">⟲ Reset</button>
+                    <label class="btn-primary" style="font-size: 11px; padding: 5px 12px; cursor: pointer; margin-left: 8px;">
+                        📁 Replace Image
+                        <input type="file" id="photo-file-input" accept="image/*" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <div class="photo-viewport-container" id="photo-viewport">
+                <div class="photo-empty-dropzone" id="photo-dropzone">
+                    <div class="dropzone-icon">🗜️</div>
+                    <h3>Upload Image to Compress</h3>
+                    <p>Compress from MB to exact KB with zero unnecessary quality loss.<br>Preserves original dimensions with binary-search quality targeting.</p>
+                    <button type="button" class="btn-primary">Select Image</button>
+                </div>
+
+                <div class="canvas-wrapper" id="canvas-wrapper" style="display: none;">
+                    <canvas id="photo-preview-canvas"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Right Panel: Inspector & Download -->
+        <aside class="photo-inspector-panel">
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>Compression Analysis</span>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald);">Active</span>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Original File Size</div>
+                        <div class="dim-box-val" id="orig-filesize">-- KB</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Compressed Size</div>
+                        <div class="dim-box-val" id="final-filesize" style="color: var(--accent-emerald);">-- KB</div>
+                    </div>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Original Dimensions</div>
+                        <div class="dim-box-val" id="orig-dimensions">-- × -- px</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Current Dimensions</div>
+                        <div class="dim-box-val" id="final-dimensions">-- × -- px</div>
+                    </div>
+                </div>
+                <div id="reduction-badge" class="size-reduction-badge" style="display: none;">-0% Size Reduction</div>
+            </div>
+
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>Output Format</span>
+                </div>
+                <div class="form-group">
+                    <label>Format</label>
+                    <select id="ctrl-format">
+                        <option value="image/jpeg" selected>JPG / JPEG (Best for Photos)</option>
+                        <option value="image/webp">WEBP (Modern Web Compression)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="inspector-section-card" style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="btn-primary" id="btn-download-image" style="width: 100%; justify-content: center; font-size: 14px; padding: 10px;">
+                    📥 Download Compressed Image
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                    <button type="button" class="btn-secondary" id="btn-download-jpg" style="font-size: 12px; justify-content: center;">Save JPG</button>
+                    <button type="button" class="btn-secondary" id="btn-download-webp" style="font-size: 12px; justify-content: center;">Save WEBP</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="libraries/jszip.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/mobile-nav.js"></script>
+    <script src="src/photo/preset-manager.js"></script>
+    <script src="src/photo/image-processor.js"></script>
+    <script src="src/photo/compressor.js"></script>
+    <script src="src/photo/photo-studio-app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new PhotoStudioApp({ activeTool: 'image-compressor' });
+            app.exportParams.targetKb = 100;
+
+            const btnKb = document.getElementById('btn-mode-kb');
+            const btnMb = document.getElementById('btn-mode-mb');
+            const lblTarget = document.getElementById('lbl-target-size');
+            const inputTarget = document.getElementById('ctrl-target-kb');
+
+            let currentUnit = 'kb';
+
+            btnKb.addEventListener('click', () => {
+                currentUnit = 'kb';
+                btnKb.className = 'btn-primary';
+                btnMb.className = 'btn-secondary';
+                lblTarget.textContent = 'Target Size (KB)';
+                inputTarget.value = '100';
+                app.exportParams.targetKb = 100;
+                app.render();
+            });
+
+            btnMb.addEventListener('click', () => {
+                currentUnit = 'mb';
+                btnMb.className = 'btn-primary';
+                btnKb.className = 'btn-secondary';
+                lblTarget.textContent = 'Target Size (MB)';
+                inputTarget.value = '1';
+                app.exportParams.targetKb = 1024;
+                app.render();
+            });
+
+            inputTarget.addEventListener('input', (e) => {
+                const val = Number(e.target.value) || 0;
+                app.exportParams.targetKb = (currentUnit === 'mb') ? Math.round(val * 1024) : val;
+                app.render();
+            });
+
+            const presets = document.querySelectorAll('.preset-kb');
+            presets.forEach(p => {
+                p.addEventListener('click', () => {
+                    const kb = Number(p.getAttribute('data-kb'));
+                    inputTarget.value = kb;
+                    app.exportParams.targetKb = kb;
+                    app.render();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -10,6 +10,10 @@
     
     <!-- Custom CSS -->
     <link href="<?= BASE_URL ?>assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/software-download.css?v=<?= filemtime(__DIR__ . '/../assets/css/software-download.css') ?>" rel="stylesheet">
+    <?php if (($page_title ?? '') === 'Ultra Video Downloader'): ?>
+    <link href="<?= BASE_URL ?>assets/css/video-downloader.css?v=<?= filemtime(__DIR__ . '/../assets/css/video-downloader.css') ?>" rel="stylesheet">
+    <?php endif; ?>
     
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">

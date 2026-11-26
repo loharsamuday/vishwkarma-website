@@ -79,86 +79,17 @@ $updateId = $update['update_id'] ?? 0;
 try {
     // ── A. Poll Answer Update (Quiz participation response) ────
     if (isset($update['poll_answer'])) {
-        $answer  = $update['poll_answer'];
-        $pollId  = (string)($answer['poll_id'] ?? '');
-        $user    = $answer['user'] ?? [];
-        $userId  = (int)($user['id'] ?? 0);
-        $options = $answer['option_ids'] ?? [];
+        $answer   = $update['poll_answer'];
+        $pollId   = (string)($answer['poll_id'] ?? '');
+        $user     = $answer['user'] ?? [];
+        $userId   = (int)($user['id'] ?? 0);
+        $username = $user['username'] ?? '';
 
-        if ($pollId !== '' && $userId > 0) {
-            // Find corresponding quiz question from tg_quiz_logs
-            $qStmt = $pdo->prepare("
-                SELECT l.session_id, l.question_id, l.question_number,
-                       q.correct_answer, q.option_a, q.option_b, q.option_c, q.option_d,
-                       s.status AS session_status, s.admin_id
-                FROM tg_quiz_logs l
-                JOIN tg_quiz_sessions s ON s.id = l.session_id
-                JOIN tg_quiz_questions q ON q.id = l.question_id
-                WHERE l.telegram_poll_id = ?
-                ORDER BY l.id DESC
-                LIMIT 1
-            ");
-            $qStmt->execute([$pollId]);
-            $question = $qStmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($question) {
-                if (empty($options)) {
-                    // User retracted their vote
-                    $delStmt = $pdo->prepare("DELETE FROM tg_quiz_responses WHERE telegram_poll_id = ? AND user_id = ?");
-                    $delStmt->execute([$pollId, $userId]);
-                    logWebhookEvent('POLL_RETRACT', "Poll {$pollId}, User {$userId}");
-                } else {
-                    // User voted for an option
-                    $selectedIndex = (int)$options[0];
-
-                    // Map option letters A, B, C, D to indices
-                    $letters = [];
-                    foreach (['A' => 'option_a', 'B' => 'option_b', 'C' => 'option_c', 'D' => 'option_d'] as $letter => $field) {
-                        if (!empty($question[$field])) {
-                            $letters[] = $letter;
-                        }
-                    }
-                    $correctIndex = array_search(strtoupper($question['correct_answer']), $letters, true);
-                    if ($correctIndex === false) {
-                        $correctIndex = 0;
-                    }
-                    $isCorrect = ($selectedIndex === $correctIndex) ? 1 : 0;
-
-                    $username  = !empty($user['username']) ? substr($user['username'], 0, 255) : null;
-                    $firstName = !empty($user['first_name']) ? substr($user['first_name'], 0, 255) : null;
-                    $lastName  = !empty($user['last_name']) ? substr($user['last_name'], 0, 255) : null;
-
-                    $saveStmt = $pdo->prepare("
-                        INSERT INTO tg_quiz_responses
-                            (session_id, question_id, question_number, telegram_poll_id,
-                             user_id, username, first_name, last_name, selected_option_id, is_correct, answered_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
-                        ON DUPLICATE KEY UPDATE
-                            username = VALUES(username),
-                            first_name = VALUES(first_name),
-                            last_name = VALUES(last_name),
-                            selected_option_id = VALUES(selected_option_id),
-                            is_correct = VALUES(is_correct),
-                            answered_at = NOW()
-                    ");
-                    $saveStmt->execute([
-                        (int)$question['session_id'],
-                        (int)$question['question_id'],
-                        (int)$question['question_number'],
-                        $pollId,
-                        $userId,
-                        $username,
-                        $firstName,
-                        $lastName,
-                        $selectedIndex,
-                        $isCorrect
-                    ]);
-
-                    logWebhookEvent('POLL_ANSWER', "Poll {$pollId}, User {$userId} (@{$username}), Option {$selectedIndex}, Correct: {$isCorrect}");
-                }
-            } else {
-                logWebhookEvent('POLL_NOT_FOUND', "Poll ID {$pollId} not found in tg_quiz_logs");
-            }
+        $recorded = function_exists('recordTelegramPollAnswer') ? recordTelegramPollAnswer($pdo, $answer) : false;
+        if ($recorded) {
+            logWebhookEvent('POLL_ANSWER', "Poll {$pollId}, User {$userId} (@{$username}) recorded successfully.");
+        } else {
+            logWebhookEvent('POLL_FAILED', "Poll ID {$pollId} could not be recorded in database.");
         }
     }
 

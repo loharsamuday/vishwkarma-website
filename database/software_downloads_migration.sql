@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS software_downloads (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    software_name VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL,
+    version VARCHAR(100) NOT NULL,
+    short_description TEXT NOT NULL,
+    full_description TEXT NULL,
+    software_icon VARCHAR(255) NULL,
+    apk_filename VARCHAR(255) NOT NULL,
+    apk_original_name VARCHAR(255) NOT NULL,
+    file_size BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    download_count INT UNSIGNED NOT NULL DEFAULT 0,
+    status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+    featured TINYINT(1) NOT NULL DEFAULT 0,
+    release_date DATE NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uq_software_slug (slug),
+    KEY idx_status_featured (status, featured),
+    KEY idx_created_at (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

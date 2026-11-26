@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Video Editor - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/editor.css">
+    <link rel="stylesheet" href="assets/css/timeline.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <!-- Google Fonts for Typography & Hindi Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&family=Pacifico&family=Poppins:wght@500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+</head>
+<body class="editor-wrapper">
+    <!-- TOP TOOLBAR -->
+    <header class="editor-topbar">
+        <div class="topbar-left">
+            <a href="dashboard.html" class="topbar-brand" title="Back to Dashboard">
+                <div class="brand-icon-sm">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Studio</span>
+            </a>
+            <a href="photo-studio.html" class="topbar-btn" title="Open Photo & Image Studio" style="margin-left: 6px; font-size: 11px;">
+                <span>📷 Photo Studio</span>
+            </a>
+            <span class="timeline-divider"></span>
+            <input type="text" id="project-title-input" class="project-title-input" value="Untitled Project" title="Click to rename project" />
+        </div>
+
+        <div class="topbar-center">
+            <div class="aspect-select-wrapper">
+                <select id="aspect-ratio-selector" title="Aspect Ratio">
+                    <option value="16:9">16:9 Widescreen (YouTube / TV)</option>
+                    <option value="9:16">9:16 Vertical (Reels / Shorts)</option>
+                    <option value="1:1">1:1 Square (Instagram Post)</option>
+                    <option value="4:5">4:5 Portrait (Feed)</option>
+                </select>
+            </div>
+            <button class="topbar-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                <span>Undo</span>
+            </button>
+            <button class="topbar-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+                <span>Redo</span>
+            </button>
+        </div>
+
+        <div class="topbar-right">
+            <!-- Project File JSON I/O -->
+            <button class="topbar-btn" id="btn-export-json" title="Export Project File (.vproj)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Save File</span>
+            </button>
+            <label class="topbar-btn" style="cursor: pointer;" title="Import Project File (.vproj)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Open</span>
+                <input type="file" id="import-json-input" accept=".vproj,.json" style="display: none;" />
+            </label>
+
+            <button class="btn-secondary" id="btn-save" title="Save Project (Ctrl+S)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Save</span>
+            </button>
+            <button class="btn-primary" id="btn-export" title="Export Video">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Export Video</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN MIDDLE WORKSPACE -->
+    <main class="editor-workspace">
+        <!-- LEFT SIDEBAR (Tabs & Media Library / Slide-up sheet on mobile) -->
+        <aside class="editor-sidebar-left" id="studio-sidebar-container">
+            <!-- Rendered by MediaLibrary -->
+        </aside>
+
+        <!-- CENTER VIEWPORT (Canvas & Player) -->
+        <section class="editor-viewport-center">
+            <div class="canvas-container-outer">
+                <div class="canvas-aspect-wrapper">
+                    <canvas id="studio-canvas" width="1920" height="1080"></canvas>
+                </div>
+            </div>
+
+            <!-- Viewport Player Controls -->
+            <div class="viewport-controls-bar">
+                <div class="playback-controls">
+                    <button class="playback-btn" id="btn-step-back" title="Previous Frame (Left Arrow)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                    </button>
+                    <button class="playback-btn playback-btn-primary" id="btn-play-pause" title="Play / Pause (Space)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                    <button class="playback-btn" id="btn-step-fwd" title="Next Frame (Right Arrow)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                    </button>
+                    <button class="playback-btn" id="btn-toggle-loop" title="Loop Playback">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    </button>
+                    <button class="playback-btn" id="btn-fullscreen-preview" title="Fullscreen Preview (F)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR (Inspector / Slide-up sheet on mobile) -->
+        <aside class="editor-sidebar-right" id="studio-inspector-container">
+            <!-- Rendered by InspectorPanel -->
+        </aside>
+    </main>
+
+    <!-- MOBILE SELECTED CLIP FLOATING ACTION BAR -->
+    <div class="mobile-clip-actions-bar" id="mobile-clip-actions-bar">
+        <button class="mobile-action-pill" id="btn-mob-split">✂ Split</button>
+        <button class="mobile-action-pill" id="btn-mob-duplicate">📋 Duplicate</button>
+        <button class="mobile-action-pill" id="btn-mob-delete">🗑 Delete</button>
+        <button class="mobile-action-pill" id="btn-mob-inspect">⚙ Properties</button>
+        <button class="mobile-action-pill" id="btn-mob-anim">✨ Animations</button>
+    </div>
+
+    <!-- BOTTOM MULTI-TRACK TIMELINE -->
+    <footer class="editor-timeline-bottom" id="studio-timeline-container">
+        <!-- Rendered by Timeline -->
+    </footer>
+
+    <!-- MOBILE BOTTOM NAVIGATION DOCK (CapCut Style) -->
+    <nav class="mobile-bottom-dock" id="mobile-bottom-dock">
+        <button class="dock-btn active" data-dock="timeline" id="dock-btn-timeline">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="8" y1="4" x2="8" y2="20"/><line x1="16" y1="4" x2="16" y2="20"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+            <span>Timeline</span>
+        </button>
+        <button class="dock-btn" data-dock="media" id="dock-btn-media">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Media</span>
+        </button>
+        <button class="dock-btn" data-dock="text" id="dock-btn-text">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            <span>Text</span>
+        </button>
+        <button class="dock-btn" data-dock="audio" id="dock-btn-audio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span>Audio</span>
+        </button>
+        <button class="dock-btn" data-dock="fx" id="dock-btn-fx">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            <span>FX</span>
+        </button>
+        <button class="dock-btn" data-dock="inspector" id="dock-btn-inspector">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Edit</span>
+        </button>
+    </nav>
+
+    <!-- MOBILE SHEET BACKDROP -->
+    <div class="mobile-sheet-backdrop" id="mobile-sheet-backdrop"></div>
+
+    <!-- FULLSCREEN IMMERSIVE PREVIEW OVERLAY -->
+    <div class="fullscreen-preview-overlay" id="fullscreen-preview-overlay">
+        <button class="fullscreen-close-btn" id="btn-close-fullscreen" title="Exit Fullscreen">&times;</button>
+        <div class="fullscreen-canvas-box">
+            <canvas id="fullscreen-canvas"></canvas>
+        </div>
+        <div class="fullscreen-floating-bar">
+            <button class="playback-btn" id="btn-fs-play" style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #000;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <input type="range" id="fs-scrubber" min="0" max="60" step="0.1" value="0" style="width: 140px; cursor: pointer;">
+            <span id="fs-time-display" style="font-family: monospace; font-size: 12px; color: #ffffff; min-width: 60px;">00:00</span>
+        </div>
+    </div>
+
+    <!-- MOBILE VOICEOVER RECORDER MODAL -->
+    <div class="modal-overlay" id="mobile-recorder-modal">
+        <div class="modal-dialog" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3>🎙️ Live Voiceover Recording</h3>
+                <button type="button" class="modal-close-btn" id="btn-close-recorder">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="voiceover-recorder-box">
+                    <p style="font-size: 13px; color: var(--text-muted);">
+                        Record microphone voiceover narration directly into your timeline at the current playhead position.
+                    </p>
+                    <div class="voiceover-vu-meter">
+                        <canvas id="voiceover-vu-canvas" class="voiceover-vu-canvas" width="360" height="36"></canvas>
+                    </div>
+                    <div style="font-family: monospace; font-size: 20px; font-weight: 700; color: #ffffff;" id="voiceover-timer">00:00.0</div>
+                    <button type="button" class="recorder-mic-btn" id="btn-toggle-voiceover-rec">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                    <span id="voiceover-status-text" style="font-size: 12px; color: var(--text-dim);">Tap to Start Recording</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Application Entry Point -->
+    <script type="module" src="src/core/app.js"></script>
+</body>
+</html>

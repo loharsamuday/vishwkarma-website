@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <title>Custom Print Layout - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/photo-studio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="print-sheet-4x6.html" class="btn-primary">🖨️ 4x6 Print Sheet</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Studio Workspace Layout (3-Panel) -->
+    <div class="photo-studio-workspace">
+        <!-- 1. Left Sidebar: 17 Tools & Custom Paper Layout -->
+        <aside class="photo-tool-sidebar">
+            <div class="photo-sidebar-header">
+                <span class="photo-sidebar-title">Photo Studio Tools</span>
+                <span class="photo-nav-badge">17 Tools</span>
+            </div>
+            <nav class="photo-tools-nav">
+                <div class="photo-nav-category">Main Studio</div>
+                <a href="photo-studio.html" class="photo-nav-item" data-tool="dashboard">
+                    <span class="photo-nav-icon">📊</span>
+                    <span>Studio Dashboard</span>
+                </a>
+
+                <div class="photo-nav-category">ID & Passport Photos</div>
+                <a href="passport-photo.html" class="photo-nav-item" data-tool="passport-photo">
+                    <span class="photo-nav-icon">🪪</span>
+                    <span>Passport Photo Maker</span>
+                </a>
+                <a href="indian-passport.html" class="photo-nav-item" data-tool="indian-passport">
+                    <span class="photo-nav-icon">🇮🇳</span>
+                    <span>Indian Passport Photo</span>
+                    <span class="photo-nav-badge">35x45</span>
+                </a>
+                <a href="visa-photo.html" class="photo-nav-item" data-tool="visa-photo">
+                    <span class="photo-nav-icon">✈️</span>
+                    <span>Visa Photo Maker</span>
+                </a>
+                <a href="aadhaar-photo.html" class="photo-nav-item" data-tool="aadhaar-photo">
+                    <span class="photo-nav-icon">🆔</span>
+                    <span>Aadhaar Photo Resizer</span>
+                </a>
+                <a href="pan-card.html" class="photo-nav-item" data-tool="pan-card">
+                    <span class="photo-nav-icon">💳</span>
+                    <span>PAN Card Photo Resizer</span>
+                    <span class="photo-nav-badge">&lt;50KB</span>
+                </a>
+                <a href="exam-photo.html" class="photo-nav-item" data-tool="exam-photo">
+                    <span class="photo-nav-icon">📝</span>
+                    <span>Exam Form Photo Resizer</span>
+                </a>
+                <a href="signature-resizer.html" class="photo-nav-item" data-tool="signature-resizer">
+                    <span class="photo-nav-icon">✍️</span>
+                    <span>Signature Resizer</span>
+                    <span class="photo-nav-badge">Ink</span>
+                </a>
+
+                <div class="photo-nav-category">Dimensions & Quality</div>
+                <a href="pixel-resizer.html" class="photo-nav-item" data-tool="pixel-resizer">
+                    <span class="photo-nav-icon">📐</span>
+                    <span>Custom Pixel Resizer</span>
+                </a>
+                <a href="dimension-converter.html" class="photo-nav-item" data-tool="dimension-converter">
+                    <span class="photo-nav-icon">🔄</span>
+                    <span>Image Dimension Converter</span>
+                </a>
+                <a href="image-compressor.html" class="photo-nav-item" data-tool="image-compressor">
+                    <span class="photo-nav-icon">🗜️</span>
+                    <span>Image KB/MB Compressor</span>
+                </a>
+                <a href="crop-rotate.html" class="photo-nav-item" data-tool="crop-rotate">
+                    <span class="photo-nav-icon">✂️</span>
+                    <span>Image Crop & Rotate</span>
+                </a>
+                <a href="background-changer.html" class="photo-nav-item" data-tool="background-changer">
+                    <span class="photo-nav-icon">🎨</span>
+                    <span>Background Changer</span>
+                </a>
+                <a href="format-converter.html" class="photo-nav-item" data-tool="format-converter">
+                    <span class="photo-nav-icon">🔀</span>
+                    <span>Image Format Converter</span>
+                </a>
+
+                <div class="photo-nav-category">Batch & Printing</div>
+                <a href="bulk-resizer.html" class="photo-nav-item" data-tool="bulk-resizer">
+                    <span class="photo-nav-icon">📦</span>
+                    <span>Bulk Photo Resizer</span>
+                    <span class="photo-nav-badge">ZIP</span>
+                </a>
+                <a href="print-sheet-4x6.html" class="photo-nav-item" data-tool="print-sheet-4x6">
+                    <span class="photo-nav-icon">🖨️</span>
+                    <span>4x6 Photo Print Sheet</span>
+                    <span class="photo-nav-badge">300 DPI</span>
+                </a>
+                <a href="custom-print-layout.html" class="photo-nav-item active" data-tool="custom-print-layout">
+                    <span class="photo-nav-icon">📄</span>
+                    <span>Custom Print Layout</span>
+                </a>
+            </nav>
+
+            <!-- Custom Paper Controls -->
+            <div class="tool-controls-panel">
+                <h4>📄 Paper & Sheet Size</h4>
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Paper Size</label>
+                    <select id="sheet-type">
+                        <option value="sheet-a4" selected>A4 Document Paper (210 × 297 mm)</option>
+                        <option value="sheet-4x6">4 × 6 inch Photo Paper (102 × 152 mm)</option>
+                        <option value="sheet-5x7">5 × 7 inch Photo Paper (127 × 178 mm)</option>
+                        <option value="sheet-6x8">6 × 8 inch Photo Paper (152 × 203 mm)</option>
+                        <option value="sheet-a5">A5 Paper (148 × 210 mm)</option>
+                        <option value="sheet-letter">US Letter (8.5 × 11 inch)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Number of Copies</label>
+                    <input type="number" id="sheet-copies" value="24" min="1" max="60">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div class="form-group">
+                        <label>Photo W (mm)</label>
+                        <input type="number" id="photo-w-mm" value="35" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Photo H (mm)</label>
+                        <input type="number" id="photo-h-mm" value="45" step="0.5">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div class="form-group">
+                        <label>Gap (mm)</label>
+                        <input type="number" id="sheet-gap-mm" value="3.0" min="0" max="20" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Margin (mm)</label>
+                        <input type="number" id="sheet-margin-mm" value="8.0" min="0" max="40" step="0.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="chk-cutting-guides" checked style="accent-color: var(--primary);">
+                        <span>Draw Scissors Cutting Lines</span>
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Centre Panel: Interactive Sheet Canvas -->
+        <main class="photo-center-workspace">
+            <div class="photo-top-toolbar">
+                <div class="photo-tool-title-group">
+                    <h2>Custom Multi-Photo Print Layout</h2>
+                    <span class="photo-tool-tag" id="sheet-info-tag">A4 Paper • 24 Copies</span>
+                </div>
+                <div class="photo-canvas-actions">
+                    <button type="button" class="btn-primary" id="btn-print-browser" style="font-size: 12px; padding: 6px 14px;">🖨️ Print Direct</button>
+                    <label class="btn-secondary" style="font-size: 12px; padding: 6px 12px; cursor: pointer;">
+                        📁 Replace Photo
+                        <input type="file" id="sheet-file-input" accept="image/*" style="display: none;">
+                    </label>
+                </div>
+            </div>
+
+            <div class="photo-viewport-container" id="photo-viewport" style="background-color: #0b0f17;">
+                <div class="photo-empty-dropzone" id="photo-dropzone">
+                    <div class="dropzone-icon">📄</div>
+                    <h3>Upload Photo for Custom Print Sheet</h3>
+                    <p>Print on A4, A5, 5×7", 6×8" or US Letter paper.<br>Automatically arranges photos with customizable grid gaps and margins.</p>
+                    <button type="button" class="btn-primary">Select Photo</button>
+                </div>
+
+                <div class="canvas-wrapper" id="canvas-wrapper" style="display: none; background: #ffffff;">
+                    <canvas id="sheet-canvas"></canvas>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Right Panel: Inspector & Download -->
+        <aside class="photo-inspector-panel">
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>Sheet Dimensions</span>
+                    <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: var(--accent-emerald);">300 DPI</span>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Paper Type</div>
+                        <div class="dim-box-val" id="stat-paper-name">A4 (210×297mm)</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Print Pixels</div>
+                        <div class="dim-box-val" id="stat-pixels">2480 × 3508 px</div>
+                    </div>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Arranged Copies</div>
+                        <div class="dim-box-val" id="stat-copies">24 Photos</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Photo Size</div>
+                        <div class="dim-box-val" id="stat-photo-size">35 × 45 mm</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inspector-section-card" style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="btn-primary" id="btn-download-sheet-jpg" style="width: 100%; justify-content: center; font-size: 14px; padding: 12px;">
+                    📥 Download Print Sheet (300 DPI JPG)
+                </button>
+                <button type="button" class="btn-secondary" id="btn-download-sheet-png" style="font-size: 12px; justify-content: center;">
+                    Save Sheet as Lossless PNG
+                </button>
+                <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 6px 0;">
+                <button type="button" class="btn-secondary" id="btn-print-sidebar" style="font-size: 13px; justify-content: center; background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.3); color: var(--primary);">
+                    🖨️ Direct Browser Print (100% Scale)
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="libraries/jszip.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/mobile-nav.js"></script>
+    <script src="src/photo/preset-manager.js"></script>
+    <script src="src/photo/image-processor.js"></script>
+    <script src="src/photo/print-sheet-engine.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let loadedImg = null;
+            const dropzone = document.getElementById('photo-dropzone');
+            const fileInput = document.getElementById('sheet-file-input');
+            const canvasWrapper = document.getElementById('canvas-wrapper');
+            const canvas = document.getElementById('sheet-canvas');
+
+            const selSheet = document.getElementById('sheet-type');
+            const inputCopies = document.getElementById('sheet-copies');
+            const inputW = document.getElementById('photo-w-mm');
+            const inputH = document.getElementById('photo-h-mm');
+            const inputGap = document.getElementById('sheet-gap-mm');
+            const inputMargin = document.getElementById('sheet-margin-mm');
+            const chkGuides = document.getElementById('chk-cutting-guides');
+
+            const statPaper = document.getElementById('stat-paper-name');
+            const statPixels = document.getElementById('stat-pixels');
+            const statCopies = document.getElementById('stat-copies');
+            const statPhotoSize = document.getElementById('stat-photo-size');
+            const infoTag = document.getElementById('sheet-info-tag');
+
+            async function handleFile(file) {
+                try {
+                    const loaded = await ImageProcessor.loadImage(file);
+                    loadedImg = loaded.img;
+                    dropzone.style.display = 'none';
+                    canvasWrapper.style.display = 'block';
+                    renderSheet();
+                    Utils.showToast(`Loaded ${loaded.name}`, 'success');
+                } catch (e) {
+                    Utils.showToast(`Failed: ${e.message}`, 'error');
+                }
+            }
+
+            dropzone.onclick = () => fileInput.click();
+            fileInput.onchange = (e) => { if (e.target.files.length) handleFile(e.target.files[0]); };
+            dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); };
+            dropzone.ondragleave = () => dropzone.classList.remove('drag-over');
+            dropzone.ondrop = (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('drag-over');
+                if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+            };
+
+            [selSheet, inputCopies, inputW, inputH, inputGap, inputMargin, chkGuides].forEach(ctrl => {
+                ctrl.addEventListener('change', renderSheet);
+                ctrl.addEventListener('input', renderSheet);
+            });
+
+            function renderSheet() {
+                if (!loadedImg) return;
+
+                const sheetType = selSheet.value;
+                const copies = Number(inputCopies.value) || 12;
+                const wMm = Number(inputW.value) || 35;
+                const hMm = Number(inputH.value) || 45;
+                const gap = Number(inputGap.value) || 3.0;
+                const margin = Number(inputMargin.value) || 8.0;
+                const guides = chkGuides.checked;
+
+                const sheetPreset = PresetManager.getPresetById(sheetType);
+                if (sheetPreset) {
+                    statPaper.textContent = sheetPreset.name;
+                    statPixels.textContent = `${sheetPreset.widthPx} × ${sheetPreset.heightPx} px`;
+                }
+
+                statCopies.textContent = `${copies} Photos`;
+                statPhotoSize.textContent = `${wMm} × ${hMm} mm`;
+                infoTag.textContent = `${selSheet.options[selSheet.selectedIndex].text.split('(')[0]} • ${copies} Copies • 300 DPI`;
+
+                const sheet = PrintSheetEngine.renderSheet(loadedImg, {
+                    sheetType,
+                    copies,
+                    photoWidthMm: wMm,
+                    photoHeightMm: hMm,
+                    gapMm: gap,
+                    marginMm: margin,
+                    cuttingGuides: guides
+                });
+
+                canvas.width = sheet.width;
+                canvas.height = sheet.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(sheet, 0, 0);
+            }
+
+            document.getElementById('btn-print-browser').onclick = () => window.print();
+            document.getElementById('btn-print-sidebar').onclick = () => window.print();
+
+            document.getElementById('btn-download-sheet-jpg').onclick = async () => {
+                if (!canvas.width) { Utils.showToast('Upload a photo first', 'warning'); return; }
+                const blob = await ImageProcessor.exportToBlob(canvas, 'image/jpeg', 0.95, 300);
+                Utils.downloadBlob(blob, `custom_print_sheet_${selSheet.value}_300dpi.jpg`);
+                Utils.showToast('Downloaded Custom Print Sheet (300 DPI JPG)', 'success');
+            };
+
+            document.getElementById('btn-download-sheet-png').onclick = async () => {
+                if (!canvas.width) { Utils.showToast('Upload a photo first', 'warning'); return; }
+                const blob = await ImageProcessor.exportToBlob(canvas, 'image/png', 1.0, 300);
+                Utils.downloadBlob(blob, `custom_print_sheet_${selSheet.value}_300dpi.png`);
+                Utils.showToast('Downloaded Custom Print Sheet (300 DPI PNG)', 'success');
+            };
+        });
+    </script>
+</body>
+</html>

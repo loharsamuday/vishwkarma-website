@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <title>Bulk Photo Resizer - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/photo-studio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="print-sheet-4x6.html" class="btn-primary">🖨️ 4x6 Print Sheet</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Studio Workspace Layout (3-Panel) -->
+    <div class="photo-studio-workspace" style="grid-template-columns: var(--photo-sidebar-width) 1fr var(--photo-inspector-width);">
+        <!-- 1. Left Sidebar: 17 Tools & Bulk Parameters -->
+        <aside class="photo-tool-sidebar">
+            <div class="photo-sidebar-header">
+                <span class="photo-sidebar-title">Photo Studio Tools</span>
+                <span class="photo-nav-badge">17 Tools</span>
+            </div>
+            <nav class="photo-tools-nav">
+                <div class="photo-nav-category">Main Studio</div>
+                <a href="photo-studio.html" class="photo-nav-item" data-tool="dashboard">
+                    <span class="photo-nav-icon">📊</span>
+                    <span>Studio Dashboard</span>
+                </a>
+
+                <div class="photo-nav-category">ID & Passport Photos</div>
+                <a href="passport-photo.html" class="photo-nav-item" data-tool="passport-photo">
+                    <span class="photo-nav-icon">🪪</span>
+                    <span>Passport Photo Maker</span>
+                </a>
+                <a href="indian-passport.html" class="photo-nav-item" data-tool="indian-passport">
+                    <span class="photo-nav-icon">🇮🇳</span>
+                    <span>Indian Passport Photo</span>
+                    <span class="photo-nav-badge">35x45</span>
+                </a>
+                <a href="visa-photo.html" class="photo-nav-item" data-tool="visa-photo">
+                    <span class="photo-nav-icon">✈️</span>
+                    <span>Visa Photo Maker</span>
+                </a>
+                <a href="aadhaar-photo.html" class="photo-nav-item" data-tool="aadhaar-photo">
+                    <span class="photo-nav-icon">🆔</span>
+                    <span>Aadhaar Photo Resizer</span>
+                </a>
+                <a href="pan-card.html" class="photo-nav-item" data-tool="pan-card">
+                    <span class="photo-nav-icon">💳</span>
+                    <span>PAN Card Photo Resizer</span>
+                    <span class="photo-nav-badge">&lt;50KB</span>
+                </a>
+                <a href="exam-photo.html" class="photo-nav-item" data-tool="exam-photo">
+                    <span class="photo-nav-icon">📝</span>
+                    <span>Exam Form Photo Resizer</span>
+                </a>
+                <a href="signature-resizer.html" class="photo-nav-item" data-tool="signature-resizer">
+                    <span class="photo-nav-icon">✍️</span>
+                    <span>Signature Resizer</span>
+                    <span class="photo-nav-badge">Ink</span>
+                </a>
+
+                <div class="photo-nav-category">Dimensions & Quality</div>
+                <a href="pixel-resizer.html" class="photo-nav-item" data-tool="pixel-resizer">
+                    <span class="photo-nav-icon">📐</span>
+                    <span>Custom Pixel Resizer</span>
+                </a>
+                <a href="dimension-converter.html" class="photo-nav-item" data-tool="dimension-converter">
+                    <span class="photo-nav-icon">🔄</span>
+                    <span>Image Dimension Converter</span>
+                </a>
+                <a href="image-compressor.html" class="photo-nav-item" data-tool="image-compressor">
+                    <span class="photo-nav-icon">🗜️</span>
+                    <span>Image KB/MB Compressor</span>
+                </a>
+                <a href="crop-rotate.html" class="photo-nav-item" data-tool="crop-rotate">
+                    <span class="photo-nav-icon">✂️</span>
+                    <span>Image Crop & Rotate</span>
+                </a>
+                <a href="background-changer.html" class="photo-nav-item" data-tool="background-changer">
+                    <span class="photo-nav-icon">🎨</span>
+                    <span>Background Changer</span>
+                </a>
+                <a href="format-converter.html" class="photo-nav-item" data-tool="format-converter">
+                    <span class="photo-nav-icon">🔀</span>
+                    <span>Image Format Converter</span>
+                </a>
+
+                <div class="photo-nav-category">Batch & Printing</div>
+                <a href="bulk-resizer.html" class="photo-nav-item active" data-tool="bulk-resizer">
+                    <span class="photo-nav-icon">📦</span>
+                    <span>Bulk Photo Resizer</span>
+                    <span class="photo-nav-badge">ZIP</span>
+                </a>
+                <a href="print-sheet-4x6.html" class="photo-nav-item" data-tool="print-sheet-4x6">
+                    <span class="photo-nav-icon">🖨️</span>
+                    <span>4x6 Photo Print Sheet</span>
+                    <span class="photo-nav-badge">300 DPI</span>
+                </a>
+                <a href="custom-print-layout.html" class="photo-nav-item" data-tool="custom-print-layout">
+                    <span class="photo-nav-icon">📄</span>
+                    <span>Custom Print Layout</span>
+                </a>
+            </nav>
+
+            <!-- Bulk Resizer Parameters -->
+            <div class="tool-controls-panel">
+                <h4>📦 Batch Resize Settings</h4>
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Common Dimension Preset</label>
+                    <select id="bulk-preset">
+                        <option value="custom" selected>Custom Pixels</option>
+                        <option value="passport">Indian Passport (413 × 531 px)</option>
+                        <option value="us-visa">US Visa 2x2" (600 × 600 px)</option>
+                        <option value="pan">PAN Card (213 × 213 px)</option>
+                        <option value="hd">Full HD 1080p (1920 × 1080 px)</option>
+                        <option value="instagram">Instagram 1:1 (1080 × 1080 px)</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div class="form-group">
+                        <label>Target Width (px)</label>
+                        <input type="number" id="bulk-width" value="800">
+                    </div>
+                    <div class="form-group">
+                        <label>Target Height (px)</label>
+                        <input type="number" id="bulk-height" value="800">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Common DPI</label>
+                    <select id="bulk-dpi">
+                        <option value="72">72 DPI</option>
+                        <option value="96">96 DPI</option>
+                        <option value="200">200 DPI</option>
+                        <option value="300" selected>300 DPI (Print)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 8px;">
+                    <label>Common Output Format</label>
+                    <select id="bulk-format">
+                        <option value="image/jpeg" selected>JPG / JPEG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WEBP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>File Size Limit (Optional KB)</label>
+                    <input type="number" id="bulk-target-kb" placeholder="e.g. 100" min="10">
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Centre Panel: Multi-File Queue & Progress -->
+        <main class="photo-center-workspace">
+            <div class="photo-top-toolbar">
+                <div class="photo-tool-title-group">
+                    <h2>Bulk Photo Resizer & Batch Processing</h2>
+                    <span class="photo-tool-tag" id="batch-count-tag">0 Photos Selected</span>
+                </div>
+                <div class="photo-canvas-actions">
+                    <button type="button" class="btn-primary" id="btn-process-all" style="font-size: 12px; padding: 6px 14px;">⚡ Process All Photos</button>
+                    <button type="button" class="btn-secondary" id="btn-clear-batch" style="font-size: 12px; padding: 6px 12px;">Clear All</button>
+                </div>
+            </div>
+
+            <div class="photo-viewport-container" style="display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 20px;">
+                <!-- Multi-file Dropzone -->
+                <div class="photo-empty-dropzone" id="bulk-dropzone" style="max-width: 100%; margin-bottom: 16px; padding: 32px 20px;">
+                    <div class="dropzone-icon" style="font-size: 36px; margin-bottom: 8px;">📦</div>
+                    <h3 style="font-size: 16px;">Drop Multiple Photos Here to Batch Resize</h3>
+                    <p style="margin-bottom: 12px;">Select 10, 20 or more images simultaneously. Batch resize and download all in a ZIP file.</p>
+                    <label class="btn-primary" style="cursor: pointer;">
+                        Choose Multiple Photos
+                        <input type="file" id="bulk-file-input" accept="image/*" multiple style="display: none;">
+                    </label>
+                </div>
+
+                <!-- Processed Queue List -->
+                <div class="batch-queue-list" id="batch-queue-container" style="flex: 1;">
+                    <!-- Items will be injected dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. Right Panel: Batch Stats & ZIP Download -->
+        <aside class="photo-inspector-panel">
+            <div class="inspector-section-card">
+                <div class="inspector-section-title">
+                    <span>Batch Statistics</span>
+                    <span class="badge" id="batch-status-badge">Ready</span>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Total Selected</div>
+                        <div class="dim-box-val" id="stat-total">0 Photos</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Processed</div>
+                        <div class="dim-box-val" id="stat-processed" style="color: var(--accent-emerald);">0 Photos</div>
+                    </div>
+                </div>
+                <div class="dimension-compare-grid">
+                    <div class="dim-box">
+                        <div class="dim-box-label">Total Input Size</div>
+                        <div class="dim-box-val" id="stat-input-size">0 KB</div>
+                    </div>
+                    <div class="dim-box">
+                        <div class="dim-box-label">Total Output Size</div>
+                        <div class="dim-box-val" id="stat-output-size">0 KB</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inspector-section-card" style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="btn-primary" id="btn-download-zip" style="width: 100%; justify-content: center; font-size: 14px; padding: 12px;" disabled>
+                    📦 Download All as ZIP
+                </button>
+                <div style="font-size: 11px; color: var(--text-muted); text-align: center;">
+                    Bundles all processed images into a clean, standard <code>.zip</code> file.
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Scripts -->
+    <script src="libraries/jszip.min.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/mobile-nav.js"></script>
+    <script src="src/photo/preset-manager.js"></script>
+    <script src="src/photo/image-processor.js"></script>
+    <script src="src/photo/compressor.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dropzone = document.getElementById('bulk-dropzone');
+            const fileInput = document.getElementById('bulk-file-input');
+            const queueContainer = document.getElementById('batch-queue-container');
+            const btnProcess = document.getElementById('btn-process-all');
+            const btnZip = document.getElementById('btn-download-zip');
+            const btnClear = document.getElementById('btn-clear-batch');
+
+            const statTotal = document.getElementById('stat-total');
+            const statProcessed = document.getElementById('stat-processed');
+            const statInput = document.getElementById('stat-input-size');
+            const statOutput = document.getElementById('stat-output-size');
+            const countTag = document.getElementById('batch-count-tag');
+
+            let queue = []; // { file, img, processedBlob, processedName, sizeIn, sizeOut, status }
+
+            // Preset handler
+            document.getElementById('bulk-preset').addEventListener('change', (e) => {
+                const val = e.target.value;
+                const wInput = document.getElementById('bulk-width');
+                const hInput = document.getElementById('bulk-height');
+                if (val === 'passport') { wInput.value = 413; hInput.value = 531; }
+                else if (val === 'us-visa') { wInput.value = 600; hInput.value = 600; }
+                else if (val === 'pan') { wInput.value = 213; hInput.value = 213; }
+                else if (val === 'hd') { wInput.value = 1920; hInput.value = 1080; }
+                else if (val === 'instagram') { wInput.value = 1080; hInput.value = 1080; }
+            });
+
+            // Drag and drop
+            dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('drag-over');
+                if (e.dataTransfer.files && e.dataTransfer.files.length) {
+                    addFilesToQueue(e.dataTransfer.files);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length) {
+                    addFilesToQueue(e.target.files);
+                }
+            });
+
+            function addFilesToQueue(files) {
+                for (let i = 0; i < files.length; i++) {
+                    const f = files[i];
+                    if (f.type.startsWith('image/')) {
+                        queue.push({
+                            file: f,
+                            img: null,
+                            processedBlob: null,
+                            processedName: '',
+                            sizeIn: f.size,
+                            sizeOut: 0,
+                            status: 'pending'
+                        });
+                    }
+                }
+                renderQueueUI();
+            }
+
+            function renderQueueUI() {
+                queueContainer.innerHTML = '';
+                let totalIn = 0, totalOut = 0, doneCount = 0;
+
+                queue.forEach((item, idx) => {
+                    totalIn += item.sizeIn;
+                    totalOut += item.sizeOut;
+                    if (item.status === 'done') doneCount++;
+
+                    const div = document.createElement('div');
+                    div.className = 'batch-queue-item';
+
+                    const inKb = (item.sizeIn / 1024).toFixed(1);
+                    const outKb = item.sizeOut > 0 ? (item.sizeOut / 1024).toFixed(1) : '--';
+                    const statusText = item.status === 'done' ? `✓ Done (${outKb} KB)` : (item.status === 'processing' ? '⏳ Resizing...' : 'Pending');
+
+                    div.innerHTML = `
+                        <div style="font-size: 20px;">🖼️</div>
+                        <div class="batch-info">
+                            <div class="batch-name">${item.file.name}</div>
+                            <div class="batch-meta">Input: ${inKb} KB &bull; Status: <span style="color: ${item.status === 'done' ? 'var(--accent-emerald)' : 'var(--text-muted)'}; font-weight: 600;">${statusText}</span></div>
+                        </div>
+                        ${item.status === 'done' ? `<button type="button" class="btn-secondary btn-dl-single" data-idx="${idx}" style="font-size: 11px; padding: 4px 10px;">Download</button>` : ''}
+                    `;
+                    queueContainer.appendChild(div);
+                });
+
+                statTotal.textContent = `${queue.length} Photos`;
+                statProcessed.textContent = `${doneCount} Photos`;
+                statInput.textContent = `${(totalIn / 1024).toFixed(1)} KB`;
+                statOutput.textContent = `${(totalOut / 1024).toFixed(1)} KB`;
+                countTag.textContent = `${queue.length} Photos in Queue`;
+
+                btnZip.disabled = (doneCount === 0);
+
+                document.querySelectorAll('.btn-dl-single').forEach(b => {
+                    b.addEventListener('click', (e) => {
+                        const idx = Number(e.target.getAttribute('data-idx'));
+                        const itm = queue[idx];
+                        if (itm && itm.processedBlob) {
+                            Utils.downloadBlob(itm.processedBlob, itm.processedName);
+                        }
+                    });
+                });
+            }
+
+            btnProcess.addEventListener('click', async () => {
+                if (!queue.length) {
+                    Utils.showToast('Please add images first', 'warning');
+                    return;
+                }
+
+                btnProcess.disabled = true;
+                btnProcess.textContent = 'Processing...';
+
+                const targetW = Number(document.getElementById('bulk-width').value) || 800;
+                const targetH = Number(document.getElementById('bulk-height').value) || 800;
+                const dpi = Number(document.getElementById('bulk-dpi').value) || 300;
+                const fmt = document.getElementById('bulk-format').value;
+                const targetKb = Number(document.getElementById('bulk-target-kb').value) || 0;
+                const ext = fmt.split('/')[1] === 'jpeg' ? 'jpg' : fmt.split('/')[1];
+
+                for (let i = 0; i < queue.length; i++) {
+                    const item = queue[i];
+                    item.status = 'processing';
+                    renderQueueUI();
+
+                    try {
+                        const loaded = await ImageProcessor.loadImage(item.file);
+                        const canvas = ImageProcessor.render(loaded.img, {
+                            targetWidth: targetW,
+                            targetHeight: targetH,
+                            mode: 'fit',
+                            bgColor: '#ffffff'
+                        });
+
+                        let blob;
+                        if (targetKb > 0) {
+                            const comp = await ImageCompressor.compress(canvas, { targetKb, mimeType: fmt });
+                            blob = comp.blob;
+                        } else {
+                            blob = await ImageProcessor.exportToBlob(canvas, fmt, 0.90, dpi);
+                        }
+
+                        item.processedBlob = blob;
+                        item.sizeOut = blob.size;
+                        item.processedName = ImageProcessor.getExportFilename(item.file.name, 'batch', targetW, targetH, 'px', ext);
+                        item.status = 'done';
+                    } catch (err) {
+                        item.status = 'error';
+                    }
+                    renderQueueUI();
+                }
+
+                btnProcess.disabled = false;
+                btnProcess.textContent = '⚡ Process All Photos';
+                Utils.showToast('Batch processing complete!', 'success');
+            });
+
+            btnZip.addEventListener('click', async () => {
+                const doneItems = queue.filter(q => q.status === 'done' && q.processedBlob);
+                if (!doneItems.length) return;
+
+                Utils.showToast('Generating ZIP archive...', 'info');
+                const zip = new JSZip();
+
+                for (const itm of doneItems) {
+                    zip.file(itm.processedName, itm.processedBlob);
+                }
+
+                const zipBlob = await zip.generateAsync({ type: 'blob' });
+                Utils.downloadBlob(zipBlob, `photos_batch_resized_${Date.now()}.zip`);
+                Utils.showToast('Downloaded ZIP file!', 'success');
+            });
+
+            btnClear.addEventListener('click', () => {
+                queue = [];
+                renderQueueUI();
+            });
+        });
+    </script>
+</body>
+</html>

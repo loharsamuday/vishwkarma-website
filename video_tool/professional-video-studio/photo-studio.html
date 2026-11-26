@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <title>Photo & Image Studio - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/photo-studio.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .photo-dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(100vh - 120px);
+        }
+        .tool-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            color: inherit;
+        }
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+        }
+        .tool-card-icon {
+            font-size: 28px;
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: rgba(56, 189, 248, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tool-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+        .tool-card-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0;
+            flex: 1;
+        }
+        .tool-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="passport-photo.html" class="btn-primary">🪪 Passport Maker</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Video Studio</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link active">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+    </aside>
+
+    <!-- Studio Workspace Layout -->
+    <div class="photo-studio-workspace" style="grid-template-columns: var(--photo-sidebar-width) 1fr;">
+        <!-- Left Sidebar: 17 Tools -->
+        <aside class="photo-tool-sidebar">
+            <div class="photo-sidebar-header">
+                <span class="photo-sidebar-title">Photo Studio Tools</span>
+                <span class="photo-nav-badge">17 Tools</span>
+            </div>
+            <nav class="photo-tools-nav">
+                <div class="photo-nav-category">Main Studio</div>
+                <a href="photo-studio.html" class="photo-nav-item active" data-tool="dashboard">
+                    <span class="photo-nav-icon">📊</span>
+                    <span>Studio Dashboard</span>
+                </a>
+
+                <div class="photo-nav-category">ID & Passport Photos</div>
+                <a href="passport-photo.html" class="photo-nav-item" data-tool="passport-photo">
+                    <span class="photo-nav-icon">🪪</span>
+                    <span>Passport Photo Maker</span>
+                </a>
+                <a href="indian-passport.html" class="photo-nav-item" data-tool="indian-passport">
+                    <span class="photo-nav-icon">🇮🇳</span>
+                    <span>Indian Passport Photo</span>
+                    <span class="photo-nav-badge">35x45</span>
+                </a>
+                <a href="visa-photo.html" class="photo-nav-item" data-tool="visa-photo">
+                    <span class="photo-nav-icon">✈️</span>
+                    <span>Visa Photo Maker</span>
+                </a>
+                <a href="aadhaar-photo.html" class="photo-nav-item" data-tool="aadhaar-photo">
+                    <span class="photo-nav-icon">🆔</span>
+                    <span>Aadhaar Photo Resizer</span>
+                </a>
+                <a href="pan-card.html" class="photo-nav-item" data-tool="pan-card">
+                    <span class="photo-nav-icon">💳</span>
+                    <span>PAN Card Photo Resizer</span>
+                    <span class="photo-nav-badge">&lt;50KB</span>
+                </a>
+                <a href="exam-photo.html" class="photo-nav-item" data-tool="exam-photo">
+                    <span class="photo-nav-icon">📝</span>
+                    <span>Exam Form Photo Resizer</span>
+                </a>
+                <a href="signature-resizer.html" class="photo-nav-item" data-tool="signature-resizer">
+                    <span class="photo-nav-icon">✍️</span>
+                    <span>Signature Resizer</span>
+                    <span class="photo-nav-badge">Ink</span>
+                </a>
+
+                <div class="photo-nav-category">Dimensions & Quality</div>
+                <a href="pixel-resizer.html" class="photo-nav-item" data-tool="pixel-resizer">
+                    <span class="photo-nav-icon">📐</span>
+                    <span>Custom Pixel Resizer</span>
+                </a>
+                <a href="dimension-converter.html" class="photo-nav-item" data-tool="dimension-converter">
+                    <span class="photo-nav-icon">🔄</span>
+                    <span>Image Dimension Converter</span>
+                </a>
+                <a href="image-compressor.html" class="photo-nav-item" data-tool="image-compressor">
+                    <span class="photo-nav-icon">🗜️</span>
+                    <span>Image KB/MB Compressor</span>
+                </a>
+                <a href="crop-rotate.html" class="photo-nav-item" data-tool="crop-rotate">
+                    <span class="photo-nav-icon">✂️</span>
+                    <span>Image Crop & Rotate</span>
+                </a>
+                <a href="background-changer.html" class="photo-nav-item" data-tool="background-changer">
+                    <span class="photo-nav-icon">🎨</span>
+                    <span>Background Changer</span>
+                </a>
+                <a href="format-converter.html" class="photo-nav-item" data-tool="format-converter">
+                    <span class="photo-nav-icon">🔀</span>
+                    <span>Image Format Converter</span>
+                </a>
+
+                <div class="photo-nav-category">Batch & Printing</div>
+                <a href="bulk-resizer.html" class="photo-nav-item" data-tool="bulk-resizer">
+                    <span class="photo-nav-icon">📦</span>
+                    <span>Bulk Photo Resizer</span>
+                    <span class="photo-nav-badge">ZIP</span>
+                </a>
+                <a href="print-sheet-4x6.html" class="photo-nav-item" data-tool="print-sheet-4x6">
+                    <span class="photo-nav-icon">🖨️</span>
+                    <span>4x6 Photo Print Sheet</span>
+                    <span class="photo-nav-badge">300 DPI</span>
+                </a>
+                <a href="custom-print-layout.html" class="photo-nav-item" data-tool="custom-print-layout">
+                    <span class="photo-nav-icon">📄</span>
+                    <span>Custom Print Layout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area: 16 Studio Cards Grid -->
+        <main class="photo-center-workspace">
+            <div class="photo-top-toolbar">
+                <div class="photo-tool-title-group">
+                    <h2>Photo & Image Studio Dashboard</h2>
+                    <span class="photo-tool-tag">100% Client-Side Privacy</span>
+                </div>
+                <div class="photo-canvas-actions">
+                    <a href="passport-photo.html" class="btn-primary" style="font-size: 12px; padding: 6px 12px;">+ Open Passport Maker</a>
+                </div>
+            </div>
+
+            <div class="photo-dash-grid">
+                <!-- 1. Passport Photo Maker -->
+                <a href="passport-photo.html" class="tool-card">
+                    <div class="tool-card-icon">🪪</div>
+                    <h3 class="tool-card-title">Passport Size Photo Maker</h3>
+                    <p class="tool-card-desc">Professional passport & ID photo editor with 70–80% head height guides, white background, and standard international presets.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Multi-Country</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 2. Indian Passport Photo -->
+                <a href="indian-passport.html" class="tool-card">
+                    <div class="tool-card-icon">🇮🇳</div>
+                    <h3 class="tool-card-title">Indian Passport Photo</h3>
+                    <p class="tool-card-desc">Official Government of India & Passport Seva Kendra standards: 35×45 mm, 300 DPI, 70-80% face coverage, 10–300 KB compliance.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">35x45 mm</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 3. Visa Photo Maker -->
+                <a href="visa-photo.html" class="tool-card">
+                    <div class="tool-card-icon">✈️</div>
+                    <h3 class="tool-card-title">Visa Photo Maker</h3>
+                    <p class="tool-card-desc">Embassy-approved photo presets for US DS-160 (2x2"), Schengen (35x45mm), UK, Canada, Australia, Singapore, Dubai, and Japan.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">US / Schengen / UK</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 4. Aadhaar Photo Resizer -->
+                <a href="aadhaar-photo.html" class="tool-card">
+                    <div class="tool-card-icon">🆔</div>
+                    <h3 class="tool-card-title">Aadhaar Photo Resizer</h3>
+                    <p class="tool-card-desc">UIDAI self-service portal specifications (200×240 px, &lt;50 KB file size limit) with contrast enhancement and white background.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">UIDAI &lt;50KB</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 5. PAN Card Photo Resizer -->
+                <a href="pan-card.html" class="tool-card">
+                    <div class="tool-card-icon">💳</div>
+                    <h3 class="tool-card-title">PAN Card Photo Resizer</h3>
+                    <p class="tool-card-desc">Official NSDL & UTIITSL requirements: 2.5×3.5 cm (213×213 px at 300 DPI), strictly under 50 KB with compliance validator.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">NSDL / UTI</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 6. Exam Form Photo Resizer -->
+                <a href="exam-photo.html" class="tool-card">
+                    <div class="tool-card-icon">📝</div>
+                    <h3 class="tool-card-title">Exam Form Photo Resizer</h3>
+                    <p class="tool-card-desc">UPSC OTR, SSC CGL/CHSL, IBPS Banking, NTA NEET/JEE, and Railway RRB presets with mandatory Name & Date of Photo bar stamping.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Name & Date Stamp</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 7. Signature Resizer -->
+                <a href="signature-resizer.html" class="tool-card">
+                    <div class="tool-card-icon">✍️</div>
+                    <h3 class="tool-card-title">Signature Resizer</h3>
+                    <p class="tool-card-desc">Remove paper shadows, whiten background to pure #ffffff, enhance blue and black ink strokes, and compress to 10–20 KB.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Ink Enhancer</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 8. Custom Pixel Resizer -->
+                <a href="pixel-resizer.html" class="tool-card">
+                    <div class="tool-card-icon">📐</div>
+                    <h3 class="tool-card-title">Custom Pixel Resizer</h3>
+                    <p class="tool-card-desc">Resize to any dimension in pixels with 5 flexible modes: Fit, Fill, Stretch, Crop to Size, and Maintain Original Ratio.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">5 Resize Modes</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 9. Image Dimension Converter -->
+                <a href="dimension-converter.html" class="tool-card">
+                    <div class="tool-card-icon">🔄</div>
+                    <h3 class="tool-card-title">Image Dimension Converter</h3>
+                    <p class="tool-card-desc">Convert between Pixels, Inches, CM, and MM at 72, 96, 150, 200, 300, and 600 DPI with real-time physical-to-pixel calculations.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">MM / CM / Inch / PX</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 10. Image KB/MB Compressor -->
+                <a href="image-compressor.html" class="tool-card">
+                    <div class="tool-card-icon">🗜️</div>
+                    <h3 class="tool-card-title">Image KB/MB Compressor</h3>
+                    <p class="tool-card-desc">Precision binary-search compressor to target exact file sizes (e.g. 20 KB, 50 KB, 100 KB, 1 MB) without unnecessary quality loss.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Target KB Engine</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 11. Image Crop & Rotate -->
+                <a href="crop-rotate.html" class="tool-card">
+                    <div class="tool-card-icon">✂️</div>
+                    <h3 class="tool-card-title">Image Crop & Rotate</h3>
+                    <p class="tool-card-desc">Interactive crop bounding box with 8 handles, rule-of-thirds grid, 90° rotations, horizontal/vertical flip, and angle straightener.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Angle Straightener</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 12. Background Changer -->
+                <a href="background-changer.html" class="tool-card">
+                    <div class="tool-card-icon">🎨</div>
+                    <h3 class="tool-card-title">Background Changer</h3>
+                    <p class="tool-card-desc">Instant background color changer for passport & portrait photos: pure white, off-white, light blue, light gray, or custom hex color.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">White & Studio Blue</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 13. Image Format Converter -->
+                <a href="format-converter.html" class="tool-card">
+                    <div class="tool-card-icon">🔀</div>
+                    <h3 class="tool-card-title">Image Format Converter</h3>
+                    <p class="tool-card-desc">High-fidelity conversion between JPG, PNG, and WEBP with alpha channel transparency preservation and batch processing.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">JPG / PNG / WEBP</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 14. Bulk Photo Resizer -->
+                <a href="bulk-resizer.html" class="tool-card">
+                    <div class="tool-card-icon">📦</div>
+                    <h3 class="tool-card-title">Bulk Photo Resizer</h3>
+                    <p class="tool-card-desc">Batch upload 10+ photos simultaneously, apply common dimensions, DPI, and format, and download all as a single ZIP file.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">Batch & ZIP</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 15. 4x6 Photo Print Sheet -->
+                <a href="print-sheet-4x6.html" class="tool-card">
+                    <div class="tool-card-icon">🖨️</div>
+                    <h3 class="tool-card-title">4x6 Photo Print Sheet Maker</h3>
+                    <p class="tool-card-desc">Arrange 2, 4, 6, 8, 12, or 16 passport photos on standard 4×6" photo paper at 300 DPI with cutting guides for direct printing.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">4x6" Sheet • 300 DPI</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- 16. Custom Print Layout -->
+                <a href="custom-print-layout.html" class="tool-card">
+                    <div class="tool-card-icon">📄</div>
+                    <h3 class="tool-card-title">Custom Print Layout</h3>
+                    <p class="tool-card-desc">Create custom multi-photo sheets on 5×7", 6×8", A4, A5, and US Letter paper with custom gaps, margins, and cutting guides.</p>
+                    <div class="tool-card-footer">
+                        <span class="photo-nav-badge">A4 / 5x7 / Letter</span>
+                        <span class="btn-secondary" style="font-size: 11px; padding: 4px 10px;">Launch &rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/mobile-nav.js"></script>
+</body>
+</html>

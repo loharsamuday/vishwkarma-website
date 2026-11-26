@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Help & Documentation - Professional Video Studio</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <header class="studio-navbar">
+        <a href="index.html" class="nav-brand">
+            <div class="brand-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <span>Professional Video Studio</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link active">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+
+        <div class="nav-cta">
+            <a href="editor.html" class="btn-primary">Launch Editor</a>
+            <button class="nav-toggle-btn" id="btn-nav-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop"></div>
+    <aside class="mobile-nav-drawer" id="mobile-nav-drawer">
+        <div class="mobile-drawer-header">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </div>
+                <span>Professional Studio</span>
+            </div>
+            <button class="mobile-drawer-close" id="btn-mobile-drawer-close" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-drawer-links">
+            <li><a href="dashboard.html" class="nav-link">Studio Dashboard</a></li>
+            <li><a href="editor.html" class="nav-link">Video Editor</a></li>
+            <li><a href="templates.html" class="nav-link">Templates</a></li>
+            <li><a href="photo-studio.html" class="nav-link">Photo & Image Studio</a></li>
+            <li><a href="projects.html" class="nav-link">My Projects</a></li>
+            <li><a href="help.html" class="nav-link active">Help & Docs</a></li>
+            <li><a href="settings.html" class="nav-link">Settings</a></li>
+        </ul>
+        <div class="mobile-drawer-cta">
+            <a href="editor.html" class="btn-primary" style="width: 100%; text-align: center;">Launch Editor</a>
+        </div>
+    </aside>
+
+    <div class="page-container" style="max-width: 900px;">
+        <div class="page-header">
+            <h1>Help & Documentation</h1>
+            <p>Comprehensive guide to browser-based video editing, shortcuts, animations, and privacy.</p>
+        </div>
+
+        <!-- Privacy & Local Processing Guarantee -->
+        <div class="settings-section-card" style="border-left: 4px solid var(--accent-emerald);">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                <span style="font-size: 22px;">🔒</span>
+                <h3 style="margin: 0; color: #6ee7b7;">100% Client-Side Privacy Guarantee</h3>
+            </div>
+            <p style="margin: 0; line-height: 1.6; color: var(--text-muted);">
+                Professional Video Studio runs <strong>entirely inside your browser</strong>. All uploaded photos, audio tracks, video clips, and rendered exports are processed within your machine's CPU/GPU and temporary memory. No media is ever transmitted across the network or stored on external servers.
+            </p>
+        </div>
+
+        <!-- Keyboard Shortcuts Table -->
+        <div class="settings-section-card">
+            <h3>⌨️ Essential Keyboard Shortcuts</h3>
+            <p>Accelerate your editing workflow with quick hotkeys.</p>
+
+            <table class="shortcuts-table">
+                <thead>
+                    <tr>
+                        <th>Action</th>
+                        <th>Shortcut</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Play / Pause</td>
+                        <td><kbd>Space</kbd></td>
+                        <td>Toggle playback loop on timeline</td>
+                    </tr>
+                    <tr>
+                        <td>Split Clip</td>
+                        <td><kbd>S</kbd></td>
+                        <td>Splits the selected clip into two at the current playhead position</td>
+                    </tr>
+                    <tr>
+                        <td>Delete Clip</td>
+                        <td><kbd>Delete</kbd> or <kbd>Backspace</kbd></td>
+                        <td>Removes the currently selected clip from the project</td>
+                    </tr>
+                    <tr>
+                        <td>Duplicate Clip</td>
+                        <td><kbd>Ctrl</kbd> + <kbd>D</kbd></td>
+                        <td>Clones selected clip and positions copy on the timeline</td>
+                    </tr>
+                    <tr>
+                        <td>Undo</td>
+                        <td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td>
+                        <td>Reverts the most recent timeline or property edit</td>
+                    </tr>
+                    <tr>
+                        <td>Redo</td>
+                        <td><kbd>Ctrl</kbd> + <kbd>Y</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd></td>
+                        <td>Restores previously undone action</td>
+                    </tr>
+                    <tr>
+                        <td>Save Project</td>
+                        <td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
+                        <td>Persists current project state to browser's IndexedDB</td>
+                    </tr>
+                    <tr>
+                        <td>Step Previous Frame</td>
+                        <td><kbd>←</kbd> (Left Arrow)</td>
+                        <td>Steps playhead back by 1 frame (1/30s or 1/60s)</td>
+                    </tr>
+                    <tr>
+                        <td>Step Next Frame</td>
+                        <td><kbd>→</kbd> (Right Arrow)</td>
+                        <td>Steps playhead forward by 1 frame</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Hindi & Unicode Typography Guide -->
+        <div class="settings-section-card">
+            <h3>🔤 Hindi & Regional Language Typography</h3>
+            <p>Guidelines for rendering clean Devanagari text, matras, and conjuncts.</p>
+
+            <div style="background: var(--bg-surface); padding: 16px; border-radius: 8px; margin-bottom: 14px;">
+                <h4 style="color: var(--primary); margin-bottom: 6px; font-family: 'Noto Sans Devanagari', sans-serif;">
+                    नमस्ते! (Namaste) &bull; जन्मदिन मुबारक &bull; शादी समारोह
+                </h4>
+                <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+                    The studio utilizes <code style="color: #f43f5e;">Intl.Segmenter</code> to handle complex Devanagari grapheme clusters. Fonts like <strong>Noto Sans Devanagari</strong> and <strong>Rozha One</strong> are pre-loaded to guarantee proper vowel-sign positioning and conjunct rendering.
+                </p>
+            </div>
+        </div>
+
+        <!-- Camera Moves & Animations Guide -->
+        <div class="settings-section-card">
+            <h3>✨ Animation & Ken Burns Engine</h3>
+            <p>How camera effects and particle overlays work.</p>
+
+            <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 13px;">
+                <li><strong>Ken Burns:</strong> Applies subtle diagonal camera panning combined with slow continuous zoom to give static photographs documentary-style motion.</li>
+                <li><strong>Punch Zoom:</strong> Fast dynamic zoom-in ideal for TikTok and YouTube Shorts hooks.</li>
+                <li><strong>Deterministic Particles:</strong> Overlays (Snow, Rain, Sparkle, Confetti, Stars) use seeded math formulas so scrubbing backwards or exporting frame-by-frame is 100% synchronized.</li>
+            </ul>
+        </div>
+
+        <!-- Video Export & Codecs -->
+        <div class="settings-section-card">
+            <h3>🎬 Exporting & Formats</h3>
+            <p>Optimizing resolution and frame rates for your device.</p>
+
+            <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 13px;">
+                <li><strong>WebM (VP9/VP8):</strong> Universally supported in Chromium and modern browsers. Delivers high visual fidelity at compact file sizes.</li>
+                <li><strong>MP4 (H.264/AVC):</strong> Available in browsers with hardware-accelerated MediaRecorder H.264 profiles.</li>
+                <li><strong>Frame Rates:</strong> Choose 30 FPS for standard video or 60 FPS for ultra-smooth scrolling text and particle motion.</li>
+            </ul>
+        </div>
+    </div>
+    <script src="assets/js/mobile-nav.js"></script>
+</body>
+</html>

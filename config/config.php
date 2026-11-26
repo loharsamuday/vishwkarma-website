@@ -67,6 +67,7 @@ define('TG_WORKER_SECRET', 'wk_V1shwk4rma_s3cR3t_2026_X9pLm7nQz8');
 // Other global configuration settings
 define('SITE_NAME', 'Vishwakarma');
 define('ADMIN_EMAIL', 'admin@vishwkarma.local');
+define('SOFTWARE_MAX_UPLOAD_BYTES', 100 * 1024 * 1024);
 
 // Secure Session Configuration (Only start session for web requests, not CLI)
 if (php_sapi_name() !== 'cli' && session_status() === PHP_SESSION_NONE) {
