@@ -8,6 +8,10 @@ function isServicesActive($current_page) {
     $services = ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php', 'web-services.php', 'download-software.php', 'video-downloader.php', 'dashboard.html'];
     return in_array($current_page, $services) ? 'active text-warning fw-bold' : '';
 }
+function isMockTestsActive($current_page) {
+    $mock_pages = ['mock-tests.php', 'mock-test-detail.php', 'mock-test-interface.php', 'mt-result.php'];
+    return in_array($current_page, $mock_pages, true) ? 'active text-warning fw-bold' : '';
+}
 
 $nav_user_pic = '';
 $notifications = [];
@@ -93,8 +97,14 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         <li class="nav-item">
           <a class="nav-link text-nowrap <?= ($current_page == 'matrimony.php') ? 'active text-danger fw-bold text-decoration-underline' : 'text-danger fw-semibold' ?>" href="<?= BASE_URL ?>matrimony.php">Matrimony <i class="fa-solid fa-heart"></i></a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link text-nowrap <?= isActiveNav('mock-tests.php', $current_page) ?> text-primary fw-bold" href="<?= BASE_URL ?>mock-tests.php">Mock Tests <i class="fa-solid fa-graduation-cap"></i></a>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-nowrap <?= isMockTestsActive($current_page) ?> text-primary fw-bold" href="#" id="mockTestsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Mock Tests <i class="fa-solid fa-graduation-cap"></i>
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="mockTestsDropdown">
+            <li><a class="dropdown-item <?= isMockTestsActive($current_page) ? 'fw-bold text-primary' : '' ?>" href="<?= BASE_URL ?>mock-tests.php"><i class="fa-solid fa-graduation-cap text-primary me-2" aria-hidden="true"></i>Online Mock Tests</a></li>
+            <li><a class="dropdown-item" href="<?= BASE_URL ?>english-learning/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book-open text-success me-2" aria-hidden="true"></i>English Stories &amp; Learning</a></li>
+          </ul>
         </li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle <?= isServicesActive($current_page) ?>" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -258,7 +268,21 @@ if (isset($_SESSION['user_id']) && isset($pdo)) {
         <a class="nav-link <?= ($current_page == 'matrimony.php') ? 'active text-danger fw-bold' : 'text-danger fw-semibold' ?>" href="<?= BASE_URL ?>matrimony.php"><span class="nav-link-content"><i class="fa-solid fa-heart text-danger"></i> Matrimony</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('mock-tests.php', $current_page) ?> text-primary fw-bold" href="<?= BASE_URL ?>mock-tests.php"><span class="nav-link-content"><i class="fa-solid fa-graduation-cap text-primary"></i> Mock Tests</span></a>
+        <?php $is_mock_active = isMockTestsActive($current_page) !== ''; ?>
+        <button class="nav-link w-100 border-0 bg-transparent text-start <?= isMockTestsActive($current_page) ?> text-primary fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMockTestsSubmenu" aria-expanded="<?= $is_mock_active ? 'true' : 'false' ?>" aria-controls="mobileMockTestsSubmenu">
+          <span class="nav-link-content"><i class="fa-solid fa-graduation-cap text-primary"></i> Mock Tests</span>
+          <i class="fa-solid fa-chevron-down small text-muted"></i>
+        </button>
+        <div class="collapse <?= $is_mock_active ? 'show' : '' ?> ps-3" id="mobileMockTestsSubmenu">
+          <ul class="navbar-nav border-start border-2 border-primary-subtle ps-2 my-1">
+            <li class="nav-item">
+              <a class="nav-link py-2 <?= isMockTestsActive($current_page) ?>" href="<?= BASE_URL ?>mock-tests.php"><span class="nav-link-content"><i class="fa-solid fa-graduation-cap text-primary"></i> Online Mock Tests</span></a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link py-2" href="<?= BASE_URL ?>english-learning/" target="_blank" rel="noopener noreferrer"><span class="nav-link-content"><i class="fa-solid fa-book-open text-success"></i> English Stories &amp; Learning</span></a>
+            </li>
+          </ul>
+        </div>
       </li>
       <li class="nav-item">
         <a class="nav-link <?= isActiveNav('events.php', $current_page) ?>" href="<?= BASE_URL ?>events.php"><span class="nav-link-content"><i class="fa-regular fa-calendar-days text-secondary"></i> Events</span></a>

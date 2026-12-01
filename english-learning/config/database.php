@@ -62,6 +62,11 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     // Set default fetch mode to associative array
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $rethrowIfConnectionLost = static function (PDOException $e): void {
+        if (in_array((int)($e->errorInfo[1] ?? 0), [2006, 2013], true)) {
+            throw $e;
+        }
+    };
 
     // TEMPORARY FIX: If URL has ?reset_db=1, drop all tables to fix schema mismatch
     if (isset($_GET['reset_db']) && $_GET['reset_db'] == '1') {
@@ -547,7 +552,12 @@ try {
         }
 
         // Fix vocabulary table
-        $vocab_cols = $pdo->query("SHOW COLUMNS FROM vocabulary")->fetchAll(PDO::FETCH_COLUMN);
+        $vocab_col_rows = $pdo->query("SHOW COLUMNS FROM vocabulary")->fetchAll(PDO::FETCH_ASSOC);
+        $vocab_col_map = [];
+        foreach ($vocab_col_rows as $col_row) {
+            $vocab_col_map[$col_row['Field']] = $col_row;
+        }
+        $vocab_cols = array_keys($vocab_col_map);
         if (!in_array('part_of_speech', $vocab_cols)) {
             $pdo->exec("ALTER TABLE vocabulary ADD COLUMN part_of_speech VARCHAR(50) NULL AFTER word");
         }
@@ -573,8 +583,8 @@ try {
         }
 
         // Make story_id and hindi_meaning nullable
-        try { $pdo->exec("ALTER TABLE vocabulary MODIFY story_id INT NULL"); } catch(PDOException $e) {}
-        try { $pdo->exec("ALTER TABLE vocabulary MODIFY hindi_meaning VARCHAR(255) NULL"); } catch(PDOException $e) {}
+        if (isset($vocab_col_map['story_id']) && strtoupper((string)$vocab_col_map['story_id']['Null']) === 'NO') { try { $pdo->exec("ALTER TABLE vocabulary MODIFY story_id INT NULL"); } catch(PDOException $e) { $rethrowIfConnectionLost($e); } }
+        if (isset($vocab_col_map['hindi_meaning']) && strtoupper((string)$vocab_col_map['hindi_meaning']['Null']) === 'NO') { try { $pdo->exec("ALTER TABLE vocabulary MODIFY hindi_meaning VARCHAR(255) NULL"); } catch(PDOException $e) { $rethrowIfConnectionLost($e); } }
 
         // Add the vocabulary quiz type to installations created before this feature.
         try {
@@ -585,7 +595,7 @@ try {
         } catch(PDOException $e) {}
         
     } catch(PDOException $e) {
-        // Ignore column check errors
+        $rethrowIfConnectionLost($e); // Ignore column check errors
     }
 
     // ==========================================
@@ -693,7 +703,7 @@ try {
         }
         
     } catch(PDOException $e) {
-        // Ignore errors during initial check
+        $rethrowIfConnectionLost($e); // Ignore errors during initial check
     }
     
 } catch(PDOException $e) {

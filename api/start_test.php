@@ -22,21 +22,33 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['test_id'])) {
         exit;
     }
     
-    // Security check (Premium)
-    $is_vip = false;
-    $vip_stmt = $pdo->prepare("SELECT COUNT(*) FROM user_vip_status WHERE user_id = ? AND status = 'active' AND expiry_date >= CURDATE()");
-    $vip_stmt->execute([$user_id]);
-    if ($vip_stmt->fetchColumn() > 0) {
-        $is_vip = true;
-    }
-    
     $is_admin = false;
     $role_stmt = $pdo->prepare("SELECT role_id FROM users WHERE id = ?");
     $role_stmt->execute([$user_id]);
     if ($role_stmt->fetchColumn() == 1) $is_admin = true;
+
+    // Only premium tests require checking VIP membership.
+    $is_vip = false;
+    $vip_lookup_unavailable = false;
+    if ($test['is_premium'] && !$is_admin) {
+        try {
+            $vip_stmt = $pdo->prepare("SELECT COUNT(*) FROM user_vip_status WHERE user_id = ? AND status = 'active' AND expiry_date >= CURDATE()");
+            $vip_stmt->execute([$user_id]);
+            $is_vip = $vip_stmt->fetchColumn() > 0;
+        } catch (PDOException $e) {
+            if ($e->getCode() !== '42S02') {
+                throw $e;
+            }
+            error_log('VIP access lookup is unavailable: ' . $e->getMessage());
+            $vip_lookup_unavailable = true;
+        }
+    }
     
     if ($test['is_premium'] && !$is_vip && !$is_admin) {
-        setFlashMessage('error', 'Premium access required.');
+        $message = $vip_lookup_unavailable
+            ? 'Premium access cannot be verified right now. Please contact the administrator.'
+            : 'Premium access required.';
+        setFlashMessage('error', $message);
         header("Location: ../mock-test-detail.php?slug=" . $test['slug']);
         exit;
     }

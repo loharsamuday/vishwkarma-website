@@ -66,6 +66,8 @@ $mapped_ids = array_column($mapped_questions, 'id');
 // Search bank
 $search = $_GET['search'] ?? '';
 $subject_id = $_GET['subject'] ?? '';
+$topic_id = $_GET['topic'] ?? '';
+$difficulty = $_GET['difficulty'] ?? '';
 $bank_questions = [];
 
 if (isset($_GET['search_bank'])) {
@@ -73,15 +75,25 @@ if (isset($_GET['search_bank'])) {
     $params = [];
     
     if (!empty($search)) {
-        $where[] = "q.question_text LIKE ?";
+        $where[] = "(q.question_text LIKE ? OR q.question_text LIKE ?)";
         $params[] = "%$search%";
+        $params[] = '%' . htmlspecialchars($search, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '%';
     }
     if (!empty($subject_id)) {
         $where[] = "q.subject_id = ?";
         $params[] = $subject_id;
     }
+    if (!empty($topic_id)) {
+        $where[] = "q.topic_id = ?";
+        $params[] = $topic_id;
+    }
+    if (in_array($difficulty, ['Easy', 'Moderate', 'Difficult'], true)) {
+        $where[] = "q.difficulty_level = ?";
+        $params[] = $difficulty;
+    }
     
-    $where_clause = count($where) > 0 ? "WHERE " . implode(" AND ", $where) : "";
+    $where[] = "q.status = 'active'";
+    $where_clause = "WHERE " . implode(" AND ", $where);
     $sql_bank = "SELECT q.*, s.name as subject_name 
                  FROM mt_questions q 
                  LEFT JOIN mt_subjects s ON q.subject_id = s.id 
@@ -93,6 +105,7 @@ if (isset($_GET['search_bank'])) {
 }
 
 $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll();
+$topics = $pdo->query("SELECT t.id, t.name, t.subject_id, s.name AS subject_name FROM mt_topics t JOIN mt_subjects s ON s.id = t.subject_id WHERE t.status = 'active' ORDER BY s.name, t.name")->fetchAll();
 ?>
 <?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
@@ -123,10 +136,26 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
                             <input type="text" name="search" class="form-control" placeholder="Search keyword..." value="<?= htmlspecialchars($search) ?>">
                         </div>
                         <div class="col-md-4">
-                            <select name="subject" class="form-select">
+                            <select name="subject" id="bank_subject" class="form-select">
                                 <option value="">All Subjects</option>
                                 <?php foreach($subjects as $s): ?>
                                     <option value="<?= $s['id'] ?>" <?= $subject_id == $s['id'] ? 'selected' : '' ?>><?= htmlspecialchars($s['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="topic" class="form-select">
+                                <option value="">All Topics</option>
+                                <?php foreach($topics as $topic): ?>
+                                    <option value="<?= (int)$topic['id'] ?>" data-subject-id="<?= (int)$topic['subject_id'] ?>" <?= $topic_id == $topic['id'] ? 'selected' : '' ?>><?= htmlspecialchars($topic['subject_name'] . ' - ' . $topic['name']) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select name="difficulty" class="form-select">
+                                <option value="">All Difficulties</option>
+                                <?php foreach(['Easy', 'Moderate', 'Difficult'] as $level): ?>
+                                    <option value="<?= $level ?>" <?= $difficulty === $level ? 'selected' : '' ?>><?= htmlspecialchars($level) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -152,7 +181,7 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
                                                 <td>#<?= $bq['id'] ?></td>
                                                 <td>
                                                     <small class="badge bg-info text-dark"><?= htmlspecialchars($bq['subject_name'] ?? 'N/A') ?></small><br>
-                                                    <?= htmlspecialchars(substr(strip_tags($bq['question_text']), 0, 100)) ?>...
+                                                    <?= htmlspecialchars(substr(strip_tags(html_entity_decode($bq['question_text'], ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 100)) ?>...
                                                 </td>
                                                 <td class="text-center">
                                                     <?php if(in_array($bq['id'], $mapped_ids)): ?>
@@ -200,7 +229,7 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
                                     <?php foreach($mapped_questions as $mq): ?>
                                         <tr>
                                             <td>#<?= $mq['id'] ?></td>
-                                            <td><?= htmlspecialchars(substr(strip_tags($mq['question_text']), 0, 80)) ?>...</td>
+                                            <td><?= htmlspecialchars(substr(strip_tags(html_entity_decode($mq['question_text'], ENT_QUOTES | ENT_HTML5, 'UTF-8')), 0, 80)) ?>...</td>
                                             <td><?= (float)$mq['marks'] ?></td>
                                             <td class="text-end pe-3">
                                                 <?php 
@@ -222,4 +251,16 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
         </div>
     </div>
 </div>
+<script>
+document.getElementById('bank_subject').addEventListener('change', function () {
+    const topic = document.querySelector('select[name="topic"]');
+    const selectedTopic = topic.value;
+    Array.from(topic.options).forEach(function (option) {
+        if (!option.value) return;
+        option.hidden = !!this.value && option.dataset.subjectId !== this.value;
+        if (option.value === selectedTopic && option.hidden) topic.value = '';
+    }, this);
+});
+document.getElementById('bank_subject').dispatchEvent(new Event('change'));
+</script>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

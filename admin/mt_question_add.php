@@ -127,7 +127,7 @@ $topics_json = json_encode($topics_raw);
 
             <div class="mb-3">
                 <label class="form-label fw-bold">Question Text *</label>
-                <textarea name="question_text" class="form-control" rows="4" required><?= htmlspecialchars($q['question_text']) ?></textarea>
+                <textarea name="question_text" class="form-control" rows="4" required><?= htmlspecialchars(html_entity_decode((string)$q['question_text'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                 <small class="text-muted">You can use HTML tags (e.g. &lt;b&gt;, &lt;br&gt;) for formatting if needed.</small>
             </div>
 
@@ -135,23 +135,23 @@ $topics_json = json_encode($topics_raw);
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-bold">Option A *</label>
-                        <textarea name="option_a" class="form-control" rows="2" id="opt_a"><?= htmlspecialchars($q['option_a']) ?></textarea>
+                        <textarea name="option_a" class="form-control" rows="2" id="opt_a"><?= htmlspecialchars(html_entity_decode((string)$q['option_a'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-bold">Option B *</label>
-                        <textarea name="option_b" class="form-control" rows="2" id="opt_b"><?= htmlspecialchars($q['option_b']) ?></textarea>
+                        <textarea name="option_b" class="form-control" rows="2" id="opt_b"><?= htmlspecialchars(html_entity_decode((string)$q['option_b'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-bold">Option C</label>
-                        <textarea name="option_c" class="form-control" rows="2" id="opt_c"><?= htmlspecialchars($q['option_c']) ?></textarea>
+                        <textarea name="option_c" class="form-control" rows="2" id="opt_c"><?= htmlspecialchars(html_entity_decode((string)$q['option_c'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-bold">Option D</label>
-                        <textarea name="option_d" class="form-control" rows="2" id="opt_d"><?= htmlspecialchars($q['option_d']) ?></textarea>
+                        <textarea name="option_d" class="form-control" rows="2" id="opt_d"><?= htmlspecialchars(html_entity_decode((string)$q['option_d'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                     </div>
                     <div class="col-md-6 mb-3">
                         <label class="form-label fw-bold">Option E (Optional)</label>
-                        <textarea name="option_e" class="form-control" rows="2" id="opt_e"><?= htmlspecialchars($q['option_e']) ?></textarea>
+                        <textarea name="option_e" class="form-control" rows="2" id="opt_e"><?= htmlspecialchars(html_entity_decode((string)$q['option_e'], ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?></textarea>
                     </div>
                 </div>
             </div>

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS `mt_question_imports` (
+    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `subject_name` VARCHAR(150) NOT NULL,
+    `topic_name` VARCHAR(150) NULL,
+    `exam_category_name` VARCHAR(150) NULL,
+    `difficulty_level` VARCHAR(20) NOT NULL,
+    `question_status` ENUM('active', 'inactive') NOT NULL,
+    `file_name` VARCHAR(255) NOT NULL,
+    `total_questions` INT UNSIGNED NOT NULL DEFAULT 0,
+    `imported_questions` INT UNSIGNED NOT NULL DEFAULT 0,
+    `failed_questions` INT UNSIGNED NOT NULL DEFAULT 0,
+    `duplicate_questions` INT UNSIGNED NOT NULL DEFAULT 0,
+    `admin_id` INT NULL,
+    `admin_name` VARCHAR(150) NOT NULL,
+    `details_json` LONGTEXT NOT NULL,
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_mt_question_imports_created_at` (`created_at`),
+    KEY `idx_mt_question_imports_admin_id` (`admin_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

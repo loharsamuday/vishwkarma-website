@@ -79,7 +79,7 @@ $sql_questions = "
     SELECT q.id, q.correct_option, q.marks, q.negative_marks, q.question_type 
     FROM mt_test_questions tq 
     JOIN mt_questions q ON tq.question_id = q.id 
-    WHERE tq.mock_test_id = ?
+    WHERE tq.mock_test_id = ? AND q.status = 'active'
     ORDER BY tq.section_name ASC, tq.display_order ASC, q.id ASC
 ";
 $stmt_q = $pdo->prepare($sql_questions);

@@ -52,7 +52,7 @@ $sql = "SELECT q.*, r.selected_option, r.is_correct, r.status as q_status
         FROM mt_test_questions tq 
         JOIN mt_questions q ON tq.question_id = q.id 
         LEFT JOIN mt_student_responses r ON q.id = r.question_id AND r.attempt_id = ?
-        WHERE tq.mock_test_id = ? 
+        WHERE tq.mock_test_id = ? AND q.status = 'active'
         ORDER BY tq.section_name ASC, tq.display_order ASC, q.id ASC";
 $stmt_qr = $pdo->prepare($sql);
 $stmt_qr->execute([$attempt_id, $attempt['mock_test_id']]);
@@ -223,7 +223,7 @@ $skipped_count = max(0, $total_q - $attempted_count);
                         ?>
                             <div class="col-12">
                                 <div class="<?= $class ?>">
-                                    <span class="fw-bold me-2"><?= $k ?>.</span> <?= htmlspecialchars($v) ?>
+                                    <span class="fw-bold me-2"><?= $k ?>.</span> <?= htmlspecialchars(html_entity_decode($v, ENT_QUOTES | ENT_HTML5, 'UTF-8')) ?>
                                     <?php if($is_selected_opt): ?> <span class="badge bg-secondary ms-2">Your Answer</span> <?php endif; ?>
                                     <?php if($is_correct_opt): ?> <span class="badge bg-success ms-2"><i class="fa-solid fa-check"></i> Correct</span> <?php endif; ?>
                                 </div>

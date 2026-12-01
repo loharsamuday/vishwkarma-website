@@ -54,7 +54,7 @@ if ($remaining_seconds <= 0) {
 $sql_q = "SELECT q.id, q.question_type, q.question_text, q.option_a, q.option_b, q.option_c, q.option_d, q.option_e, tq.section_name 
           FROM mt_test_questions tq
           JOIN mt_questions q ON tq.question_id = q.id
-          WHERE tq.mock_test_id = ?
+          WHERE tq.mock_test_id = ? AND q.status = 'active'
           ORDER BY tq.section_name ASC, tq.display_order ASC, q.id ASC";
 $stmt_q = $pdo->prepare($sql_q);
 $stmt_q->execute([$test_id]);

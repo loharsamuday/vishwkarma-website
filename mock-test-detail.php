@@ -29,23 +29,33 @@ $msg = "";
 if (isset($_SESSION['user_id'])) {
     $uid = $_SESSION['user_id'];
     
-    // Check if user is VIP for premium tests
-    $is_vip = false;
-    $vip_stmt = $pdo->prepare("SELECT COUNT(*) FROM user_vip_status WHERE user_id = ? AND status = 'active' AND expiry_date >= CURDATE()");
-    $vip_stmt->execute([$uid]);
-    if ($vip_stmt->fetchColumn() > 0) {
-        $is_vip = true;
-    }
-    
     // Check if admin
     $is_admin = false;
     $role_stmt = $pdo->prepare("SELECT role_id FROM users WHERE id = ?");
     $role_stmt->execute([$uid]);
     if ($role_stmt->fetchColumn() == 1) $is_admin = true;
+
+    $is_vip = false;
+    $vip_lookup_unavailable = false;
+    if ($test['is_premium'] && !$is_admin) {
+        try {
+            $vip_stmt = $pdo->prepare("SELECT COUNT(*) FROM user_vip_status WHERE user_id = ? AND status = 'active' AND expiry_date >= CURDATE()");
+            $vip_stmt->execute([$uid]);
+            $is_vip = $vip_stmt->fetchColumn() > 0;
+        } catch (PDOException $e) {
+            if ($e->getCode() !== '42S02') {
+                throw $e;
+            }
+            error_log('VIP access lookup is unavailable: ' . $e->getMessage());
+            $vip_lookup_unavailable = true;
+        }
+    }
     
     if ($test['is_premium'] && !$is_vip && !$is_admin) {
         $can_attempt = false;
-        $msg = "This is a Premium Test. Please upgrade your account to access it.";
+        $msg = $vip_lookup_unavailable
+            ? "Premium access cannot be verified right now. Please contact the administrator."
+            : "This is a Premium Test. Please upgrade your account to access it.";
     } else {
         $stmt_att = $pdo->prepare("SELECT COUNT(*) FROM mt_test_attempts WHERE user_id = ? AND mock_test_id = ? AND status IN ('completed', 'in_progress')");
         $stmt_att->execute([$uid, $test['id']]);

@@ -35,8 +35,9 @@ if (!empty($_GET['difficulty'])) {
     $params[] = $_GET['difficulty'];
 }
 if (!empty($_GET['search'])) {
-    $where[] = "q.question_text LIKE ?";
+    $where[] = "(q.question_text LIKE ? OR q.question_text LIKE ?)";
     $params[] = "%" . $_GET['search'] . "%";
+    $params[] = '%' . htmlspecialchars($_GET['search'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '%';
 }
 
 $where_clause = count($where) > 0 ? "WHERE " . implode(" AND ", $where) : "";
@@ -121,7 +122,7 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
                         <tr>
                             <td class="ps-3">#<?= $q['id'] ?></td>
                             <td style="max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                                <?= htmlspecialchars(strip_tags($q['question_text'])) ?>
+                                <?= htmlspecialchars(strip_tags(html_entity_decode($q['question_text'], ENT_QUOTES | ENT_HTML5, 'UTF-8'))) ?>
                             </td>
                             <td>
                                 <span class="badge bg-info text-dark"><?= htmlspecialchars($q['subject_name'] ?? 'N/A') ?></span><br>
