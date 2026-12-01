@@ -63,16 +63,63 @@ function softwareUniqueSlug(PDO $pdo, string $name, ?int $excludeId = null): str
     }
 }
 
-function softwareValidateApk(array $file): ?string {
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-        return 'The APK upload failed. Check the PHP upload size limits.';
+function softwareUploadErrorMessage(int $error, string $label): string {
+    switch ($error) {
+        case UPLOAD_ERR_INI_SIZE:
+            return "The {$label} exceeds the server's upload_max_filesize limit.";
+        case UPLOAD_ERR_FORM_SIZE:
+            return "The {$label} exceeds the maximum size allowed by the form.";
+        case UPLOAD_ERR_PARTIAL:
+            return "The {$label} was only partially uploaded. Please try again.";
+        case UPLOAD_ERR_NO_FILE:
+            return "Please choose a {$label}.";
+        case UPLOAD_ERR_NO_TMP_DIR:
+            return 'The server is missing its temporary upload directory.';
+        case UPLOAD_ERR_CANT_WRITE:
+            return 'The server could not write the uploaded file. Check server storage permissions.';
+        case UPLOAD_ERR_EXTENSION:
+            return 'A server extension stopped the upload.';
+        default:
+            return "The {$label} upload failed (error {$error}). Please try again.";
     }
+}
+
+function softwareIniSizeToBytes(string $value): int {
+    $value = trim($value);
+    if ($value === '') return 0;
+    $unit = strtolower(substr($value, -1));
+    $size = (int)$value;
+    if ($unit === 'g') return $size * 1024 * 1024 * 1024;
+    if ($unit === 'm') return $size * 1024 * 1024;
+    if ($unit === 'k') return $size * 1024;
+    return $size;
+}
+
+function softwareRequestExceedsPostMaxSize(): bool {
+    $contentLength = (int)($_SERVER['CONTENT_LENGTH'] ?? 0);
+    $postMaxSize = softwareIniSizeToBytes((string)ini_get('post_max_size'));
+    return $contentLength > 0 && $postMaxSize > 0 && $contentLength > $postMaxSize
+        && empty($_POST) && empty($_FILES);
+}
+
+function softwareApkMaxUploadBytes(): int {
     $maxSize = defined('SOFTWARE_MAX_UPLOAD_BYTES') ? SOFTWARE_MAX_UPLOAD_BYTES : 100 * 1024 * 1024;
+    $uploadMaxSize = softwareIniSizeToBytes((string)ini_get('upload_max_filesize'));
+    if ($uploadMaxSize > 0) $maxSize = min($maxSize, $uploadMaxSize);
+    $postMaxSize = softwareIniSizeToBytes((string)ini_get('post_max_size'));
+    if ($postMaxSize > 0) $maxSize = min($maxSize, max(0, $postMaxSize - 1024 * 1024));
+    return $maxSize;
+}
+
+function softwareValidateApk(array $file): ?string {
+    $uploadError = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($uploadError !== UPLOAD_ERR_OK) return softwareUploadErrorMessage($uploadError, 'APK file');
+    $maxSize = softwareApkMaxUploadBytes();
     if (($file['size'] ?? 0) <= 0) {
         return 'The uploaded APK is empty.';
     }
     if (($file['size'] ?? 0) > $maxSize) {
-        return 'The APK exceeds the maximum allowed size.';
+        return 'The APK exceeds the maximum allowed size of ' . softwareFormatBytes($maxSize) . ' based on the server upload settings.';
     }
     $name = basename($file['name'] ?? '');
     $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
@@ -120,7 +167,8 @@ function softwareSaveApk(array $file): array {
 
 function softwareValidateIcon(array $file): ?string {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
-    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) return 'The icon upload failed.';
+    $uploadError = (int)($file['error'] ?? UPLOAD_ERR_NO_FILE);
+    if ($uploadError !== UPLOAD_ERR_OK) return softwareUploadErrorMessage($uploadError, 'application icon');
     if (($file['size'] ?? 0) > 3 * 1024 * 1024) return 'The icon must be 3 MB or smaller.';
     $tmp = $file['tmp_name'] ?? '';
     if (!is_uploaded_file($tmp)) return 'The uploaded icon could not be verified.';
@@ -128,19 +176,77 @@ function softwareValidateIcon(array $file): ?string {
     if ($image === false) return 'Only valid JPG, PNG or WEBP images are allowed.';
     $allowed = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP];
     if (!in_array($image[2], $allowed, true)) return 'Only JPG, PNG or WEBP icons are allowed.';
+    if ($image[0] < 1 || $image[1] < 1 || $image[0] * $image[1] > 12000000) {
+        return 'The icon dimensions are too large to process safely.';
+    }
     return null;
 }
 
 function softwareSaveIcon(array $file): array {
     $error = softwareValidateIcon($file);
     if ($error !== null) return ['success' => false, 'message' => $error];
-    $extensionMap = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
-    $image = getimagesize($file['tmp_name']);
-    $extension = $extensionMap[$image[2]];
-    $filename = 'icon_' . bin2hex(random_bytes(16)) . '.' . $extension;
-    $target = softwareIconDirectory() . DIRECTORY_SEPARATOR . $filename;
-    if (!move_uploaded_file($file['tmp_name'], $target)) {
-        return ['success' => false, 'message' => 'Failed to save the application icon.'];
+    $imageInfo = getimagesize($file['tmp_name']);
+    $decoder = [
+        IMAGETYPE_JPEG => 'imagecreatefromjpeg',
+        IMAGETYPE_PNG => 'imagecreatefrompng',
+        IMAGETYPE_WEBP => 'imagecreatefromwebp'
+    ][$imageInfo[2]] ?? null;
+    if (!$decoder || !function_exists($decoder) || !function_exists('imagejpeg')) {
+        if (($file['size'] ?? 0) > 100 * 1024) {
+            return ['success' => false, 'message' => 'The server cannot compress this icon. Enable the PHP GD extension or upload an icon already under 100 KB.'];
+        }
+        $extensionMap = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
+        $filename = 'icon_' . bin2hex(random_bytes(16)) . '.' . $extensionMap[$imageInfo[2]];
+        $target = softwareIconDirectory() . DIRECTORY_SEPARATOR . $filename;
+        if (!move_uploaded_file($file['tmp_name'], $target)) {
+            return ['success' => false, 'message' => 'Failed to save the application icon. Check server permissions.'];
+        }
+        chmod($target, 0644);
+        return ['success' => true, 'filename' => $filename];
+    }
+    $source = @$decoder($file['tmp_name']);
+    if (!$source) return ['success' => false, 'message' => 'The application icon could not be decoded.'];
+
+    $sourceWidth = imagesx($source);
+    $sourceHeight = imagesy($source);
+    $scale = min(1, 512 / max($sourceWidth, $sourceHeight));
+    $width = max(1, (int)round($sourceWidth * $scale));
+    $height = max(1, (int)round($sourceHeight * $scale));
+    $directory = softwareIconDirectory();
+    $filename = 'icon_' . bin2hex(random_bytes(16)) . '.jpg';
+    $target = $directory . DIRECTORY_SEPARATOR . $filename;
+    $saved = false;
+
+    while (max($width, $height) >= 64) {
+        $canvas = imagecreatetruecolor($width, $height);
+        if (!$canvas) break;
+        $white = imagecolorallocate($canvas, 255, 255, 255);
+        imagefill($canvas, 0, 0, $white);
+        if (!imagecopyresampled($canvas, $source, 0, 0, 0, 0, $width, $height, $sourceWidth, $sourceHeight)) {
+            imagedestroy($canvas);
+            break;
+        }
+
+        for ($quality = 85; $quality >= 45; $quality -= 10) {
+            ob_start();
+            $encoded = imagejpeg($canvas, null, $quality);
+            $data = ob_get_clean();
+            if ($encoded && strlen($data) <= 100 * 1024) {
+                $saved = file_put_contents($target, $data, LOCK_EX) === strlen($data);
+                imagedestroy($canvas);
+                break 2;
+            }
+        }
+        imagedestroy($canvas);
+        if (max($width, $height) === 64) break;
+        $width = max(1, (int)floor($width * 0.8));
+        $height = max(1, (int)floor($height * 0.8));
+    }
+
+    imagedestroy($source);
+    if (!$saved) {
+        if (is_file($target)) @unlink($target);
+        return ['success' => false, 'message' => 'The icon could not be compressed below 100 KB. Try a simpler or smaller image.'];
     }
     chmod($target, 0644);
     return ['success' => true, 'filename' => $filename];

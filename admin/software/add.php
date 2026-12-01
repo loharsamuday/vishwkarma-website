@@ -5,10 +5,13 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/software_helper.php';
 if (!isset($_SESSION['admin_id'])) { header('Location: ../index.php'); exit; }
 softwareEnsureTable($pdo);
+$apkMaxBytes = softwareApkMaxUploadBytes();
 $errors = [];
 $success = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!softwareValidateCsrf()) {
+    if (softwareRequestExceedsPostMaxSize()) {
+        $errors[] = 'The upload exceeds the server post_max_size limit (' . ini_get('post_max_size') . '). Increase post_max_size in PHP settings and try again.';
+    } elseif (!softwareValidateCsrf()) {
         $errors[] = 'Your session token is invalid. Please refresh and try again.';
     } else {
         $name = trim($_POST['software_name'] ?? '');
@@ -62,20 +65,27 @@ require_once __DIR__ . '/../includes/header.php';
     </div>
     <?php foreach ($errors as $error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endforeach; ?>
     <div class="card border-0 shadow-sm"><div class="card-body p-4">
-        <form method="POST" enctype="multipart/form-data">
+        <form method="POST" enctype="multipart/form-data" id="softwareUploadForm" data-max-apk-size="<?= (int)$apkMaxBytes ?>">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(softwareCsrfToken()) ?>">
             <div class="row g-3">
                 <div class="col-md-8"><label class="form-label fw-bold">Software / Application Name *</label><input type="text" name="software_name" class="form-control" required maxlength="255" value="<?= htmlspecialchars($_POST['software_name'] ?? '') ?>"></div>
                 <div class="col-md-4"><label class="form-label fw-bold">Version Number *</label><input type="text" name="version" class="form-control" required maxlength="100" value="<?= htmlspecialchars($_POST['version'] ?? '') ?>"></div>
                 <div class="col-md-6"><label class="form-label fw-bold">Application Logo / Icon</label><input type="file" name="software_icon" class="form-control" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"></div>
-                <div class="col-md-6"><label class="form-label fw-bold">APK File *</label><input type="file" name="apk" class="form-control" required accept=".apk,application/vnd.android.package-archive"></div>
+                <div class="col-md-6"><label class="form-label fw-bold">APK File *</label><input type="file" name="apk" class="form-control" required accept=".apk,application/vnd.android.package-archive"><div class="small text-muted mt-1">Maximum: <?= htmlspecialchars(softwareFormatBytes($apkMaxBytes)) ?> (based on server upload settings)</div></div>
                 <div class="col-12"><label class="form-label fw-bold">Short Description *</label><textarea name="short_description" class="form-control" rows="3" required maxlength="1000"><?= htmlspecialchars($_POST['short_description'] ?? '') ?></textarea></div>
                 <div class="col-12"><label class="form-label fw-bold">Full Description</label><textarea name="full_description" class="form-control" rows="5"><?= htmlspecialchars($_POST['full_description'] ?? '') ?></textarea></div>
                 <div class="col-md-6"><label class="form-label fw-bold">Status</label><select name="status" class="form-select"><option value="active">Active</option><option value="inactive" <?= (($_POST['status'] ?? '') === 'inactive') ? 'selected' : '' ?>>Inactive</option></select></div>
                 <div class="col-md-6"><label class="form-label fw-bold">Featured Software</label><select name="featured" class="form-select"><option value="0">No</option><option value="1" <?= (($_POST['featured'] ?? '') === '1') ? 'selected' : '' ?>>Yes</option></select></div>
-                <div class="col-12"><button type="submit" class="btn btn-warning fw-bold px-4"><i class="fa-solid fa-upload me-2"></i>Upload Software</button></div>
+                <div class="col-12"><button type="submit" class="btn btn-warning fw-bold px-4" data-upload-submit><i class="fa-solid fa-upload me-2"></i>Upload Software</button></div>
+                <div class="col-12 d-none" data-upload-progress-container aria-live="polite">
+                    <div class="d-flex justify-content-between small mb-1"><span data-upload-status>Preparing upload…</span><span data-upload-percent>0%</span></div>
+                    <div class="progress" role="progressbar" aria-label="Software upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated bg-warning" data-upload-progress style="width:0%"></div>
+                    </div>
+                </div>
             </div>
         </form>
     </div></div>
 </div>
+<script src="upload.js"></script>
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
