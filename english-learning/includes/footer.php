@@ -94,6 +94,26 @@ $s_yt    = $footer_settings['social_youtube'] ?? '#';
     </div>
 </footer>
 
+<?php if (!empty($show_app_navigation)): ?>
+<nav class="el-app-bottom-nav" aria-label="App navigation">
+    <a href="<?= escape(EL_BASE_URL . 'study-dashboard.php') ?>" class="<?= $current_page === 'study-dashboard.php' ? 'active' : '' ?>" <?= $current_page === 'study-dashboard.php' ? 'aria-current="page"' : '' ?>>
+        <i class="fas fa-chart-pie" aria-hidden="true"></i><span>Dashboard</span>
+    </a>
+    <a href="<?= escape(EL_BASE_URL . 'daily-routine.php') ?>" class="<?= $current_page === 'daily-routine.php' ? 'active' : '' ?>" <?= $current_page === 'daily-routine.php' ? 'aria-current="page"' : '' ?>>
+        <i class="fas fa-calendar-day" aria-hidden="true"></i><span>Routine</span>
+    </a>
+    <a href="<?= escape(EL_BASE_URL . 'study-time.php') ?>" class="<?= $current_page === 'study-time.php' ? 'active' : '' ?>" <?= $current_page === 'study-time.php' ? 'aria-current="page"' : '' ?>>
+        <i class="fas fa-stopwatch" aria-hidden="true"></i><span>Session</span>
+    </a>
+    <a href="<?= escape(EL_BASE_URL . 'daily-target.php') ?>" class="<?= $current_page === 'daily-target.php' ? 'active' : '' ?>" <?= $current_page === 'daily-target.php' ? 'aria-current="page"' : '' ?>>
+        <i class="fas fa-bullseye" aria-hidden="true"></i><span>Targets</span>
+    </a>
+    <a href="<?= escape(EL_BASE_URL . 'stories.php') ?>" class="<?= in_array($current_page, ['stories.php', 'story.php'], true) ? 'active' : '' ?>" <?= in_array($current_page, ['stories.php', 'story.php'], true) ? 'aria-current="page"' : '' ?>>
+        <i class="fas fa-book-open" aria-hidden="true"></i><span>Stories</span>
+    </a>
+</nav>
+<?php endif; ?>
+
 <!-- Unified Help & Feedback Button -->
 <button class="floating-feedback-btn" data-bs-toggle="modal" data-bs-target="#feedbackModal" title="Help & Feedback">
     <i class="fas fa-headset"></i>

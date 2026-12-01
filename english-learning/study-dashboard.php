@@ -479,43 +479,7 @@ body { background: var(--app-bg); color: var(--app-text); font-family: 'Poppins'
 .task-name { font-size: 0.88rem; font-weight: 600; }
 .task-time { font-size: 0.75rem; color: var(--app-muted); margin-top: 2px; }
 
-/* ── Bottom Nav Bar (Mobile App Feel) ───────────────────────── */
-.app-bottom-nav {
-  display: none;
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: var(--app-surface);
-  border-top: 1px solid var(--app-border);
-  padding: 8px 0 env(safe-area-inset-bottom, 8px);
-  z-index: 1000;
-  backdrop-filter: blur(20px);
-}
-@media (max-width: 767px) { .app-bottom-nav { display: flex; } .pb-mobile { padding-bottom: 80px; } }
-.nav-tab {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  text-decoration: none;
-  color: var(--app-muted);
-  font-size: 0.62rem;
-  font-weight: 600;
-  padding: 6px 0;
-  transition: var(--transition);
-  position: relative;
-}
-.nav-tab i { font-size: 1.2rem; }
-.nav-tab.active, .nav-tab:hover { color: var(--accent-blue); }
-.nav-tab.active::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 30px; height: 2px;
-  background: var(--accent-blue);
-  border-radius: 0 0 4px 4px;
-}
+@media (max-width: 767px) { .pb-mobile { padding-bottom: 80px; } }
 
 /* ── Scrollbar ───────────────────────────────────────────────── */
 ::-webkit-scrollbar { width: 6px; }
@@ -904,20 +868,6 @@ body { background: var(--app-bg); color: var(--app-text); font-family: 'Poppins'
     </div>
   </div>
 </div>
-
-<!-- ═══ MOBILE BOTTOM NAV ═══ -->
-<nav class="app-bottom-nav">
-  <a href="study-dashboard.php" class="nav-tab active"><i class="fas fa-chart-pie"></i>Dashboard</a>
-  <a href="daily-routine.php"   class="nav-tab"><i class="fas fa-calendar-day"></i>Routine</a>
-  <a href="study-time.php"      class="nav-tab" style="position:relative">
-    <div style="background:var(--accent-blue);width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:-20px;box-shadow:0 4px 20px rgba(79,156,249,0.5)">
-      <i class="fas fa-plus" style="color:white;font-size:1.1rem"></i>
-    </div>
-    <span style="margin-top:4px">Session</span>
-  </a>
-  <a href="daily-target.php"    class="nav-tab"><i class="fas fa-bullseye"></i>Targets</a>
-  <a href="stories.php"         class="nav-tab"><i class="fas fa-book-open"></i>Stories</a>
-</nav>
 
 <!-- ═══ SCRIPTS ═══ -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

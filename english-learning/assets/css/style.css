@@ -259,6 +259,99 @@ body {
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+body.el-app-page {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+}
+
+body.el-app-page > main {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.el-app-bottom-nav {
+    position: fixed;
+    z-index: 1050;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.97);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.el-app-bottom-nav a {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 52px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #94a3b8;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.el-app-bottom-nav a i {
+    font-size: 1.15rem;
+}
+
+.el-app-bottom-nav a:hover,
+.el-app-bottom-nav a.active {
+    color: #60a5fa;
+}
+
+.el-app-bottom-nav a:active {
+    transform: scale(0.94);
+}
+
+.el-app-bottom-nav a.active::before {
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 28px;
+    height: 2px;
+    border-radius: 0 0 4px 4px;
+    background: #60a5fa;
+    content: "";
+    transform: translateX(-50%);
+}
+
+@media (min-width: 768px) {
+    body.el-app-page {
+        padding-bottom: 100px;
+    }
+
+    .el-app-bottom-nav {
+        right: auto;
+        bottom: 16px;
+        left: 50%;
+        width: min(720px, calc(100vw - 32px));
+        padding: 8px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        transform: translateX(-50%);
+    }
+
+    .el-app-bottom-nav a {
+        min-height: 48px;
+        flex-direction: row;
+        gap: 9px;
+        font-size: 0.82rem;
+    }
+
+    .el-app-bottom-nav a.active::before {
+        top: -8px;
+    }
+}
+
 .el-nav-search {
     max-width: 250px;
 }

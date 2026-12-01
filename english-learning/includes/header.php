@@ -12,6 +12,7 @@ $seo_desc = isset($seo_desc) ? $seo_desc : 'Improve your English reading, vocabu
 
 $current_page = basename($_SERVER['PHP_SELF']);
 $current_dir = basename(dirname($_SERVER['PHP_SELF']));
+$show_app_navigation = strpos(str_replace('\\', '/', $_SERVER['PHP_SELF']), '/admin/') === false;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -38,7 +39,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="<?= EL_BASE_URL ?>assets/css/style.css">
+    <link rel="stylesheet" href="<?= EL_BASE_URL ?>assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>">
     <style>
         .navbar-nav .nav-link.active-menu {
             color: #ffc107 !important; /* Warning/Gold color */
@@ -58,7 +59,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
         }
     </style>
 </head>
-<body>
+<body class="<?= $show_app_navigation ? 'el-app-page' : '' ?>">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom shadow-sm sticky-top" style="z-index: 1030;">
     <div class="container-fluid px-lg-5">
@@ -132,7 +133,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
                     <?php if(isset($_SESSION['user_id'])): ?>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle fw-bold text-white" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fas fa-user-circle me-1"></i> <?= escape($_SESSION['user_name']) ?>
+                                <i class="fas fa-user-circle me-1"></i> <?= escape($_SESSION['user_name'] ?? 'My Account') ?>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarDropdown">
                                 <li><a class="dropdown-item" href="<?= EL_BASE_URL ?>profile.php"><i class="fas fa-id-card me-2 text-muted"></i>My Account</a></li>

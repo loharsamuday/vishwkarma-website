@@ -407,65 +407,9 @@ include __DIR__ . '/includes/header.php';
   }
   .btn-modal-save:hover { background: rgba(34,211,165,0.3); }
 
-  /* MOBILE BOTTOM NAV */
-  .mobile-nav { display: none; }
   @media (max-width: 767px) {
-    .mobile-nav {
-      display: flex !important;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: #1a1a35;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 6px 0 calc(10px + env(safe-area-inset-bottom, 0px));
-      z-index: 1050;
-      align-items: stretch;
-      justify-content: space-around;
-    }
     .pb-mobile { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   }
-  .mnav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    flex: 1;
-    text-decoration: none;
-    color: var(--app-muted);
-    font-size: 0.62rem;
-    font-weight: 600;
-    padding: 4px 0;
-    transition: var(--transition);
-    min-width: 0;
-  }
-  .mnav-item i { font-size: 1.15rem; }
-  .mnav-item:hover { color: var(--app-text); }
-  .mnav-item.active { color: var(--accent-blue); }
-  .mnav-fab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    flex: 1;
-    text-decoration: none;
-    color: #22d3a5;
-    font-size: 0.62rem;
-    font-weight: 700;
-    position: relative;
-  }
-  .mnav-fab .fab-circle {
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #22d3a5, #4f9cf9);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem;
-    color: #0f0f23;
-    margin-top: -18px;
-    box-shadow: 0 4px 16px rgba(34,211,165,0.4);
-    transition: var(--transition);
-  }
-  .mnav-fab:hover .fab-circle { transform: scale(1.1); }
 
   /* Section label */
   .section-label {
@@ -688,29 +632,5 @@ include __DIR__ . '/includes/header.php';
     </form>
   </div>
 </div>
-
-<!-- MOBILE BOTTOM NAV -->
-<nav class="mobile-nav" aria-label="Mobile navigation">
-  <a href="study-dashboard.php" class="mnav-item">
-    <i class="fas fa-chart-bar"></i>
-    <span>Dashboard</span>
-  </a>
-  <a href="daily-routine.php" class="mnav-item active">
-    <i class="fas fa-calendar-day"></i>
-    <span>Routine</span>
-  </a>
-  <a href="study-time.php" class="mnav-fab">
-    <div class="fab-circle"><i class="fas fa-stopwatch"></i></div>
-    <span>Session</span>
-  </a>
-  <a href="daily-target.php" class="mnav-item">
-    <i class="fas fa-bullseye"></i>
-    <span>Target</span>
-  </a>
-  <a href="stories.php" class="mnav-item">
-    <i class="fas fa-book-open"></i>
-    <span>Stories</span>
-  </a>
-</nav>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

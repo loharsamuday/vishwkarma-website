@@ -5,7 +5,8 @@ $current_time = date('H:i:s');
 
 if ($is_logged_in) {
     $user_id = $_SESSION['user_id'];
-    $first_name = explode(' ', trim($_SESSION['user_name']))[0];
+    $display_name = trim($_SESSION['user_name'] ?? '');
+    $first_name = $display_name !== '' ? explode(' ', $display_name)[0] : 'Student';
 
     // Fetch today's tasks
     $stmt = $pdo->prepare("SELECT * FROM student_tasks WHERE user_id = ? AND task_date = CURRENT_DATE ORDER BY status ASC, priority DESC");

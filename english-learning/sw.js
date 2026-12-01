@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'study-dashboard-static-v2';
+const CACHE_NAME = 'study-dashboard-static-v3';
 
 // Security & session guard: never cache PHP pages, login sessions, admin panels, APIs, or dynamic query requests
 const STATIC_ASSET_EXT = /\.(css|js|png|jpe?g|webp|svg|ico|woff2?|ttf|json)$/i;

@@ -30,8 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['user_name'] = $user['name'];
                 
-                // Redirect based on intent or default
-                $redirect = isset($_GET['redirect']) ? $_GET['redirect'] : 'profile.php';
+                // Return users to the dashboard when login was required there.
+                $redirect = isset($_GET['redirect']) && $_GET['redirect'] === 'dashboard'
+                    ? 'dashboard/'
+                    : (isset($_GET['redirect']) ? $_GET['redirect'] : 'profile.php');
                 header("Location: " . $redirect);
                 exit();
             }
