@@ -169,7 +169,7 @@ $is_paid_mode = isset($matrimony_settings['is_matrimony_paid']) && $matrimony_se
                 <div class="profile-card h-100 d-flex flex-column" style="<?= $is_blurred ? 'filter: blur(5px) grayscale(40%); pointer-events: none; user-select: none;' : '' ?>">
                     <div class="card-banner"></div>
                     <div class="profile-img-wrap">
-                        <img src="<?= htmlspecialchars($pic) ?>" alt="Profile">
+                        <img src="<?= htmlspecialchars($pic) ?>" alt="Profile" loading="lazy" decoding="async">
                         <?php if(isUserOnline($profile['last_active'])): ?>
                             <span class="position-absolute p-2 bg-success border border-light rounded-circle online-blink" style="bottom: 10px; right: 25px; z-index: 2;" title="Online Now">
                                 <span class="visually-hidden">Online</span>

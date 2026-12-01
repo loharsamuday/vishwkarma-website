@@ -43,7 +43,11 @@ $json_ld = generate_json_ld_profile($profile, BASE_URL . ltrim($_GET['url'] ?? '
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#dc3545">
+    <link rel="manifest" href="<?= BASE_URL ?>manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>assets/icons/apple-touch-icon.png">
     <title><?= htmlspecialchars($meta['title']) ?></title>
     <meta name="description" content="<?= htmlspecialchars($meta['description']) ?>">
     <link rel="canonical" href="<?= BASE_URL . ltrim($_GET['url'] ?? '', '/') ?>" />
@@ -52,10 +56,15 @@ $json_ld = generate_json_ld_profile($profile, BASE_URL . ltrim($_GET['url'] ?? '
     <?= $json_ld ?>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/mobile-app.css?v=<?= filemtime(__DIR__ . '/assets/css/mobile-app.css') ?>" rel="stylesheet">
     <style>
         .profile-header { background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); padding: 40px 0; border-bottom: 1px solid #ddd; }
         .profile-img { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         .section-title { border-bottom: 2px solid #dc3545; display: inline-block; padding-bottom: 5px; margin-bottom: 20px; }
+        @media (max-width: 575.98px) {
+            .profile-header { padding: 28px 0; }
+            .profile-img { width: 150px; height: 150px; }
+        }
     </style>
 </head>
 <body>

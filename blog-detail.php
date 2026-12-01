@@ -122,7 +122,7 @@ require_once __DIR__ . '/includes/navbar.php';
 
             <?php if ($blog['image_path']): ?>
                 <div class="mb-4 text-center">
-                    <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="img-fluid rounded shadow-sm w-100" style="max-height: 400px; object-fit: cover;" alt="<?= htmlspecialchars($blog['title']) ?>">
+                    <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="img-fluid rounded shadow-sm w-100" style="max-height: 400px; object-fit: cover;" alt="<?= htmlspecialchars($blog['title']) ?>" decoding="async">
                 </div>
             <?php endif; ?>
 

@@ -228,10 +228,10 @@ async function viewLogs(sessionId) {
     const logRes = await fetch(`<?= BASE_URL ?>api/tg_quiz/questions.php?action=logs&session_id=${sessionId}`).catch(()=>null);
 
     const s = res.session;
-    let html = `<table class="table table-sm table-hover mb-0">
+    let html = `<div class="table-responsive"><table class="table table-sm table-hover mb-0">
       <thead class="table-dark"><tr><th>#</th><th>Status</th><th>Sent At</th><th>Error</th></tr></thead>
       <tbody id="logRows"><tr><td colspan="4" class="text-center text-muted py-3">No detailed logs available</td></tr></tbody>
-    </table>`;
+    </table></div>`;
     document.getElementById('logsContent').innerHTML = html;
 
     // Load actual logs

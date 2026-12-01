@@ -313,6 +313,7 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="small text-muted mt-1">Percentage: <strong><?= number_format($r['percentage'], 2) ?>%</strong> | Accuracy: <strong><?= number_format($r['accuracy'], 2) ?>%</strong></div>
                       </div>
 
+                      <div class="table-responsive">
                       <table class="table table-bordered table-sm mb-0">
                         <tbody>
                           <tr>
@@ -341,6 +342,7 @@ require_once __DIR__ . '/../includes/header.php';
                           </tr>
                         </tbody>
                       </table>
+                      </div>
                     </div>
                     <div class="modal-footer py-2">
                       <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>

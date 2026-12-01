@@ -345,7 +345,7 @@ $banner_matrimony = function_exists('getUiImage') ? getUiImage('banner_matrimony
                 <div class="profile-card h-100 d-flex flex-column" style="<?= $is_blurred ? 'filter: blur(5px) grayscale(40%); pointer-events: none; user-select: none;' : '' ?>">
                     <div class="card-banner"></div>
                     <div class="profile-img-wrap">
-                        <img src="<?= htmlspecialchars($pic) ?>" alt="<?= htmlspecialchars($profile_name) ?>" class="<?= !isLoggedIn() ? 'guest-profile-photo' : '' ?>">
+                        <img src="<?= htmlspecialchars($pic) ?>" alt="<?= htmlspecialchars($profile_name) ?>" class="<?= !isLoggedIn() ? 'guest-profile-photo' : '' ?>" loading="lazy" decoding="async">
                         <?php if(function_exists('isUserOnline') && isUserOnline($profile['last_active'] ?? null)): ?>
                             <span class="position-absolute p-2 bg-success border border-light rounded-circle online-blink" style="bottom: 10px; right: 25px; z-index: 2;" title="Online Now">
                                 <span class="visually-hidden">Online</span>

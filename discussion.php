@@ -118,7 +118,7 @@ require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <div class="container py-4">
-    <div class="row bg-white rounded shadow-sm border overflow-hidden" style="height: 75vh;">
+    <div class="row bg-white rounded shadow-sm border overflow-hidden" style="min-height: 420px; height: 75dvh;">
         <!-- Users List Sidebar -->
         <div class="col-md-4 col-12 border-end p-0 d-flex flex-column <?= ($target_user_id) ? 'd-none d-md-flex' : '' ?>" style="height: 100%;">
             <div class="bg-light p-3 border-bottom text-center">
@@ -159,7 +159,7 @@ require_once __DIR__ . '/includes/navbar.php';
             ?>
                 <!-- Chat Header -->
                 <div class="bg-white p-3 border-bottom d-flex align-items-center shadow-sm z-1">
-                    <a href="discussion.php" class="d-md-none text-dark me-3"><i class="fa-solid fa-arrow-left"></i></a>
+                    <a href="discussion.php" class="d-md-none text-dark me-3 p-2" aria-label="Back to discussions"><i class="fa-solid fa-arrow-left"></i></a>
                     <img src="<?= htmlspecialchars($pic) ?>" class="rounded-circle me-3" style="width: 45px; height: 45px; object-fit: cover;">
                     <div>
                         <h5 class="mb-0 fw-bold"><?= htmlspecialchars($target_user_info['first_name'] . ' ' . $target_user_info['last_name']) ?></h5>
@@ -184,7 +184,7 @@ require_once __DIR__ . '/includes/navbar.php';
                         ?>
                             <div class="d-flex flex-column mb-3 <?= $is_me ? 'align-items-end' : 'align-items-start' ?>">
                                 <div class="d-flex align-items-center gap-2 <?= $is_me ? 'flex-row-reverse' : '' ?>">
-                                    <div class="p-3 rounded shadow-sm <?= $is_me ? 'bg-warning text-dark' : 'bg-white text-dark border' ?>" style="max-width: 100%; border-radius: 15px;">
+                                    <div class="p-3 rounded shadow-sm <?= $is_me ? 'bg-warning text-dark' : 'bg-white text-dark border' ?>" style="max-width: 100%; border-radius: 15px; overflow-wrap: anywhere; word-break: break-word;">
                                         <?= htmlspecialchars($msg['message']) ?>
                                     </div>
                                     <?php if ($is_me): ?>

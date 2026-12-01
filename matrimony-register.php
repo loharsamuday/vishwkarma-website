@@ -231,6 +231,9 @@ require_once __DIR__ . '/includes/navbar.php';
     .form-step.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .section-title { font-size: 1.1rem; font-weight: bold; border-bottom: 2px solid #ffc107; padding-bottom: 5px; margin-bottom: 20px; margin-top: 30px; color: #333; }
+    @media (max-width: 575.98px) {
+        .step-item { width: 34px; height: 34px; font-size: 0.85rem; border-width: 3px; }
+    }
 </style>
 
 <div class="container py-5">

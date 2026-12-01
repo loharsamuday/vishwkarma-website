@@ -13,25 +13,33 @@ $current_page = basename($_SERVER['PHP_SELF']);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#2c3e50">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>assets/icons/apple-touch-icon.png">
     <title><?= isset($page_title) ? $page_title : 'Admin Dashboard' ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
-        .sidebar { height: 100vh; background: #2c3e50; color: white; position: fixed; width: 250px; overflow-y: auto; z-index: 1040; transition: transform 0.3s ease; }
-        .sidebar a.nav-item { color: #bdc3c7; text-decoration: none; display: block; padding: 15px 20px; transition: 0.3s; }
+        html, body { max-width: 100%; overflow-x: clip; }
+        .sidebar { height: 100vh; height: 100dvh; background: #2c3e50; color: white; position: fixed; width: 250px; overflow-y: auto; z-index: 1040; transition: transform 0.3s ease; padding-bottom: env(safe-area-inset-bottom, 1rem); }
+        .sidebar a.nav-item { color: #bdc3c7; text-decoration: none; display: block; padding: 14px 20px; min-height: 44px; transition: 0.3s; }
         .sidebar a.nav-item:hover, .sidebar a.nav-item.active { background: #34495e; color: #f39c12; border-left: 4px solid #f39c12; }
-        .sidebar-category { text-decoration: none; transition: 0.3s; }
+        .sidebar-category { text-decoration: none; transition: 0.3s; min-height: 44px; }
         .sidebar-category:hover { color: #f39c12 !important; }
-        .main-content { margin-left: 250px; padding: 20px; background: #f4f7f6; min-height: 100vh; transition: margin-left 0.3s ease; }
+        .main-content { margin-left: 250px; padding: 20px; background: #f4f7f6; min-height: 100vh; min-height: 100dvh; transition: margin-left 0.3s ease; }
         
         .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1030; }
         .sidebar-overlay.show { display: block; }
         
         @media (max-width: 768px) {
-            .sidebar { transform: translateX(-100%); }
+            .sidebar { transform: translateX(-100%); max-width: 85vw; }
             .sidebar.show { transform: translateX(0); }
-            .main-content { margin-left: 0; width: 100%; }
+            .main-content { margin-left: 0; width: 100%; padding: 12px 12px calc(16px + env(safe-area-inset-bottom, 0px)); }
+            .main-content .d-flex.justify-content-between { flex-wrap: wrap; gap: 0.5rem; }
+            .table-responsive { -webkit-overflow-scrolling: touch; }
+            .form-control, .form-select { min-height: 44px; font-size: 16px; }
+            .btn:not(.btn-sm):not(.btn-close) { min-height: 42px; }
         }
     </style>
 </head>

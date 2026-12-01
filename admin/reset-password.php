@@ -68,12 +68,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid_token) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#212529">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
     <title>Reset Password - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="<?= BASE_URL ?>assets/css/style.css" rel="stylesheet">
 </head>
-<body class="bg-dark d-flex align-items-center justify-content-center" style="height: 100vh;">
+<body class="bg-dark d-flex align-items-center justify-content-center" style="min-height: 100vh; min-height: 100dvh; padding: 1rem 0;">
     <div class="card card-custom p-4 p-md-5 mx-3 w-100" style="max-width: 400px;">
         <div class="text-center mb-4">
             <h3 class="text-warning fw-bold">Admin Panel</h3>

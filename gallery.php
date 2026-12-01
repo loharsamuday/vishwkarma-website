@@ -126,7 +126,7 @@ require_once __DIR__ . '/includes/navbar.php';
 ?>
 <?php $banner_img = function_exists('getUiImage') ? getUiImage('banner_gallery', 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1920&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1920&auto=format&fit=crop'; ?>
 <div class="page-banner mb-4">
-    <img src="<?= htmlspecialchars($banner_img) ?>" class="img-fluid w-100 shadow-sm" style="max-height: 400px; object-fit: cover;">
+    <img src="<?= htmlspecialchars($banner_img) ?>" class="img-fluid w-100 shadow-sm" style="max-height: 400px; object-fit: cover;" alt="Vishwakarma Puja Gallery Banner" decoding="async">
 </div>
 <div class="container py-5">
     <div class="text-center mb-5" data-aos="fade-down">
@@ -162,7 +162,7 @@ require_once __DIR__ . '/includes/navbar.php';
             <?php foreach ($gallery_images as $index => $img): ?>
                 <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="<?= ($index % 3) * 100 ?>">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                        <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="card-img-top hover-scale" alt="Vishwakarma Puja" style="height: 250px; object-fit: cover; transition: transform 0.3s ease;">
+                        <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="card-img-top hover-scale" alt="Vishwakarma Puja" style="height: 250px; object-fit: cover; transition: transform 0.3s ease;" loading="lazy" decoding="async">
                         
                         <?php if ($user_id && $user_id == $img['user_id']): ?>
                             <form method="POST" class="position-absolute top-0 end-0 p-2 m-0" onsubmit="return confirm('Are you sure you want to delete this photo?');">
@@ -182,9 +182,9 @@ require_once __DIR__ . '/includes/navbar.php';
                 <p class="mb-4 fs-5">No photos uploaded yet. Be the first to share your Puja moments!</p>
                 <!-- Placeholders -->
                 <div class="row g-4">
-                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_1', 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale"></div>
-                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_2', 'https://images.unsplash.com/photo-1600010996160-c447bc981249?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1600010996160-c447bc981249?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale"></div>
-                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_3', 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale"></div>
+                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_1', 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale" alt="Puja Celebration" loading="lazy" decoding="async"></div>
+                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_2', 'https://images.unsplash.com/photo-1600010996160-c447bc981249?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1600010996160-c447bc981249?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale" alt="Community Gathering" loading="lazy" decoding="async"></div>
+                    <div class="col-md-4"><img src="<?= function_exists('getUiImage') ? getUiImage('gallery_static_3', 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=400&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=400&auto=format&fit=crop' ?>" class="img-fluid rounded shadow-sm hover-scale" alt="Craftsmanship Event" loading="lazy" decoding="async"></div>
                 </div>
             </div>
         <?php endif; ?>

@@ -63,7 +63,8 @@ if ($logged_in_admin && $logged_in_admin['role'] === 'guest_admin') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b60">
     <title>Access Denied - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -103,13 +104,24 @@ $page_title = isset($page_title) ? $page_title : 'Admin Dashboard';
 ?>
 <!DOCTYPE html>
 <html lang="en">
+<?php $elSiteRoot = preg_replace('#[^/]+/?$#', '', rtrim(EL_BASE_URL, '/') . '/'); ?>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b60">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= $elSiteRoot ?>assets/icons/icon-192x192.png">
     <title><?= escape($page_title) ?> - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="<?= EL_BASE_URL ?>assets/css/style.css">
+    <style>
+        html, body { max-width: 100%; overflow-x: clip; }
+        @media (max-width: 767.98px) {
+            .admin-sidebar { min-height: auto !important; }
+            input.form-control, select.form-select, textarea.form-control { font-size: 16px; min-height: 44px; }
+            .btn:not(.btn-sm):not(.btn-close) { min-height: 44px; }
+        }
+    </style>
     <!-- CKEditor 5 CDN (100% Free, No API Key Required) -->
     <script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
     <style>

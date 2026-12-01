@@ -13,7 +13,11 @@ if (isLoggedIn()) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="<?= BASE_URL ?>manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>assets/icons/apple-touch-icon.png">
     <title><?= $page_title ?> | Vishwakarma Samaj</title>
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -24,12 +28,17 @@ if (isLoggedIn()) {
     <!-- AOS CSS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
         body {
             font-family: 'Outfit', sans-serif;
             background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
             color: #ffffff;
             min-height: 100vh;
-            overflow-x: hidden;
+            min-height: 100dvh;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
         }
         .golden-text {
             background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
@@ -97,6 +106,23 @@ if (isLoggedIn()) {
             color: #fcf6ba;
             margin-bottom: 15px;
         }
+        @media (max-width: 575.98px) {
+            .btn-golden {
+                padding: 14px 22px;
+                font-size: 0.98rem;
+                width: 100%;
+            }
+            .timer-box {
+                padding: 12px 16px;
+                width: 100%;
+            }
+            #live-notification {
+                left: 12px;
+                right: 12px;
+                bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+                max-width: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -153,7 +179,7 @@ if (isLoggedIn()) {
 </div>
 
 <!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.css"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
     AOS.init({ duration: 1000, once: true });

@@ -23,7 +23,8 @@ if (!defined('BASE_URL') && !empty($_SERVER['DOCUMENT_ROOT'])) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f39c12">
     <title>Website Under Maintenance</title>
     <style>
         body {

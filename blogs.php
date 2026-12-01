@@ -38,7 +38,7 @@ require_once __DIR__ . '/includes/navbar.php';
 ?>
 <?php $banner_img = function_exists('getUiImage') ? getUiImage('banner_blogs', 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1920&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1920&auto=format&fit=crop'; ?>
 <div class="page-banner mb-4">
-    <img src="<?= htmlspecialchars($banner_img) ?>" class="img-fluid w-100 shadow-sm" style="max-height: 400px; object-fit: cover;">
+    <img src="<?= htmlspecialchars($banner_img) ?>" class="img-fluid w-100 shadow-sm" style="max-height: 400px; object-fit: cover;" alt="Community Blogs Banner" decoding="async">
 </div>
 
 <div class="container py-5">
@@ -72,7 +72,7 @@ require_once __DIR__ . '/includes/navbar.php';
                 <div class="col-md-6 col-lg-4">
                     <div class="card h-100 border-0 shadow-sm hover-lift">
                         <?php if ($blog['image_path']): ?>
-                            <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="card-img-top" alt="Blog Image" style="height: 200px; object-fit: cover;">
+                            <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="card-img-top" alt="<?= htmlspecialchars($blog['title']) ?>" style="height: 200px; object-fit: cover;" loading="lazy" decoding="async">
                         <?php else: ?>
                             <div class="card-img-top bg-light d-flex align-items-center justify-content-center text-muted" style="height: 200px;">
                                 <i class="fa-solid fa-newspaper fa-3x"></i>

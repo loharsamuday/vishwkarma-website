@@ -115,21 +115,25 @@ try {
                                                 <div class="row g-4">
                                                     <div class="col-md-6">
                                                         <h6 class="fw-bold text-uppercase text-muted small mb-3 border-bottom pb-2">Client Information</h6>
+                                                        <div class="table-responsive">
                                                         <table class="table table-sm table-borderless">
                                                             <tr><td class="text-muted" width="100">Name</td><td class="fw-bold"><?= htmlspecialchars($quote['name'] ?? '') ?></td></tr>
                                                             <tr><td class="text-muted">Email</td><td><a href="mailto:<?= htmlspecialchars($quote['email'] ?? '') ?>"><?= htmlspecialchars($quote['email'] ?? '') ?></a></td></tr>
                                                             <tr><td class="text-muted">Phone</td><td><a href="tel:<?= htmlspecialchars($quote['phone'] ?? '') ?>"><?= htmlspecialchars($quote['phone'] ?? '') ?></a></td></tr>
                                                             <tr><td class="text-muted">Company</td><td><?= !empty($quote['company']) ? htmlspecialchars($quote['company']) : '<em class="text-muted">None</em>' ?></td></tr>
                                                         </table>
+                                                        </div>
                                                     </div>
                                                     <div class="col-md-6">
                                                         <h6 class="fw-bold text-uppercase text-muted small mb-3 border-bottom pb-2">Project Overview</h6>
+                                                        <div class="table-responsive">
                                                         <table class="table table-sm table-borderless">
                                                             <tr><td class="text-muted" width="120">Type</td><td><span class="badge bg-dark"><?= htmlspecialchars($quote['website_type'] ?? '') ?></span></td></tr>
                                                             <tr><td class="text-muted">Budget</td><td class="text-success fw-bold"><?= htmlspecialchars($quote['budget'] ?? '') ?></td></tr>
                                                             <tr><td class="text-muted">Domain/Host</td><td><?= htmlspecialchars($quote['domain_hosting'] ?? '') ?></td></tr>
                                                             <tr><td class="text-muted">Date</td><td><?= date('d M Y, h:i A', strtotime($quote['created_at'])) ?></td></tr>
                                                         </table>
+                                                        </div>
                                                     </div>
                                                     <div class="col-12">
                                                         <h6 class="fw-bold text-uppercase text-muted small mb-2">Features Required</h6>

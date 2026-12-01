@@ -5,16 +5,47 @@ function isActiveNav($page, $current_page) {
     return ($page == $current_page) ? 'active text-warning fw-bold' : '';
 }
 function isServicesActive($current_page) {
-    $services = ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php', 'download-software.php', 'video-downloader.php', 'dashboard.html'];
+    $services = ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php', 'web-services.php', 'download-software.php', 'video-downloader.php', 'dashboard.html'];
     return in_array($current_page, $services) ? 'active text-warning fw-bold' : '';
+}
+
+$nav_user_pic = '';
+$notifications = [];
+$total_unread = 0;
+$nav_role_id = 0;
+if (isset($_SESSION['user_id']) && isset($pdo)) {
+    try {
+        $nav_pic_stmt = $pdo->prepare("SELECT profile_pic FROM member_profiles WHERE user_id = ?");
+        $nav_pic_stmt->execute([$_SESSION['user_id']]);
+        $nav_prof = $nav_pic_stmt->fetch();
+        $nav_user_pic = ($nav_prof && $nav_prof['profile_pic']) ? BASE_URL . "uploads/profile/" . $nav_prof['profile_pic'] : "https://placehold.co/30x30/f39c12/white?text=" . strtoupper(substr($_SESSION['first_name'] ?? 'U', 0, 1));
+
+        $notifications = function_exists('getUnreadNotifications') ? getUnreadNotifications($_SESSION['user_id']) : [];
+        foreach ($notifications as $n) {
+            $total_unread += (int)($n['unread_count'] ?? 0);
+        }
+
+        $nav_role_stmt = $pdo->prepare("SELECT role_id FROM users WHERE id = ?");
+        $nav_role_stmt->execute([$_SESSION['user_id']]);
+        $nav_role_id = (int)$nav_role_stmt->fetchColumn();
+    } catch (\Throwable $e) {
+        $nav_user_pic = "https://placehold.co/30x30/f39c12/white?text=" . strtoupper(substr($_SESSION['first_name'] ?? 'U', 0, 1));
+    }
 }
 ?>
 <!-- Fraud Alert Banner -->
 <div class="bg-danger text-white py-0 w-100" style="font-size: 0.8rem; line-height: 1.2;">
     <div class="container-fluid px-0">
-        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();" class="m-0 py-1">
-            <strong>⚠️ FRAUD ALERT:</strong> Please beware of fake profiles or individuals asking for money. The website owner/management is <strong>NOT RESPONSIBLE</strong> for any fraud, financial loss, or damages. <a href="<?= BASE_URL ?>fraud-alert.php" target="_blank" class="text-warning text-decoration-underline fw-bold ms-2">Click here to read our full disclaimer.</a>
-        </marquee>
+        <div class="fraud-ticker" role="region" aria-label="Fraud alert">
+            <div class="fraud-ticker-track">
+                <span>
+                    <strong>⚠️ FRAUD ALERT:</strong> Please beware of fake profiles or individuals asking for money. The website owner/management is <strong>NOT RESPONSIBLE</strong> for any fraud, financial loss, or damages. <a href="<?= BASE_URL ?>fraud-alert.php" class="text-warning text-decoration-underline fw-bold ms-2">Click here to read our full disclaimer.</a>
+                </span>
+                <span class="fraud-ticker-clone" aria-hidden="true">
+                    <strong>⚠️ FRAUD ALERT:</strong> Please beware of fake profiles or individuals asking for money. The website owner/management is <strong>NOT RESPONSIBLE</strong> for any fraud, financial loss, or damages. <span class="text-warning text-decoration-underline fw-bold ms-2">Click here to read our full disclaimer.</span>
+                </span>
+            </div>
+        </div>
     </div>
 </div>
 <!-- Navbar -->
@@ -37,9 +68,19 @@ function isServicesActive($current_page) {
             <?= SITE_NAME ?>
         <?php endif; ?>
     </a>
-    <button class="navbar-toggler mobile-nav-toggle" type="button" id="mobileMenuToggle" aria-controls="mobileNavDrawer" aria-expanded="false" aria-label="Open navigation menu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <div class="mobile-header-actions d-lg-none ms-auto">
+      <?php if(isset($_SESSION['user_id'])): ?>
+        <a href="<?= BASE_URL ?>discussion.php" class="mobile-icon-btn" aria-label="Messages &amp; Notifications">
+          <i class="fa-solid fa-bell"></i>
+          <?php if($total_unread > 0): ?>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.6rem;"><?= $total_unread ?></span>
+          <?php endif; ?>
+        </a>
+      <?php endif; ?>
+      <button class="navbar-toggler mobile-nav-toggle" type="button" id="mobileMenuToggle" aria-controls="mobileNavDrawer" aria-expanded="false" aria-label="Open navigation menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
     
     <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-lg-center">
@@ -89,7 +130,9 @@ function isServicesActive($current_page) {
           if (!isset($global_settings['enable_translation']) || $global_settings['enable_translation'] == '1'): 
           ?>
           <!-- Google Translate Widget -->
-          <div id="google_translate_element" class="me-lg-3 mb-3 mb-lg-0"></div>
+          <div id="desktopTranslateMount" class="me-lg-3 mb-3 mb-lg-0">
+            <div id="google_translate_element"></div>
+          </div>
           <script type="text/javascript">
             function googleTranslateElementInit() {
               new google.translate.TranslateElement({
@@ -120,17 +163,7 @@ function isServicesActive($current_page) {
             <a href="<?= BASE_URL ?>admin/return.php" class="btn btn-sm btn-danger fw-bold me-3 shadow-sm" title="Return to Admin Panel"><i class="fa-solid fa-user-shield me-1"></i> Return Admin</a>
           <?php endif; ?>
           
-          <?php if(isset($_SESSION['user_id'])): 
-            // Fetch user profile picture for navbar
-            $nav_pic_stmt = $pdo->prepare("SELECT profile_pic FROM member_profiles WHERE user_id = ?");
-            $nav_pic_stmt->execute([$_SESSION['user_id']]);
-            $nav_prof = $nav_pic_stmt->fetch();
-            $nav_user_pic = ($nav_prof && $nav_prof['profile_pic']) ? BASE_URL . "uploads/profile/" . $nav_prof['profile_pic'] : "https://placehold.co/30x30/f39c12/white?text=" . strtoupper(substr($_SESSION['first_name'] ?? 'U', 0, 1));
-
-            $notifications = function_exists('getUnreadNotifications') ? getUnreadNotifications($_SESSION['user_id']) : [];
-            $total_unread = 0;
-            foreach($notifications as $n) $total_unread += $n['unread_count'];
-          ?>
+          <?php if(isset($_SESSION['user_id'])): ?>
             <!-- Notification Bell -->
             <div class="nav-item dropdown me-3">
                 <a class="nav-link position-relative px-2" href="#" id="notificationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -142,7 +175,7 @@ function isServicesActive($current_page) {
                         </span>
                     <?php endif; ?>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="notificationDropdown" style="min-width: 300px; max-height: 400px; overflow-y: auto;">
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="notificationDropdown" style="min-width: min(300px, calc(100vw - 24px)); max-height: 400px; overflow-y: auto;">
                     <li><h6 class="dropdown-header text-warning fw-bold bg-dark text-white py-2"><i class="fa-solid fa-comments me-2"></i> Messages</h6></li>
                     <?php if(empty($notifications)): ?>
                         <li><span class="dropdown-item text-muted text-center py-3 small">No new messages.</span></li>
@@ -174,11 +207,7 @@ function isServicesActive($current_page) {
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="userDropdown">
                     <li><a class="dropdown-item py-2" href="<?= BASE_URL ?>dashboard.php"><i class="fa-solid fa-gauge-high me-2 text-secondary"></i> Dashboard</a></li>
-                    <?php 
-                    $nav_role_stmt = $pdo->prepare("SELECT role_id FROM users WHERE id = ?");
-                    $nav_role_stmt->execute([$_SESSION['user_id']]);
-                    if($nav_role_stmt->fetchColumn() == 4): 
-                    ?>
+                    <?php if($nav_role_id == 4): ?>
                     <li><a class="dropdown-item py-2 fw-bold text-primary" href="<?= BASE_URL ?>student-chat.php"><i class="fa-solid fa-users-rectangle me-2"></i> My Class Chat</a></li>
                     <?php endif; ?>
                     <li><hr class="dropdown-divider"></li>
@@ -214,45 +243,86 @@ function isServicesActive($current_page) {
     <button class="btn-close" type="button" id="mobileMenuClose" aria-label="Close navigation menu"></button>
   </div>
 
+  <div id="mobileTranslateMount" class="drawer-translate-wrap"></div>
+
   <div class="drawer-nav">
+    <div class="mobile-drawer-section-title">Explore</div>
     <ul class="navbar-nav">
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('index.php', $current_page) ?>" href="<?= BASE_URL ?>">Home</a>
+        <a class="nav-link <?= isActiveNav('index.php', $current_page) ?>" href="<?= BASE_URL ?>"><span class="nav-link-content"><i class="fa-solid fa-house text-warning"></i> Home</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('about.php', $current_page) ?>" href="<?= BASE_URL ?>about.php">About Samaj</a>
+        <a class="nav-link <?= isActiveNav('about.php', $current_page) ?>" href="<?= BASE_URL ?>about.php"><span class="nav-link-content"><i class="fa-solid fa-circle-info text-secondary"></i> About Samaj</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= ($current_page == 'matrimony.php') ? 'active text-danger fw-bold text-decoration-underline' : 'text-danger fw-semibold' ?>" href="<?= BASE_URL ?>matrimony.php">Matrimony <i class="fa-solid fa-heart"></i></a>
+        <a class="nav-link <?= ($current_page == 'matrimony.php') ? 'active text-danger fw-bold' : 'text-danger fw-semibold' ?>" href="<?= BASE_URL ?>matrimony.php"><span class="nav-link-content"><i class="fa-solid fa-heart text-danger"></i> Matrimony</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('mock-tests.php', $current_page) ?> text-primary fw-bold" href="<?= BASE_URL ?>mock-tests.php">Mock Tests <i class="fa-solid fa-graduation-cap"></i></a>
+        <a class="nav-link <?= isActiveNav('mock-tests.php', $current_page) ?> text-primary fw-bold" href="<?= BASE_URL ?>mock-tests.php"><span class="nav-link-content"><i class="fa-solid fa-graduation-cap text-primary"></i> Mock Tests</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('events.php', $current_page) ?>" href="<?= BASE_URL ?>events.php">Events</a>
+        <a class="nav-link <?= isActiveNav('events.php', $current_page) ?>" href="<?= BASE_URL ?>events.php"><span class="nav-link-content"><i class="fa-regular fa-calendar-days text-secondary"></i> Events</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('blogs.php', $current_page) ?>" href="<?= BASE_URL ?>blogs.php">Blogs</a>
+        <a class="nav-link <?= isActiveNav('blogs.php', $current_page) ?>" href="<?= BASE_URL ?>blogs.php"><span class="nav-link-content"><i class="fa-solid fa-newspaper text-secondary"></i> Blogs</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('gallery.php', $current_page) ?>" href="<?= BASE_URL ?>gallery.php">Gallery</a>
+        <a class="nav-link <?= isActiveNav('gallery.php', $current_page) ?>" href="<?= BASE_URL ?>gallery.php"><span class="nav-link-content"><i class="fa-solid fa-images text-secondary"></i> Gallery</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isServicesActive($current_page) ?>" href="<?= BASE_URL ?>community-directory.php">Community Services</a>
-        <a class="nav-link <?= isActiveNav('web-services.php', $current_page) ?> fw-bold text-primary" href="<?= BASE_URL ?>web-services.php">IT & Web Services <span class="badge bg-danger ms-1">New</span></a>
-        <a class="nav-link <?= isActiveNav('download-software.php', $current_page) ?>" href="<?= BASE_URL ?>download-software.php">Download Software</a>
-        <a class="nav-link <?= isActiveNav('dashboard.html', $current_page) ?>" href="<?= BASE_URL ?>video_tool/professional-video-studio/dashboard.html"><i class="fa-solid fa-video me-1" aria-hidden="true"></i> Video Tool</a>
-        <a class="nav-link <?= isActiveNav('video-downloader.php', $current_page) ?>" href="<?= BASE_URL ?>video-downloader.php"><i class="fa-solid fa-cloud-arrow-down me-1" aria-hidden="true"></i> Video Downloader</a>
+        <a class="nav-link <?= isActiveNav('contact.php', $current_page) ?>" href="<?= BASE_URL ?>contact.php"><span class="nav-link-content"><i class="fa-solid fa-envelope text-secondary"></i> Contact Us</span></a>
+      </li>
+    </ul>
+
+    <div class="mobile-drawer-section-title">Services &amp; Tools</div>
+    <ul class="navbar-nav">
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('community-directory.php', $current_page) ?>" href="<?= BASE_URL ?>community-directory.php"><span class="nav-link-content"><i class="fa-solid fa-users text-warning"></i> Community Directory</span></a>
       </li>
       <li class="nav-item">
-        <a class="nav-link <?= isActiveNav('contact.php', $current_page) ?>" href="<?= BASE_URL ?>contact.php">Contact Us</a>
+        <a class="nav-link <?= isActiveNav('business-directory.php', $current_page) ?>" href="<?= BASE_URL ?>business-directory.php"><span class="nav-link-content"><i class="fa-solid fa-briefcase text-warning"></i> Business Directory</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('web-services.php', $current_page) ?> fw-bold text-primary" href="<?= BASE_URL ?>web-services.php"><span class="nav-link-content"><i class="fa-solid fa-code text-primary"></i> IT &amp; Web Services</span> <span class="badge bg-danger rounded-pill">New</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('jobs.php', $current_page) ?>" href="<?= BASE_URL ?>jobs.php"><span class="nav-link-content"><i class="fa-solid fa-user-tie text-secondary"></i> Jobs</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('education.php', $current_page) ?>" href="<?= BASE_URL ?>education.php"><span class="nav-link-content"><i class="fa-solid fa-book-open text-secondary"></i> Education &amp; Scholarships</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('blood-bank.php', $current_page) ?>" href="<?= BASE_URL ?>blood-bank.php"><span class="nav-link-content"><i class="fa-solid fa-droplet text-danger"></i> Blood Bank</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('download-software.php', $current_page) ?>" href="<?= BASE_URL ?>download-software.php"><span class="nav-link-content"><i class="fa-solid fa-mobile-screen-button text-secondary"></i> Download Software</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('dashboard.html', $current_page) ?>" href="<?= BASE_URL ?>video_tool/professional-video-studio/dashboard.html"><span class="nav-link-content"><i class="fa-solid fa-video text-secondary"></i> Video Tool</span></a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link <?= isActiveNav('video-downloader.php', $current_page) ?>" href="<?= BASE_URL ?>video-downloader.php"><span class="nav-link-content"><i class="fa-solid fa-cloud-arrow-down text-secondary"></i> Video Downloader</span></a>
       </li>
     </ul>
 
     <div class="drawer-actions">
+      <?php if(isset($_SESSION['admin_impersonating']) && $_SESSION['admin_impersonating'] === true): ?>
+        <a href="<?= BASE_URL ?>admin/return.php" class="btn btn-danger fw-bold w-100 mb-2"><i class="fa-solid fa-user-shield me-1"></i> Return to Admin Panel</a>
+      <?php endif; ?>
       <?php if(isset($_SESSION['user_id'])): ?>
-        <a href="<?= BASE_URL ?>dashboard.php" class="btn btn-outline-warning mb-2">Dashboard</a>
-        <a href="<?= BASE_URL ?>logout.php" class="btn btn-danger text-white">Logout</a>
+        <div class="d-flex align-items-center gap-2 p-2 bg-light rounded-3 mb-2">
+          <img src="<?= htmlspecialchars($nav_user_pic) ?>" class="rounded-circle" style="width: 34px; height: 34px; object-fit: cover;" alt="Profile">
+          <div class="min-w-0">
+            <strong class="d-block text-truncate small"><?= htmlspecialchars($_SESSION['first_name'] ?? 'Member') ?></strong>
+            <small class="text-muted">Signed in</small>
+          </div>
+        </div>
+        <a href="<?= BASE_URL ?>dashboard.php" class="btn btn-outline-warning mb-2"><i class="fa-solid fa-gauge-high me-1"></i> Dashboard</a>
+        <a href="<?= BASE_URL ?>discussion.php" class="btn btn-outline-secondary mb-2"><i class="fa-solid fa-comments me-1"></i> Discussions<?php if($total_unread > 0): ?> <span class="badge bg-danger ms-1"><?= $total_unread ?></span><?php endif; ?></a>
+        <?php if($nav_role_id == 4): ?>
+        <a href="<?= BASE_URL ?>student-chat.php" class="btn btn-outline-primary mb-2"><i class="fa-solid fa-users-rectangle me-1"></i> My Class Chat</a>
+        <?php endif; ?>
+        <a href="<?= BASE_URL ?>logout.php" class="btn btn-danger text-white"><i class="fa-solid fa-right-from-bracket me-1"></i> Logout</a>
       <?php else: ?>
         <a href="<?= BASE_URL ?>free-vip.php" class="btn btn-vip fw-bold w-100 mb-3 shadow-sm rounded-pill"><i class="fa-solid fa-gift me-1"></i> Claim Free VIP</a>
         <a href="<?= BASE_URL ?>login.php" class="btn btn-outline-warning mb-2">Login</a>

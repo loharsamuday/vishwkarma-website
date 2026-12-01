@@ -1,11 +1,15 @@
-﻿const CACHE_NAME = 'study-dashboard-cache-v1';
+﻿const CACHE_NAME = 'study-dashboard-static-v2';
+
+// Security & session guard: never cache PHP pages, login sessions, admin panels, APIs, or dynamic query requests
+const STATIC_ASSET_EXT = /\.(css|js|png|jpe?g|webp|svg|ico|woff2?|ttf|json)$/i;
+const SENSITIVE_OR_DYNAMIC = /(\.php(\?|$)|\/(admin|ajax|login|register|logout|profile|dashboard|my-memory|revision|daily-|study-|write-story)(\/|$|\.)|uploads\/)/i;
 
 // Install event
 self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
-// Activate event - clean up old caches
+// Activate event - clean up old caches (including legacy v1 cache that stored dynamic HTML)
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -21,32 +25,39 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// Fetch event - Network first, falling back to cache
+// Fetch event - Cache static assets only; always go network-only for PHP, auth, admin & dynamic routes
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch (_) {
+    return;
+  }
+
+  if (url.origin !== self.location.origin) return;
+  if (req.mode === 'navigate') return;
+  if (SENSITIVE_OR_DYNAMIC.test(url.pathname)) return;
+  if (!STATIC_ASSET_EXT.test(url.pathname)) return;
+
   event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        // Check if we received a valid response
-        if (!response || response.status !== 200) {
-          return response;
-        }
-        
-        // Only cache http/https requests
-        if(event.request.url.startsWith('http')) {
-            let responseToCache = response.clone();
+    caches.match(req).then(cached => {
+      const netFetch = fetch(req)
+        .then(response => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const responseToCache = response.clone();
             caches.open(CACHE_NAME).then(cache => {
-                cache.put(event.request, responseToCache);
+              cache.put(req, responseToCache);
             });
-        }
-          
-        return response;
-      })
-      .catch(() => {
-        // If network fails (offline), return from cache
-        return caches.match(event.request);
-      })
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || netFetch;
+    })
   );
 });
 

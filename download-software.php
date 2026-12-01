@@ -29,7 +29,7 @@ require_once __DIR__ . '/includes/navbar.php';
                         <article class="card software-card p-4">
                             <div class="d-flex align-items-center mb-3">
                                 <?php if ($item['software_icon']): ?>
-                                    <img class="software-icon me-3" src="<?= BASE_URL ?>uploads/software/<?= htmlspecialchars($item['software_icon']) ?>" alt="<?= htmlspecialchars($item['software_name']) ?>">
+                                    <img class="software-icon me-3" src="<?= BASE_URL ?>uploads/software/<?= htmlspecialchars($item['software_icon']) ?>" alt="<?= htmlspecialchars($item['software_name']) ?>" loading="lazy" decoding="async">
                                 <?php else: ?>
                                     <span class="software-icon software-placeholder me-3"><i class="fa-solid fa-mobile-screen-button"></i></span>
                                 <?php endif; ?>

@@ -38,8 +38,8 @@ $attempts = $stmt_att->fetchAll();
 </style>
 
 <div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-5">
-        <h2 class="fw-bold"><i class="fa-solid fa-gauge-high text-primary me-2"></i> My Exam Dashboard</h2>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+        <h2 class="fw-bold mb-0"><i class="fa-solid fa-gauge-high text-primary me-2"></i> My Exam Dashboard</h2>
         <a href="mock-tests.php" class="btn btn-primary fw-bold px-4 rounded-pill"><i class="fa-solid fa-magnifying-glass me-1"></i> Browse New Tests</a>
     </div>
 

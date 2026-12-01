@@ -137,19 +137,24 @@ require_once __DIR__ . '/includes/navbar.php';
             </div>
             
             <div class="row mt-5 text-center g-4">
-                <?php $global_settings = function_exists('getGlobalSettings') ? getGlobalSettings() : []; ?>
+                <?php
+                $global_settings = function_exists('getGlobalSettings') ? getGlobalSettings() : [];
+                $c_email_addr = $global_settings['contact_email'] ?? (defined('ADMIN_EMAIL') ? ADMIN_EMAIL : 'support@vishwakarmasamaj.com');
+                $c_phone_num = $global_settings['contact_phone'] ?? '+91 9876543210';
+                $c_phone_href = preg_replace('/[^0-9+]/', '', $c_phone_num);
+                ?>
                 <div class="col-md-4" data-aos="fade-right" data-aos-delay="200" data-aos-duration="800">
                     <div class="p-4 bg-light rounded shadow-sm h-100 border contact-card-anim">
                         <i class="fa-solid fa-envelope fa-2x text-warning mb-3"></i>
                         <h5 class="fw-bold">Email Us</h5>
-                        <p class="text-muted small mb-0"><?= htmlspecialchars($global_settings['contact_email'] ?? (defined('ADMIN_EMAIL') ? ADMIN_EMAIL : 'support@vishwakarmasamaj.com')) ?></p>
+                        <p class="text-muted small mb-0"><a href="mailto:<?= htmlspecialchars($c_email_addr) ?>" class="text-reset text-decoration-none"><?= htmlspecialchars($c_email_addr) ?></a></p>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="400" data-aos-duration="800">
                     <div class="p-4 bg-light rounded shadow-sm h-100 border contact-card-anim">
                         <i class="fa-solid fa-phone fa-2x text-warning mb-3"></i>
                         <h5 class="fw-bold">Call Us</h5>
-                        <p class="text-muted small mb-0"><?= htmlspecialchars($global_settings['contact_phone'] ?? '+91 9876543210') ?></p>
+                        <p class="text-muted small mb-0"><a href="tel:<?= htmlspecialchars($c_phone_href) ?>" class="text-reset text-decoration-none"><?= htmlspecialchars($c_phone_num) ?></a></p>
                     </div>
                 </div>
                 <div class="col-md-4" data-aos="fade-left" data-aos-delay="600" data-aos-duration="800">

@@ -93,7 +93,7 @@ $skipped_count = max(0, $total_q - $attempted_count);
 <div class="container py-5">
     <?php displayFlashMessage(); ?>
     
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <h2 class="fw-bold mb-1">Result: <?= htmlspecialchars($attempt['title']) ?></h2>
             <p class="text-muted mb-0"><i class="fa-solid fa-graduation-cap me-1"></i> Exam: <?= htmlspecialchars($attempt['exam_name']) ?></p>

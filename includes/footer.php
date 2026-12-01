@@ -107,8 +107,8 @@
                     <h5 class="text-uppercase mb-4 font-weight-bold text-warning fw-bold">Contact Us</h5>
                     <div class="d-flex flex-column align-items-center align-items-md-start">
                         <p class="mb-3 d-flex align-items-center"><i class="fas fa-home footer-contact-icon"></i> <span class="ms-2"><?= htmlspecialchars($contact_address) ?></span></p>
-                        <p class="mb-3 d-flex align-items-center"><i class="fas fa-envelope footer-contact-icon"></i> <span class="ms-2"><?= htmlspecialchars($contact_email) ?></span></p>
-                        <p class="mb-3 d-flex align-items-center"><i class="fas fa-phone footer-contact-icon"></i> <span class="ms-2"><?= htmlspecialchars($contact_phone) ?></span></p>
+                        <p class="mb-3 d-flex align-items-center"><i class="fas fa-envelope footer-contact-icon"></i> <a href="mailto:<?= htmlspecialchars($contact_email) ?>" class="ms-2 text-reset text-decoration-none"><?= htmlspecialchars($contact_email) ?></a></p>
+                        <p class="mb-3 d-flex align-items-center"><i class="fas fa-phone footer-contact-icon"></i> <a href="tel:<?= htmlspecialchars(preg_replace('/[^0-9+]/', '', $contact_phone)) ?>" class="ms-2 text-reset text-decoration-none"><?= htmlspecialchars($contact_phone) ?></a></p>
                         <a href="<?= BASE_URL ?>contact.php" class="btn btn-outline-light btn-sm rounded-pill px-3 mt-1">Contact our team <i class="fa-solid fa-arrow-right ms-1"></i></a>
                     </div>
                 </div>
@@ -161,12 +161,16 @@
                             <a href="<?= htmlspecialchars($instagram) ?>" class="text-white social-icon" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                         </li>
                         <?php endif; ?>
+                        <?php if(!empty($telegram) && $telegram !== '#'): ?>
                         <li class="list-inline-item me-2">
-                            <a href="<?= htmlspecialchars($telegram !== '' ? $telegram : '#') ?>" class="text-white social-icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                            <a href="<?= htmlspecialchars($telegram) ?>" class="text-white social-icon" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
                         </li>
+                        <?php endif; ?>
+                        <?php if(!empty($whatsapp) && $whatsapp !== '#'): ?>
                         <li class="list-inline-item">
-                            <a href="<?= htmlspecialchars($whatsapp !== '' ? $whatsapp : '#') ?>" class="text-white social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                            <a href="<?= htmlspecialchars($whatsapp) ?>" class="text-white social-icon" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                         </li>
+                        <?php endif; ?>
                     </ul>
                 </div>
             </div>
@@ -185,7 +189,8 @@
         });
     </script>
     <!-- Custom JS -->
-    <script src="<?= BASE_URL ?>assets/js/app.js"></script>
+    <script>window.SITE_BASE_URL = <?= json_encode(BASE_URL) ?>;</script>
+    <script src="<?= BASE_URL ?>assets/js/app.js?v=<?= filemtime(__DIR__ . '/../assets/js/app.js') ?>" defer></script>
     
     <?php 
     $promo_mode = $global_settings['promo_mode'] ?? 'disabled';
@@ -426,6 +431,55 @@
             });
         }
     });
+    </script>
+
+    <?php
+    $footer_curr_page = basename($_SERVER['PHP_SELF'] ?? '');
+    $hide_bottom_nav = in_array($footer_curr_page, ['discussion.php', 'student-chat.php', 'mock-test-interface.php'], true);
+    if (!$hide_bottom_nav):
+        $mbn_services = in_array($footer_curr_page, ['community-directory.php', 'business-directory.php', 'jobs.php', 'education.php', 'blood-bank.php', 'web-services.php', 'download-software.php', 'video-downloader.php'], true);
+        $mbn_account = in_array($footer_curr_page, ['dashboard.php', 'login.php', 'register.php', 'student-dashboard.php'], true);
+    ?>
+    <!-- Mobile Native-Style Bottom Navigation -->
+    <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile quick navigation">
+        <a href="<?= BASE_URL ?>" class="mbn-item <?= ($footer_curr_page === 'index.php') ? 'active' : '' ?>">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="<?= BASE_URL ?>matrimony.php" class="mbn-item <?= in_array($footer_curr_page, ['matrimony.php', 'search.php', 'profile.php'], true) ? 'active' : '' ?>">
+            <i class="fa-solid fa-heart"></i>
+            <span>Matrimony</span>
+        </a>
+        <a href="<?= BASE_URL ?>mock-tests.php" class="mbn-item <?= in_array($footer_curr_page, ['mock-tests.php', 'mock-test-detail.php', 'mt-result.php'], true) ? 'active' : '' ?>">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Tests</span>
+        </a>
+        <button type="button" class="mbn-item <?= $mbn_services ? 'active' : '' ?>" data-open-mobile-drawer="true" aria-label="Open menu and services">
+            <i class="fa-solid fa-bars"></i>
+            <span>Menu</span>
+        </button>
+        <?php if (isset($_SESSION['user_id'])): ?>
+        <a href="<?= BASE_URL ?>dashboard.php" class="mbn-item <?= $mbn_account ? 'active' : '' ?>">
+            <i class="fa-solid fa-user-check"></i>
+            <span>Dashboard</span>
+            <?php if (!empty($total_unread)): ?><span class="mbn-badge"><?= (int)$total_unread ?></span><?php endif; ?>
+        </a>
+        <?php else: ?>
+        <a href="<?= BASE_URL ?>login.php" class="mbn-item <?= $mbn_account ? 'active' : '' ?>">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Login</span>
+        </a>
+        <?php endif; ?>
+    </nav>
+    <?php endif; ?>
+
+    <!-- PWA Service Worker Registration -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('<?= BASE_URL ?>service-worker.js').catch(function () {});
+        });
+    }
     </script>
 </body>
 </html>

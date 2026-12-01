@@ -401,7 +401,7 @@ if (function_exists('getUiImage')) {
             <div class="col-lg-6" data-aos="fade-right">
                 <div class="position-relative">
                     <?php $about_img = function_exists('getUiImage') ? getUiImage('home_about', 'https://images.unsplash.com/photo-1566804860762-23c31671f76e?q=80&w=800&auto=format&fit=crop') : "https://images.unsplash.com/photo-1566804860762-23c31671f76e?q=80&w=800&auto=format&fit=crop"; ?>
-                    <img src="<?= htmlspecialchars($about_img) ?>" class="img-fluid rounded-4 shadow-lg w-100" alt="Vishwakarma Samaj" style="object-fit: cover; height: 450px;">
+                    <img src="<?= htmlspecialchars($about_img) ?>" class="img-fluid rounded-4 shadow-lg w-100 about-img-responsive" alt="Vishwakarma Samaj" style="object-fit: cover; height: 450px;" loading="lazy" decoding="async">
                     <div class="position-absolute bottom-0 end-0 bg-warning text-dark p-4 rounded-4 shadow-lg me-n3 mb-n3 d-none d-md-block">
                         <h3 class="fw-bold mb-0 text-center">100+</h3>
                         <p class="mb-0 fw-bold small text-uppercase">Years of Legacy</p>
@@ -441,7 +441,7 @@ if (function_exists('getUiImage')) {
                 <?php foreach ($latest_gallery as $index => $img): ?>
                     <div class="col-lg-3 col-md-4 col-sm-6 col-12" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
                         <div class="gallery-card shadow-sm h-100 bg-white">
-                            <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="w-100" alt="Gallery Image" style="height: 250px; object-fit: cover;">
+                            <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="w-100" alt="Gallery Image" style="height: 250px; object-fit: cover;" loading="lazy" decoding="async">
                             <div class="gallery-overlay">
                                 <a href="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" target="_blank" class="btn btn-warning rounded-circle" style="width: 50px; height: 50px; line-height: 38px;">
                                     <i class="fa-solid fa-magnifying-glass"></i>

@@ -127,7 +127,9 @@ $js_questions_json = json_encode($js_questions, JSON_UNESCAPED_UNICODE);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1e3c72">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
     <title><?= htmlspecialchars($test['title']) ?> - Exam Interface</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -180,8 +182,18 @@ $js_questions_json = json_encode($js_questions, JSON_UNESCAPED_UNICODE);
         
         /* Mobile handling */
         @media (max-width: 991px) {
-            .main-container { flex-direction: column; height: auto; }
-            .palette-area { width: 100%; border-left: none; border-top: 1px solid #dee2e6; height: 320px; }
+            .main-container { flex-direction: column; height: auto; min-height: calc(100dvh - 60px); }
+            .question-area { padding: 14px; }
+            .palette-area { width: 100%; border-left: none; border-top: 1px solid #dee2e6; height: auto; max-height: 360px; }
+            .palette-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+            .action-bar { padding: 14px 0 calc(8px + env(safe-area-inset-bottom, 0px)); }
+            .action-bar .btn { min-height: 44px; flex: 1 1 auto; }
+        }
+        @media (max-width: 575.98px) {
+            .exam-header { padding: 10px 12px; flex-wrap: wrap; gap: 0.5rem; }
+            .exam-header > div.fw-bold { max-width: 100% !important; font-size: 0.95rem !important; width: 100%; }
+            .timer-box { font-size: 1.15rem; padding: 4px 10px; }
+            .option-label { min-height: 48px; }
         }
     </style>
 </head>

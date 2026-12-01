@@ -2,15 +2,32 @@
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#f39c12">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="<?= htmlspecialchars(SITE_NAME) ?>">
     <title><?= isset($page_title) ? $page_title . ' - ' : '' ?><?= SITE_NAME ?></title>
     
+    <!-- PWA Manifest & Icons -->
+    <link rel="manifest" href="<?= BASE_URL ?>manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>assets/icons/apple-touch-icon.png">
+
+    <!-- Performance Preconnects -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     
     <!-- Custom CSS -->
     <link href="<?= BASE_URL ?>assets/css/style.css?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>" rel="stylesheet">
     <link href="<?= BASE_URL ?>assets/css/software-download.css?v=<?= filemtime(__DIR__ . '/../assets/css/software-download.css') ?>" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/mobile-app.css?v=<?= filemtime(__DIR__ . '/../assets/css/mobile-app.css') ?>" rel="stylesheet">
     <?php if (($page_title ?? '') === 'Ultra Video Downloader'): ?>
     <link href="<?= BASE_URL ?>assets/css/video-downloader.css?v=<?= filemtime(__DIR__ . '/../assets/css/video-downloader.css') ?>" rel="stylesheet">
     <?php endif; ?>

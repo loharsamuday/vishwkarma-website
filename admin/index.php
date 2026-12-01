@@ -34,7 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f2027">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
     <title>Admin Login - Vishwakarma Samaj</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -46,12 +48,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         body {
             font-family: 'Inter', sans-serif;
             margin: 0;
-            padding: 0;
-            height: 100vh;
+            padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom, 0px));
+            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             background-color: #0f2027; /* Fallback */
         }
 
@@ -59,8 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         .bg-area {
             background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
             width: 100%;
-            height: 100vh;
-            position: absolute;
+            height: 100%;
+            position: fixed;
             top: 0;
             left: 0;
             z-index: -1;

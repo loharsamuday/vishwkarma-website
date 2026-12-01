@@ -40,13 +40,18 @@ if ($seo_slug) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#dc3545">
+    <link rel="manifest" href="<?= BASE_URL ?>manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= BASE_URL ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= BASE_URL ?>assets/icons/apple-touch-icon.png">
     <title><?= htmlspecialchars($page_title) ?></title>
     <meta name="description" content="<?= htmlspecialchars($meta_desc) ?>">
     <link rel="canonical" href="<?= BASE_URL . ltrim($_GET['url'] ?? '', '/') ?>" />
     
     <!-- CSS Dependencies (Bootstrap for quick styling, custom styles) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/mobile-app.css?v=<?= filemtime(__DIR__ . '/assets/css/mobile-app.css') ?>" rel="stylesheet">
     <style>
         .filter-sidebar { background: #f8f9fa; padding: 20px; border-radius: 8px; }
         .profile-card { transition: transform 0.2s; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }

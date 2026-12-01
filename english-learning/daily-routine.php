@@ -416,12 +416,12 @@ include __DIR__ . '/includes/header.php';
       bottom: 0; left: 0; right: 0;
       background: #1a1a35;
       border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 6px 0 10px;
+      padding: 6px 0 calc(10px + env(safe-area-inset-bottom, 0px));
       z-index: 1050;
       align-items: stretch;
       justify-content: space-around;
     }
-    .pb-mobile { padding-bottom: 80px; }
+    .pb-mobile { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
   }
   .mnav-item {
     display: flex;

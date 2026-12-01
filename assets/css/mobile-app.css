@@ -1,0 +1,474 @@
+/* ============================================================================
+   Centralized Mobile App, Responsive Layout & Android WebView Enhancement Layer
+   Preserves desktop appearance (>= 992px) while providing an app-grade mobile UX
+   across 1024px, 768px, 430px, 390px, 375px, and 320px viewports.
+   ============================================================================ */
+
+html {
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(243, 156, 18, 0.18);
+}
+
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Smooth non-shifting entry fade animation */
+@keyframes vkFadeIn {
+    from { opacity: 0.94; }
+    to { opacity: 1; }
+}
+
+main,
+.container,
+.hero-section,
+.dashboard-shell {
+    animation: vkFadeIn 0.22s ease-out;
+}
+
+/* Accessible CSS replacement for deprecated <marquee> fraud banner */
+.fraud-ticker {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    white-space: nowrap;
+}
+
+.fraud-ticker-track {
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+    width: max-content;
+    padding: 0.35rem 0;
+    will-change: transform;
+    animation: vkTickerScroll 28s linear infinite;
+}
+
+.fraud-ticker:hover .fraud-ticker-track,
+.fraud-ticker:focus-within .fraud-ticker-track {
+    animation-play-state: paused;
+}
+
+@keyframes vkTickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Safe responsive wrapping for general card text, emails, & URLs */
+.card-text,
+.card-title,
+.alert,
+.modal-body,
+.list-group-item,
+.footer-contact,
+.testimonial-card p {
+    overflow-wrap: anywhere;
+}
+
+/* Mobile dropdown menu width guard */
+.dropdown-menu {
+    max-width: calc(100vw - 24px);
+}
+
+.dropdown-item {
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Horizontal table scrolling momentum for Android & iOS WebView */
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+}
+
+/* Mobile Translate mount inside drawer */
+.drawer-translate-wrap {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #f2f2f2;
+    background: #fcfcfd;
+}
+
+.drawer-translate-wrap:empty {
+    display: none;
+}
+
+.drawer-translate-wrap .goog-te-gadget .goog-te-combo {
+    max-width: 100% !important;
+    width: 100%;
+    min-height: 40px;
+}
+
+/* Mobile Drawer Upgrades */
+.mobile-nav-drawer {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-drawer-section-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7f8c8d;
+    padding: 0.65rem 0.65rem 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.mobile-nav-drawer .drawer-nav .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.mobile-nav-drawer .drawer-nav .nav-link-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+/* Mobile Fixed Bottom Navigation Bar */
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    body {
+        padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body.has-mobile-bottom-nav {
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 1035;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid #e6ebf1;
+        box-shadow: 0 -4px 20px rgba(16, 39, 59, 0.08);
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-around;
+        align-items: stretch;
+    }
+
+    .mobile-bottom-nav .mbn-item {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        text-decoration: none;
+        color: #5c6f82;
+        font-size: 0.67rem;
+        font-weight: 600;
+        border-radius: 10px;
+        border: 0;
+        background: transparent;
+        padding: 4px 2px;
+        transition: color 0.15s ease, background-color 0.15s ease;
+        position: relative;
+    }
+
+    .mobile-bottom-nav .mbn-item i {
+        font-size: 1.12rem;
+        line-height: 1;
+    }
+
+    .mobile-bottom-nav .mbn-item span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        line-height: 1.15;
+    }
+
+    .mobile-bottom-nav .mbn-item.active,
+    .mobile-bottom-nav .mbn-item:active {
+        color: #c87708;
+        background: rgba(243, 156, 18, 0.09);
+    }
+
+    .mobile-bottom-nav .mbn-badge {
+        position: absolute;
+        top: 4px;
+        right: calc(50% - 16px);
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 99px;
+        background: #dc3545;
+        color: #fff;
+        font-size: 0.6rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Lift Floating Support FAB cleanly above bottom nav */
+    body.has-mobile-bottom-nav .dropup.position-fixed {
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 14px !important;
+    }
+
+    body.has-mobile-bottom-nav .feedback-fab {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    /* Touch target & form usability in WebView */
+    .btn:not(.btn-sm):not(.btn-close),
+    button.btn:not(.btn-sm):not(.btn-close),
+    .form-control:not(.form-control-sm),
+    .form-select:not(.form-select-sm),
+    .list-group-item-action {
+        min-height: 44px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 16px;
+    }
+
+    .dropdown-item {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .page-link {
+        min-width: 40px;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .site-navbar {
+        min-height: 60px;
+        padding-top: 0.35rem;
+        padding-bottom: 0.35rem;
+    }
+
+    .site-navbar .navbar-brand {
+        max-width: calc(100vw - 125px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.98rem;
+    }
+
+    .mobile-header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .mobile-icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid #e5ebf0;
+        background: #fff;
+        color: #12263a;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        position: relative;
+    }
+
+    .mobile-nav-toggle {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e5ebf0;
+        background: #fff;
+    }
+
+    /* Modals feel smooth and never get clipped vertically */
+    .modal-dialog {
+        margin: 0.75rem auto;
+        max-width: calc(100vw - 1.5rem);
+    }
+
+    .modal-content {
+        max-height: calc(100dvh - 1.5rem);
+        overflow: hidden;
+    }
+
+    .modal-body {
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Inline flex page headers wrap gracefully */
+    .container > .d-flex.justify-content-between,
+    .card-header > .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
+
+/* Tablet (<= 768px) */
+@media (max-width: 767.98px) {
+    .home-hero {
+        min-height: auto !important;
+        padding: 3.5rem 0 4rem !important;
+    }
+
+    .home-section,
+    .about-section,
+    .match-section {
+        padding: 3rem 0 !important;
+    }
+
+    .match-hero {
+        min-height: auto !important;
+        padding: 2.5rem 0 3rem !important;
+    }
+
+    .match-hero .container.mt-5 {
+        margin-top: 0.5rem !important;
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+    }
+
+    .about-img-responsive {
+        height: auto !important;
+        max-height: 300px !important;
+    }
+
+    .story-image-wrapper img {
+        height: 300px !important;
+    }
+
+    .dash-box {
+        padding: 1.25rem !important;
+    }
+
+    .dash-box i {
+        font-size: 2.15rem !important;
+        margin-right: 1rem !important;
+    }
+
+    .dash-box h2 {
+        font-size: 1.85rem !important;
+    }
+}
+
+/* Standard Mobile Phones (430px, 390px, 375px) */
+@media (max-width: 430px) {
+    .container,
+    .container-fluid {
+        padding-left: 0.85rem;
+        padding-right: 0.85rem;
+    }
+
+    .site-navbar .navbar-brand {
+        font-size: 0.92rem;
+    }
+
+    .fraud-ticker-track {
+        font-size: 0.74rem;
+    }
+
+    .login-right {
+        padding: 1.5rem 1.15rem !important;
+    }
+
+    .login-wrapper {
+        padding: 1.5rem 0 !important;
+        min-height: auto !important;
+    }
+
+    .testimonial-card {
+        padding: 1.5rem 1.15rem !important;
+    }
+
+    .glass-search {
+        padding: 1rem !important;
+    }
+}
+
+/* Compact Mobile Screens (320px - 360px) */
+@media (max-width: 360px) {
+    html {
+        font-size: 14px;
+    }
+
+    .mobile-bottom-nav .mbn-item {
+        font-size: 0.6rem;
+    }
+
+    .mobile-bottom-nav .mbn-item i {
+        font-size: 1rem;
+    }
+
+    .site-navbar .navbar-brand img {
+        max-height: 30px !important;
+    }
+
+    .home-hero h1,
+    .about-hero h1,
+    .match-hero h1 {
+        font-size: 1.85rem !important;
+    }
+
+    .display-3 {
+        font-size: 1.95rem !important;
+    }
+
+    .display-5 {
+        font-size: 1.65rem !important;
+    }
+
+    .profile-card .profile-img-wrap img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fraud-ticker-track {
+        animation: none !important;
+        white-space: normal;
+        display: block;
+        width: 100%;
+        padding: 0.35rem 0.75rem;
+    }
+    .fraud-ticker-clone {
+        display: none !important;
+    }
+    main,
+    .container,
+    .hero-section,
+    .dashboard-shell {
+        animation: none !important;
+    }
+}

@@ -184,7 +184,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-5" data-aos="fade-right">
                 <div class="story-image-wrapper">
                     <?php $img_community = function_exists('getUiImage') ? getUiImage('about_community', 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=800&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1529156069898-49953eb1b5b4?q=80&w=800&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_community) ?>" alt="Our Community" class="img-fluid">
+                    <img src="<?= htmlspecialchars($img_community) ?>" alt="Our Community" class="img-fluid" loading="lazy" decoding="async">
                     <div class="story-note"><div class="about-eyebrow mb-1">Our shared purpose</div><strong>Unity that makes progress possible.</strong></div>
                 </div>
             </div>
@@ -231,7 +231,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
                 <div class="v-m-card p-0">
                     <?php $img_vision = function_exists('getUiImage') ? getUiImage('about_vision', 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_vision) ?>" alt="Our Vision" class="w-100" style="height: 250px; object-fit: cover;">
+                    <img src="<?= htmlspecialchars($img_vision) ?>" alt="Our Vision" class="w-100" style="height: 250px; object-fit: cover;" loading="lazy" decoding="async">
                     <div class="p-4 p-md-5 text-center text-md-start">
                         <h3 class="fw-bold text-dark mb-3"><i class="fa-solid fa-eye text-warning me-2"></i> Our Vision</h3>
                         <p class="text-muted fs-5 mb-0" style="line-height: 1.7;">To create a globally connected, prosperous, and self-reliant Vishwakarma community where every individual is empowered to achieve their highest potential while staying deeply rooted in our cultural heritage.</p>
@@ -242,7 +242,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
                 <div class="v-m-card p-0">
                     <?php $img_mission = function_exists('getUiImage') ? getUiImage('about_mission', 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_mission) ?>" alt="Our Mission" class="w-100" style="height: 250px; object-fit: cover;">
+                    <img src="<?= htmlspecialchars($img_mission) ?>" alt="Our Mission" class="w-100" style="height: 250px; object-fit: cover;" loading="lazy" decoding="async">
                     <div class="p-4 p-md-5 text-center text-md-start">
                         <h3 class="fw-bold text-dark mb-3"><i class="fa-solid fa-bullseye text-warning me-2"></i> Our Mission</h3>
                         <p class="text-muted fs-5 mb-0" style="line-height: 1.7;">To provide a secure, digital ecosystem that supports our members through dedicated matrimonial services, business networking, educational scholarships, and emergency blood donation networks.</p>
@@ -264,7 +264,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
                 <div class="value-card">
                     <?php $img_unity = function_exists('getUiImage') ? getUiImage('about_core_unity', 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=200&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=200&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_unity) ?>" alt="Unity" class="value-img">
+                    <img src="<?= htmlspecialchars($img_unity) ?>" alt="Unity" class="value-img" loading="lazy" decoding="async">
                     <h4 class="fw-bold mb-2">Unity</h4>
                     <p class="text-muted small mb-0">Fostering strong bonds and togetherness across families and borders.</p>
                 </div>
@@ -273,7 +273,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
                 <div class="value-card">
                     <?php $img_edu = function_exists('getUiImage') ? getUiImage('about_core_education', 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=200&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=200&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_edu) ?>" alt="Education" class="value-img">
+                    <img src="<?= htmlspecialchars($img_edu) ?>" alt="Education" class="value-img" loading="lazy" decoding="async">
                     <h4 class="fw-bold mb-2">Education</h4>
                     <p class="text-muted small mb-0">Empowering the next generation with knowledge, guidance, and support.</p>
                 </div>
@@ -282,7 +282,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
                 <div class="value-card">
                     <?php $img_her = function_exists('getUiImage') ? getUiImage('about_core_heritage', 'https://images.unsplash.com/photo-1561016444-14f7474f4d45?q=80&w=200&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1561016444-14f7474f4d45?q=80&w=200&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_her) ?>" alt="Heritage" class="value-img">
+                    <img src="<?= htmlspecialchars($img_her) ?>" alt="Heritage" class="value-img" loading="lazy" decoding="async">
                     <h4 class="fw-bold mb-2">Heritage</h4>
                     <p class="text-muted small mb-0">Preserving and honoring our rich history of craftsmanship and engineering.</p>
                 </div>
@@ -291,7 +291,7 @@ $hero_bg = function_exists('getUiImage') ? getUiImage('about_hero', 'https://ima
             <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
                 <div class="value-card">
                     <?php $img_sup = function_exists('getUiImage') ? getUiImage('about_core_support', 'https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?q=80&w=200&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1526948531399-320e7e40f0ca?q=80&w=200&auto=format&fit=crop'; ?>
-                    <img src="<?= htmlspecialchars($img_sup) ?>" alt="Support" class="value-img">
+                    <img src="<?= htmlspecialchars($img_sup) ?>" alt="Support" class="value-img" loading="lazy" decoding="async">
                     <h4 class="fw-bold mb-2">Support</h4>
                     <p class="text-muted small mb-0">Standing by each other through business networks and emergencies.</p>
                 </div>

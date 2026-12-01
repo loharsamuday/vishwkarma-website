@@ -15,14 +15,23 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
 ?>
 <!DOCTYPE html>
 <html lang="en">
+<?php $elSiteRoot = preg_replace('#[^/]+/?$#', '', rtrim(EL_BASE_URL, '/') . '/'); ?>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b60">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="<?= $elSiteRoot ?>manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= $elSiteRoot ?>assets/icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="<?= $elSiteRoot ?>assets/icons/apple-touch-icon.png">
     <title><?= escape($seo_title) ?></title>
     <meta name="description" content="<?= escape($seo_desc) ?>">
-    <!-- Google Fonts -->
+    <!-- Google Fonts & CDN Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -111,7 +120,7 @@ $current_dir = basename(dirname($_SERVER['PHP_SELF']));
                     </li>
                 </ul>
                 <form class="d-flex me-lg-3 mt-3 mt-lg-0" action="<?= EL_BASE_URL ?>search.php" method="GET">
-                    <div class="input-group rounded-pill overflow-hidden bg-light" style="max-width: 250px;">
+                    <div class="input-group rounded-pill overflow-hidden bg-light el-nav-search">
                         <input class="form-control border-0 bg-transparent shadow-none" type="search" name="q" placeholder="Search..." aria-label="Search" required>
                         <button class="btn border-0 text-muted px-3" type="submit">
                             <i class="fas fa-search"></i>

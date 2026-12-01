@@ -39,7 +39,7 @@ require_once __DIR__ . '/includes/navbar.php';
                 </div>
 
                 <!-- Chat Messages Area -->
-                <div class="card-body bg-light" id="chatBox" style="height: 500px; overflow-y: auto; display: flex; flex-direction: column;">
+                <div class="card-body bg-light" id="chatBox" style="height: clamp(320px, 58dvh, 520px); overflow-y: auto; display: flex; flex-direction: column;">
                     <!-- Messages will be injected here via JS -->
                     <div class="text-center text-muted my-3 small" id="loadingMsg">
                         <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading messages...
@@ -76,11 +76,13 @@ require_once __DIR__ . '/includes/navbar.php';
     justify-content: flex-start;
 }
 .msg-bubble {
-    max-width: 75%;
+    max-width: 82%;
     padding: 10px 15px;
     border-radius: 20px;
     position: relative;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 .msg-mine .msg-bubble {
     background-color: #007bff;

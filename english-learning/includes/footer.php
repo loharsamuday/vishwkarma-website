@@ -54,13 +54,19 @@ $s_yt    = $footer_settings['social_youtube'] ?? '#';
             <div class="col-lg-3 col-md-6">
                 <h5 class="text-white mb-3">Contact Support</h5>
                 <ul class="list-unstyled mb-0 lh-lg">
-                    <li class="text-white-50 mb-2"><i class="fas fa-envelope me-2 text-warning"></i> <?= escape($c_email) ?></li>
-                    <li class="text-white-50 mb-2"><i class="fas fa-phone-alt me-2 text-warning"></i> <?= escape($c_phone) ?></li>
+                    <?php if (!empty(trim((string)$c_email))): ?>
+                    <li class="text-white-50 mb-2"><i class="fas fa-envelope me-2 text-warning"></i> <a href="mailto:<?= escape(trim((string)$c_email)) ?>" class="text-white-50 text-decoration-none"><?= escape($c_email) ?></a></li>
+                    <?php endif; ?>
+                    <?php if (!empty(trim((string)$c_phone))): ?>
+                    <li class="text-white-50 mb-2"><i class="fas fa-phone-alt me-2 text-warning"></i> <a href="tel:<?= escape(preg_replace('/[^0-9+]/', '', (string)$c_phone)) ?>" class="text-white-50 text-decoration-none"><?= escape($c_phone) ?></a></li>
+                    <?php endif; ?>
+                    <?php $waClean = preg_replace('/[^0-9]/', '', (string)$c_wa); if (!empty($waClean)): ?>
                     <li class="mt-3">
-                        <a href="https://wa.me/<?= escape($c_wa) ?>" target="_blank" class="btn btn-sm btn-outline-success border-2 rounded-pill px-3">
+                        <a href="https://wa.me/<?= escape($waClean) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success border-2 rounded-pill px-3">
                             <i class="fab fa-whatsapp fa-lg me-1"></i> WhatsApp Support
                         </a>
                     </li>
+                    <?php endif; ?>
                 </ul>
             </div>
         </div>
@@ -71,10 +77,18 @@ $s_yt    = $footer_settings['social_youtube'] ?? '#';
                 &copy; <?= date('Y') ?> English Learning Story Platform. All rights reserved.
             </div>
             <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
-                <a href="<?= escape($s_fb) ?>" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-facebook"></i></a>
-                <a href="<?= escape($s_tw) ?>" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-twitter"></i></a>
-                <a href="<?= escape($s_ig) ?>" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-instagram"></i></a>
-                <a href="<?= escape($s_yt) ?>" class="text-white-50 text-decoration-none fs-5 transition" onmouseover="this.className='text-white text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 text-decoration-none fs-5 transition'"><i class="fab fa-youtube"></i></a>
+                <?php if (!empty($s_fb) && trim((string)$s_fb) !== '#'): ?>
+                <a href="<?= escape($s_fb) ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-facebook"></i></a>
+                <?php endif; ?>
+                <?php if (!empty($s_tw) && trim((string)$s_tw) !== '#'): ?>
+                <a href="<?= escape($s_tw) ?>" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-twitter"></i></a>
+                <?php endif; ?>
+                <?php if (!empty($s_ig) && trim((string)$s_ig) !== '#'): ?>
+                <a href="<?= escape($s_ig) ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white-50 me-3 text-decoration-none fs-5 transition" onmouseover="this.className='text-white me-3 text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 me-3 text-decoration-none fs-5 transition'"><i class="fab fa-instagram"></i></a>
+                <?php endif; ?>
+                <?php if (!empty($s_yt) && trim((string)$s_yt) !== '#'): ?>
+                <a href="<?= escape($s_yt) ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="text-white-50 text-decoration-none fs-5 transition" onmouseover="this.className='text-white text-decoration-none fs-5 transition'" onmouseout="this.className='text-white-50 text-decoration-none fs-5 transition'"><i class="fab fa-youtube"></i></a>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -99,9 +113,11 @@ $s_yt    = $footer_settings['social_youtube'] ?? '#';
         <div class="bg-light p-3 rounded-3 mb-4 text-center border-start border-4 border-success">
             <h6 class="fw-bold mb-2 text-dark">Need immediate assistance?</h6>
             <p class="small text-muted mb-3">Chat with our support team directly on WhatsApp.</p>
-            <a href="https://wa.me/<?= escape($c_wa) ?>" target="_blank" class="btn btn-success fw-bold rounded-pill shadow-sm px-4">
+            <?php $modalWaClean = preg_replace('/[^0-9]/', '', (string)$c_wa); if (!empty($modalWaClean)): ?>
+            <a href="https://wa.me/<?= escape($modalWaClean) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-success fw-bold rounded-pill shadow-sm px-4">
                 <i class="fab fa-whatsapp fa-lg me-2"></i>Chat on WhatsApp
             </a>
+            <?php endif; ?>
         </div>
 
         <div class="position-relative mb-4 text-center">
