@@ -1,9 +1,9 @@
 <?php
 $page_title = "Gallery";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
-$upload_dir = 'uploads/gallery/';
+$upload_dir = __DIR__ . '/uploads/gallery/';
 if (!is_dir($upload_dir)) {
     mkdir($upload_dir, 0755, true);
 }
@@ -121,8 +121,8 @@ try {
     // If the table doesn't exist yet (db script hasn't run), silently ignore
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 <?php $banner_img = function_exists('getUiImage') ? getUiImage('banner_gallery', 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1920&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1452587925148-ce544e77e70d?q=80&w=1920&auto=format&fit=crop'; ?>
 <div class="page-banner mb-4">
@@ -162,7 +162,7 @@ require_once 'includes/navbar.php';
             <?php foreach ($gallery_images as $index => $img): ?>
                 <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="<?= ($index % 3) * 100 ?>">
                     <div class="card border-0 shadow-sm h-100 overflow-hidden position-relative">
-                        <img src="uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="card-img-top hover-scale" alt="Vishwakarma Puja" style="height: 250px; object-fit: cover; transition: transform 0.3s ease;">
+                        <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="card-img-top hover-scale" alt="Vishwakarma Puja" style="height: 250px; object-fit: cover; transition: transform 0.3s ease;">
                         
                         <?php if ($user_id && $user_id == $img['user_id']): ?>
                             <form method="POST" class="position-absolute top-0 end-0 p-2 m-0" onsubmit="return confirm('Are you sure you want to delete this photo?');">
@@ -195,4 +195,4 @@ require_once 'includes/navbar.php';
         transform: scale(1.05);
     }
 </style>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

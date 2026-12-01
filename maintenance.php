@@ -3,6 +3,21 @@
 header('HTTP/1.1 503 Service Temporarily Unavailable');
 header('Status: 503 Service Temporarily Unavailable');
 header('Retry-After: 3600');
+
+$homeUrl = defined('BASE_URL') ? BASE_URL : './';
+if (!defined('BASE_URL') && !empty($_SERVER['DOCUMENT_ROOT'])) {
+    $docRoot = realpath($_SERVER['DOCUMENT_ROOT']);
+    $appRoot = realpath(__DIR__);
+    if ($docRoot !== false && $appRoot !== false) {
+        $docRootNorm = rtrim(str_replace('\\', '/', $docRoot), '/');
+        $appRootNorm = rtrim(str_replace('\\', '/', $appRoot), '/');
+        if (strcasecmp($docRootNorm, $appRootNorm) === 0) {
+            $homeUrl = '/';
+        } elseif (stripos($appRootNorm, $docRootNorm . '/') === 0) {
+            $homeUrl = '/' . trim(substr($appRootNorm, strlen($docRootNorm)), '/') . '/';
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -67,7 +82,7 @@ header('Retry-After: 3600');
         <h1>Under Maintenance</h1>
         <p>Our website is currently experiencing server connection issues. We are working hard to fix the problem and get things back to normal.</p>
         <p>Please check back again in a few moments. Thank you for your patience!</p>
-        <a href="/" class="btn">Try Again</a>
+        <a href="<?= htmlspecialchars($homeUrl, ENT_QUOTES, 'UTF-8') ?>" class="btn">Try Again</a>
     </div>
 </body>
 </html>

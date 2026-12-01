@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const formData = new FormData();
             formData.append('email', emailInput.value);
             
-            fetch('subscribe.php', {
+            fetch((window.EL_BASE_URL || '') + 'subscribe.php', {
                 method: 'POST',
                 body: formData
             })

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Home";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 // Fetch stats for the counter
 $stats = [
@@ -25,8 +25,8 @@ try {
     $latest_gallery = [];
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <style>
@@ -441,9 +441,9 @@ if (function_exists('getUiImage')) {
                 <?php foreach ($latest_gallery as $index => $img): ?>
                     <div class="col-lg-3 col-md-4 col-sm-6 col-12" data-aos="fade-up" data-aos-delay="<?= $index * 100 ?>">
                         <div class="gallery-card shadow-sm h-100 bg-white">
-                            <img src="uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="w-100" alt="Gallery Image" style="height: 250px; object-fit: cover;">
+                            <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="w-100" alt="Gallery Image" style="height: 250px; object-fit: cover;">
                             <div class="gallery-overlay">
-                                <a href="uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" target="_blank" class="btn btn-warning rounded-circle" style="width: 50px; height: 50px; line-height: 38px;">
+                                <a href="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" target="_blank" class="btn btn-warning rounded-circle" style="width: 50px; height: 50px; line-height: 38px;">
                                     <i class="fa-solid fa-magnifying-glass"></i>
                                 </a>
                             </div>
@@ -606,4 +606,4 @@ if (function_exists('getUiImage')) {
     });
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

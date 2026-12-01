@@ -3,8 +3,8 @@
 // All Quiz Sets — List, Create, Edit, Delete, Duplicate, Start
 
 $page_title = "Quiz Sets";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) { header("Location: ../index.php"); exit; }
 
@@ -19,7 +19,7 @@ try {
     $quiz_sets = $stmt->fetchAll();
 } catch (PDOException $e) {}
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="main-content">
@@ -225,4 +225,4 @@ async function deleteSet(id, title) {
 }
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

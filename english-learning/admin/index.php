@@ -2,7 +2,7 @@
 // admin/index.php
 session_start();
 $page_title = 'Dashboard';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 // Get statistics
 $stats = [];
@@ -327,4 +327,4 @@ $stats['guest_study_sessions'] = $stmt->fetchColumn();
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

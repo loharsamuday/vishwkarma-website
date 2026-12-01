@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/db.php';
+require_once __DIR__ . '/includes/db.php';
 
 $new_images = [
     ['home_hero_2', 'Home Page - Hero Slide 2', 'Home Page'],

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Admin Forgot Password";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (isset($_SESSION['admin_id'])) {
     header("Location: dashboard.php");
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$email, $token]);
         
         // Send Email
-        require_once "../includes/mailer.php";
+        require_once __DIR__ . '/../includes/mailer.php';
         
         $global_settings = function_exists('getGlobalSettings') ? getGlobalSettings() : [];
         $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
@@ -56,10 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $mail->isHTML(true);
             
             // Build reset link
-            $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
-            $host = $_SERVER['HTTP_HOST'];
-            $dir = rtrim(dirname($_SERVER['PHP_SELF']), '/\\');
-            $reset_link = "$protocol://$host$dir/reset-password.php?token=$token&email=" . urlencode($email);
+            $reset_link = BASE_URL . "admin/reset-password.php?token=" . urlencode($token) . "&email=" . urlencode($email);
             
             $mail->Subject = "Admin Password Reset Request";
             $mail->Body    = "
@@ -92,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Forgot Password - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/style.css" rel="stylesheet">
 </head>
 <body class="bg-dark d-flex align-items-center justify-content-center" style="height: 100vh;">
     <div class="card card-custom p-4 p-md-5 mx-3 w-100" style="max-width: 400px;">

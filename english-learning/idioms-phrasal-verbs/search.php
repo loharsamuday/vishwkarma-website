@@ -1,13 +1,13 @@
 <?php
 // idioms-phrasal-verbs/search.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $q = isset($_GET['q']) ? trim($_GET['q']) : '';
 $page_title = "Search Results for '" . htmlspecialchars($q) . "'";
 $seo_desc = "Search results for idioms and phrasal verbs.";
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 
 $results = [];
 
@@ -37,7 +37,7 @@ if (!empty($q)) {
 <div class="container pb-5">
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <form action="search.php" method="GET" class="d-flex mb-5">
+            <form action="<?= EL_BASE_URL ?>idioms-phrasal-verbs/search.php" method="GET" class="d-flex mb-5">
                 <input type="text" name="q" class="form-control form-control-lg me-2 shadow-sm" value="<?= htmlspecialchars($q) ?>" required>
                 <button type="submit" class="btn btn-primary btn-lg shadow-sm"><i class="fas fa-search"></i></button>
             </form>
@@ -47,7 +47,7 @@ if (!empty($q)) {
             <?php elseif (count($results) > 0): ?>
                 <div class="list-group shadow-sm">
                     <?php foreach($results as $item): 
-                        $link = $item['type'] == 'Idiom' ? '../idioms/' . $item['slug'] : '../phrasal-verbs/' . $item['slug'];
+                        $link = $item['type'] == 'Idiom' ? EL_BASE_URL . 'idioms/' . $item['slug'] : EL_BASE_URL . 'phrasal-verbs/' . $item['slug'];
                     ?>
                         <a href="<?= $link ?>" class="list-group-item list-group-item-action p-4">
                             <div class="d-flex w-100 justify-content-between mb-2">
@@ -72,4 +72,4 @@ if (!empty($q)) {
     </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

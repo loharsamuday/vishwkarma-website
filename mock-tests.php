@@ -1,7 +1,7 @@
 <?php
 $page_title = "Online Mock Tests & Exam Practice";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 // Fetch Filters
 $categories = $pdo->query("SELECT * FROM mt_exam_categories WHERE status='active' ORDER BY name ASC")->fetchAll();
@@ -43,8 +43,8 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $tests = $stmt->fetchAll();
 ?>
-<?php require_once 'includes/header.php'; ?>
-<?php require_once 'includes/navbar.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/navbar.php'; ?>
 
 <!-- Hero Section -->
 <section class="py-5 bg-dark text-white text-center position-relative" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
@@ -168,4 +168,4 @@ $tests = $stmt->fetchAll();
 .test-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
 </style>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

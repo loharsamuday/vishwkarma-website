@@ -1,7 +1,7 @@
 <?php
 $page_title = "Admin Reset Password";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (isset($_SESSION['admin_id'])) {
     header("Location: dashboard.php");
@@ -71,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid_token) {
     <title>Reset Password - Admin Panel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="<?= BASE_URL ?>assets/css/style.css" rel="stylesheet">
 </head>
 <body class="bg-dark d-flex align-items-center justify-content-center" style="height: 100vh;">
     <div class="card card-custom p-4 p-md-5 mx-3 w-100" style="max-width: 400px;">

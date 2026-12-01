@@ -1,9 +1,9 @@
 <?php
 $page_title = "Manage Payments";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
-require_once '../includes/mailer.php';
+require_once __DIR__ . '/../includes/mailer.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
@@ -120,7 +120,7 @@ $query = "SELECT p.*, u.first_name, u.last_name, u.email, u.phone
 $stmt = $pdo->query($query);
 $payments = $stmt->fetchAll();
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="main-content">
@@ -194,4 +194,4 @@ require_once 'includes/header.php';
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

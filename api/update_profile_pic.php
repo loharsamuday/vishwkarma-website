@@ -1,6 +1,6 @@
 <?php
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 requireLogin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $user_id = $_SESSION['user_id'];
 $action = $_POST['action'] ?? '';
 
-$upload_dir = '../uploads/profile/';
+$upload_dir = dirname(__DIR__) . '/uploads/profile/';
 if (!is_dir($upload_dir)) {
     mkdir($upload_dir, 0755, true);
 }

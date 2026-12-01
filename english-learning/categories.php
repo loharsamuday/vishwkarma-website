@@ -1,9 +1,9 @@
 <?php
 // categories.php
 session_start();
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
 $page_title = 'Categories';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 // Fetch categories with story counts
 $sql = "
@@ -88,4 +88,4 @@ function getCategoryColor($name) {
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

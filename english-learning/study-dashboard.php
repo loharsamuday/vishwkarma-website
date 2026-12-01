@@ -1,9 +1,9 @@
 <?php
 // study-dashboard.php — Ultra Professional App-Like Redesign
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
-require_once 'includes/study_auth.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/study_auth.php';
 
 $condition = get_study_user_condition();
 $param = get_study_user_param();
@@ -97,7 +97,7 @@ for ($s = 0; $s < 365; $s++) {
 }
 
 $page_title = 'Study Dashboard';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ═══════════════════════════════════════════════════════════════════
@@ -1004,7 +1004,7 @@ function sendNotification(title, body) {
   playBeep();
   if (!('Notification' in window)) return;
   if (Notification.permission === 'granted') {
-    new Notification(title, { body, icon: '<?= EL_BASE_URL ?>assets/images/logo.png' });
+    new Notification(title, { body });
   } else if (Notification.permission !== 'denied') {
     Notification.requestPermission().then(p => {
       if (p === 'granted') new Notification(title, { body });
@@ -1152,5 +1152,5 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <?php endif; ?>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>
 

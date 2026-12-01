@@ -1,7 +1,7 @@
 <?php
 $page_title = "Verify Email";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 $error = '';
 $success = '';
@@ -37,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $prefilled_user_id = intval($_GET['uid'] ?? $_POST['user_id'] ?? 0);
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <div class="container mt-5 mb-5" style="min-height: 60vh;">
@@ -69,4 +69,4 @@ require_once 'includes/navbar.php';
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

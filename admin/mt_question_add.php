@@ -1,7 +1,7 @@
 <?php
 $page_title = "Add/Edit Question";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -79,7 +79,7 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
 $topics_raw = $pdo->query("SELECT * FROM mt_topics ORDER BY name ASC")->fetchAll();
 $topics_json = json_encode($topics_raw);
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <h3 class="mb-0 text-dark">
@@ -298,4 +298,4 @@ function toggleQuestionType() {
 updateTopics();
 toggleQuestionType();
 </script>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

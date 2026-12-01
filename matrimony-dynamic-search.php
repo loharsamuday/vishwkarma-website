@@ -1,8 +1,8 @@
 <?php
 // matrimony-dynamic-search.php - SEO Landing & Advanced Search
 
-require_once 'config/config.php';
-require_once 'includes/seo_helper.php';
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/includes/seo_helper.php';
 
 // Detect context
 $gender = $_GET['gender'] ?? '';
@@ -180,7 +180,7 @@ if ($seo_slug) {
                 // Show loader
                 resultsContainer.innerHTML = '<div class="col-12 text-center py-5"><div class="spinner-border text-danger" role="status"></div></div>';
                 
-                fetch('api/matrimony_search_ajax.php?' + queryString)
+                fetch('<?= BASE_URL ?>api/matrimony_search_ajax.php?' + queryString)
                     .then(response => response.json())
                     .then(data => {
                         resultsCount.textContent = data.total + " Profiles Found";

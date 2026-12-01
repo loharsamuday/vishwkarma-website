@@ -5,10 +5,10 @@
 // Complete Quiz Text Sharing + Question Numbering + Real-Time Live Monitor + Leaderboard + Analytics
 
 $page_title = "Telegram Playable Quiz Sharing";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
-require_once '../../api/tg_quiz/tg_helper.php';
-require_once '../../api/tg_quiz/tg_playable_helper.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../api/tg_quiz/tg_helper.php';
+require_once __DIR__ . '/../../api/tg_quiz/tg_playable_helper.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: ../index.php");
@@ -37,7 +37,7 @@ try {
 $preType = trim($_GET['type'] ?? 'tg_set');
 $preId   = (int)($_GET['id'] ?? 0);
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <style>
@@ -1069,7 +1069,7 @@ require_once '../includes/header.php';
   </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
 
 <!-- Custom JavaScript for Telegram Playable Quiz Sharing System -->
 <script>

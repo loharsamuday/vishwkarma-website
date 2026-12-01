@@ -1,7 +1,7 @@
 <?php
 $page_title = "Edit Blog";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isset($_SESSION['user_id'])) {
     setFlashMessage('warning', 'You must be logged in to edit a blog.');
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         // Handle optional image upload
         if (isset($_FILES['blog_image']) && $_FILES['blog_image']['error'] === UPLOAD_ERR_OK) {
-            $upload_dir = 'uploads/blogs/';
+            $upload_dir = __DIR__ . '/uploads/blogs/';
             if (!is_dir($upload_dir)) {
                 mkdir($upload_dir, 0755, true);
             }
@@ -99,8 +99,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <div class="container py-5">
@@ -123,7 +123,7 @@ require_once 'includes/navbar.php';
                             <label class="form-label fw-bold">Cover Image <small class="text-muted">(Optional)</small></label>
                             <?php if (!empty($blog['image_path'])): ?>
                                 <div class="mb-2">
-                                    <img src="uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" alt="Current Image" style="max-height: 150px; border-radius: 5px;">
+                                    <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" alt="Current Image" style="max-height: 150px; border-radius: 5px;">
                                     <p class="small text-muted mt-1">Current Cover Image</p>
                                 </div>
                             <?php endif; ?>
@@ -147,7 +147,7 @@ require_once 'includes/navbar.php';
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
 
 <!-- TinyMCE WYSIWYG Editor -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.2/tinymce.min.js" referrerpolicy="origin"></script>

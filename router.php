@@ -1,15 +1,15 @@
 <?php
 // router.php - The central front controller for SEO friendly URLs
 
-require_once 'config/config.php';
-// require_once 'includes/db.php'; // Ensure DB is included if needed
+require_once __DIR__ . '/config/config.php';
+// require_once __DIR__ . '/includes/db.php'; // Ensure DB is included if needed
 
 // Get the requested URL
 $url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : '';
 
 if (empty($url)) {
     // Should not reach here if .htaccess is correct, but just in case
-    require 'index.php';
+    require __DIR__ . '/index.php';
     exit;
 }
 
@@ -30,7 +30,7 @@ if ($base_segment === 'brides' || $base_segment === 'grooms') {
         // Individual Profile
         $slug = $segments[$num_segments - 1]; // The last segment is the slug
         $_GET['slug'] = $slug;
-        require 'matrimony-profile-seo.php';
+        require __DIR__ . '/matrimony-profile-seo.php';
         exit;
     } else {
         // Dynamic Landing Page or Search Page (e.g., /brides/bihar)
@@ -38,7 +38,7 @@ if ($base_segment === 'brides' || $base_segment === 'grooms') {
         if (isset($segments[1])) $_GET['state_slug'] = $segments[1];
         if (isset($segments[2])) $_GET['city_slug'] = $segments[2];
         
-        require 'matrimony-dynamic-search.php';
+        require __DIR__ . '/matrimony-dynamic-search.php';
         exit;
     }
 }
@@ -49,7 +49,7 @@ if ($base_segment === 'brides' || $base_segment === 'grooms') {
 // (For this mockup, we'll route it to a handler if it contains specific keywords)
 if (strpos($url, '-brides') !== false || strpos($url, '-grooms') !== false) {
     $_GET['seo_slug'] = $url;
-    require 'matrimony-dynamic-search.php';
+    require __DIR__ . '/matrimony-dynamic-search.php';
     exit;
 }
 
@@ -58,19 +58,20 @@ if ($base_segment === 'english-learning') {
     if (isset($segments[1])) {
         if ($segments[1] === 'idioms' && isset($segments[2])) {
             $_GET['slug'] = $segments[2];
-            require 'english-learning/idioms-phrasal-verbs/view-idiom.php';
+            require __DIR__ . '/english-learning/idioms-phrasal-verbs/view-idiom.php';
             exit;
         } elseif ($segments[1] === 'phrasal-verbs' && isset($segments[2])) {
             $_GET['slug'] = $segments[2];
-            require 'english-learning/idioms-phrasal-verbs/view-phrasal-verb.php';
+            require __DIR__ . '/english-learning/idioms-phrasal-verbs/view-phrasal-verb.php';
             exit;
         }
     }
 }
 
 // 4. Fallback: Check if it's a valid PHP file
-if (file_exists($url . '.php')) {
-    require $url . '.php';
+$safeRelUrl = ltrim(str_replace('\\', '/', $url), '/');
+if ($safeRelUrl !== '' && strpos($safeRelUrl, '..') === false && is_file(__DIR__ . '/' . $safeRelUrl . '.php')) {
+    require __DIR__ . '/' . $safeRelUrl . '.php';
     exit;
 }
 

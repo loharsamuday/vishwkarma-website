@@ -4,8 +4,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 // Include configuration and functions
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $slug = $_GET['slug'] ?? '';
 if (empty($slug)) {
@@ -42,16 +42,16 @@ if ($user_id) {
     $memory_status = $stmt_mem->fetchColumn();
 }
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="bg-light py-4 border-bottom mb-4">
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-                <li class="breadcrumb-item"><a href="../vocabulary.php">Vocabulary</a></li>
-                <li class="breadcrumb-item"><a href="phrasal-verbs.php">Phrasal Verbs</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>index.php">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>vocabulary.php">Vocabulary</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/phrasal-verbs.php">Phrasal Verbs</a></li>
                 <li class="breadcrumb-item active" aria-current="page"><?= htmlspecialchars($phrasal['phrasal_verb']) ?></li>
             </ol>
         </nav>
@@ -62,7 +62,7 @@ require_once '../includes/header.php';
                     <?= $memory_status ? '💾 Saved in My Memory' : '❤️ Remember Me' ?>
                 </button>
             <?php else: ?>
-                <a href="../login.php" class="btn btn-outline-danger btn-sm fw-bold shadow-sm">❤️ Remember Me</a>
+                <a href="<?= EL_BASE_URL ?>login.php" class="btn btn-outline-danger btn-sm fw-bold shadow-sm">❤️ Remember Me</a>
             <?php endif; ?>
         </div>
         <div class="d-flex align-items-center gap-3 text-muted small mt-2">
@@ -165,7 +165,7 @@ require_once '../includes/header.php';
                 </div>
                 <div class="list-group list-group-flush">
                     <?php foreach($related_phrasal as $rel): ?>
-                        <a href="view-phrasal-verb.php?slug=<?= htmlspecialchars($rel['slug']) ?>" class="list-group-item list-group-item-action text-success fw-semibold">
+                        <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-phrasal-verb.php?slug=<?= htmlspecialchars($rel['slug']) ?>" class="list-group-item list-group-item-action text-success fw-semibold">
                             <?= htmlspecialchars($rel['phrasal_verb']) ?>
                         </a>
                     <?php endforeach; ?>
@@ -195,7 +195,7 @@ function handleMemoryAction(action, item_type, item_id) {
     formData.append('item_type', item_type);
     formData.append('item_id', item_id);
 
-    fetch('../ajax/memory_action.php', {
+    fetch('<?= EL_BASE_URL ?>ajax/memory_action.php', {
         method: 'POST',
         body: formData
     })
@@ -216,4 +216,4 @@ function handleMemoryAction(action, item_type, item_id) {
 }
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

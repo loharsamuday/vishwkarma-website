@@ -1,7 +1,7 @@
 <?php
 // api/upload_id.php
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 requireLogin();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['id_document'])) {
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['id_document'])) {
     }
     
     // Create uploads directory if it doesn't exist
-    $upload_dir = '../uploads/id_documents/';
+    $upload_dir = dirname(__DIR__) . '/uploads/id_documents/';
     if (!is_dir($upload_dir)) {
         mkdir($upload_dir, 0777, true);
     }

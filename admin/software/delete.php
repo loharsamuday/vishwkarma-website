@@ -1,7 +1,7 @@
 <?php
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
-require_once '../../includes/software_helper.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/software_helper.php';
 if (!isset($_SESSION['admin_id'])) { header('Location: ../index.php'); exit; }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !softwareValidateCsrf()) {
     header('Location: manage.php');

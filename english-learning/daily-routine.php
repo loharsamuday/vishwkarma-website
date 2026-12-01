@@ -1,9 +1,9 @@
 <?php
 // daily-routine.php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
-require_once 'includes/study_auth.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/study_auth.php';
 
 $condition = get_study_user_condition();
 $param = get_study_user_param();
@@ -54,7 +54,7 @@ $completed = count(array_filter($routines, fn($r) => $r['current_status'] === 'C
 $pending   = $total - $completed;
 
 $page_title = 'Daily Routine Schedule';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <style>
@@ -713,4 +713,4 @@ include 'includes/header.php';
   </a>
 </nav>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

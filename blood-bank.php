@@ -1,7 +1,7 @@
 <?php
 $page_title = "Blood Bank";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 $results = null;
 
@@ -33,8 +33,8 @@ if (isset($_GET['blood_group']) && !empty($_GET['blood_group'])) {
     $results = $stmt->fetchAll();
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 <?php $banner_img = function_exists('getUiImage') ? getUiImage('banner_blood_bank', 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1920&auto=format&fit=crop') : 'https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1920&auto=format&fit=crop'; ?>
 <div class="page-banner mb-4">
@@ -114,4 +114,4 @@ $banner_blood = (!empty($global_settings['banner_blood'])) ? BASE_URL . "uploads
     <?php endif; ?>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

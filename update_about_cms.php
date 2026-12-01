@@ -1,5 +1,5 @@
 <?php
-require 'includes/db.php';
+require __DIR__ . '/includes/db.php';
 $new_content = <<<HTML
 <div class="container py-5">
     <!-- Introduction Section -->

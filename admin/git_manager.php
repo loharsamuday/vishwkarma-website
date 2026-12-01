@@ -1,7 +1,7 @@
 <?php
 $page_title = "1-Click Backup / Live Deploy";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 // Only admins can access this
 if (!isset($_SESSION['admin_id'])) {
@@ -147,7 +147,7 @@ while ($row = $stmt->fetch()) {
 $current_repo = $settings['git_repo_url'] ?? '';
 $current_token = $settings['git_token'] ?? '';
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 <div class="main-content">
     <div class="container-fluid py-4">
@@ -248,4 +248,4 @@ require_once 'includes/header.php';
 </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

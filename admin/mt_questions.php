@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Question Bank";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -61,7 +61,7 @@ $questions = $stmt->fetchAll();
 
 $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll();
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <h3 class="mb-0 text-dark"><i class="fa-solid fa-clipboard-question text-primary me-2"></i> Question Bank</h3>
@@ -166,4 +166,4 @@ $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll
         <?php endif; ?>
     </div>
 </div>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

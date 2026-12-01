@@ -1,5 +1,5 @@
 <?php
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (isset($_SESSION['admin_impersonating']) && $_SESSION['admin_impersonating'] === true) {
     // End the impersonation securely

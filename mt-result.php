@@ -1,7 +1,7 @@
 <?php
 $page_title = "Test Result & Analytics";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -70,8 +70,8 @@ $attempted_count = $correct_count + $wrong_count;
 $skipped_count = max(0, $total_q - $attempted_count);
 
 ?>
-<?php require_once 'includes/header.php'; ?>
-<?php require_once 'includes/navbar.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/navbar.php'; ?>
 
 <style>
     .result-card { border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: none; }
@@ -250,4 +250,4 @@ $skipped_count = max(0, $total_q - $attempted_count);
     <?php endif; ?>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Matrimony Registration - 4 Step Profile Setup";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 requireLogin();
 
 $user_id = $_SESSION['user_id'];
@@ -106,8 +106,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
             if (in_array($ext, $allowed)) {
                 $new_filename = uniqid('profile_') . '.' . $ext;
-                $upload_path = 'uploads/profile/' . $new_filename;
-                if (!is_dir('uploads/profile')) mkdir('uploads/profile', 0755, true);
+                $upload_dir = __DIR__ . '/uploads/profile/';
+                if (!is_dir($upload_dir)) mkdir($upload_dir, 0755, true);
+                $upload_path = $upload_dir . $new_filename;
                 if (move_uploaded_file($_FILES['profile_pic']['tmp_name'], $upload_path)) {
                     $profile_pic = $new_filename;
                 }
@@ -144,8 +145,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $new_filename = uniqid('full_') . '.webp';
-                $upload_path = 'uploads/profile/' . $new_filename;
-                if (!is_dir('uploads/profile')) mkdir('uploads/profile', 0755, true);
+                $upload_dir = __DIR__ . '/uploads/profile/';
+                if (!is_dir($upload_dir)) mkdir($upload_dir, 0755, true);
+                $upload_path = $upload_dir . $new_filename;
                 if (imagewebp($img, $upload_path, 80)) {
                     $full_photo = $new_filename;
                 }
@@ -214,8 +216,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $religions = $pdo->query("SELECT * FROM religions")->fetchAll();
 $castes = $pdo->query("SELECT * FROM castes")->fetchAll();
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <style>
@@ -759,4 +761,4 @@ require_once 'includes/navbar.php';
     });
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

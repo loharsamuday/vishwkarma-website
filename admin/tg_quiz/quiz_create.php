@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/header.php';
 
   <?php if (!$quiz_set): ?>
   <div class="alert alert-danger">Quiz set not found. <a href="quiz_sets.php">Back to Quiz Sets</a></div>
-  <?php require_once '../includes/footer.php'; exit; ?>
+  <?php require_once __DIR__ . '/../includes/footer.php'; exit; ?>
   <?php endif; ?>
 
   <!-- Question count badge -->

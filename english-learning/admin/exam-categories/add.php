@@ -1,13 +1,13 @@
 <?php
 // admin/exam-categories/add.php
 session_start();
-require_once '../../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 
 
 $page_title = "Add Exam Category";
-require_once '../includes/header.php';
-require_once '../includes/sidebar.php';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/sidebar.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $name = trim($_POST['name']);
@@ -63,5 +63,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <a href="index.php" class="btn btn-secondary">Cancel</a>
     </form>
 </main>
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
 

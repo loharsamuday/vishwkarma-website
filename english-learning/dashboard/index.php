@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php?msg=login_required");
@@ -55,7 +55,7 @@ $stmt_acc->execute([$user_id]);
 $accuracy = $stmt_acc->fetchColumn();
 $accuracy_disp = $accuracy ? round($accuracy) . '%' : 'N/A';
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="bg-light py-4 mb-5 border-bottom">
@@ -218,4 +218,4 @@ require_once '../includes/header.php';
     </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

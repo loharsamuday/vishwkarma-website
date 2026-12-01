@@ -1,7 +1,7 @@
 <?php
-require_once 'includes/db.php';
-require_once 'includes/session.php';
-require_once 'includes/software_helper.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/software_helper.php';
 softwareEnsureTable($pdo);
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

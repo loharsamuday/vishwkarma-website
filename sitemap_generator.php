@@ -1,8 +1,8 @@
 <?php
 // sitemap_generator.php - Script to generate sitemap.xml dynamically
 
-require_once 'config/config.php';
-// require_once 'includes/db.php'; // DB Connection
+require_once __DIR__ . '/config/config.php';
+// require_once __DIR__ . '/includes/db.php'; // DB Connection
 
 // Normally we would query the database for all active profiles and dynamic pages
 // e.g., SELECT slug, updated_at FROM ent_matrimony_profiles WHERE status = 'active'

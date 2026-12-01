@@ -1,7 +1,7 @@
 <?php
 // vocabulary.php
 session_start();
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
 
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $per_page = 20;
@@ -39,7 +39,7 @@ $stmt->execute($params);
 $vocabularies = $stmt->fetchAll();
 
 $page_title = 'Vocabulary Dictionary';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="bg-primary-custom text-white py-4 mb-5 shadow-sm">
@@ -160,4 +160,4 @@ include 'includes/header.php';
     <?php endif; ?>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

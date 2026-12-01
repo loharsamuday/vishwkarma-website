@@ -1,7 +1,7 @@
 <?php
 $page_title = "Admin Login";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (isset($_SESSION['admin_id'])) {
     header("Location: dashboard.php");

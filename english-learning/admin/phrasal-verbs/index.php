@@ -1,13 +1,13 @@
 <?php
 // admin/phrasal-verbs/index.php
 session_start();
-require_once '../../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 
 
 $page_title = "Phrasal Verbs";
-require_once '../includes/header.php';
-require_once '../includes/sidebar.php';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/sidebar.php';
 
 // Handle Delete
 if (isset($_POST['delete_id'])) {
@@ -179,5 +179,5 @@ $phrasal_verbs = $stmt->fetchAll();
     </nav>
     <?php endif; ?>
 </main>
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
 

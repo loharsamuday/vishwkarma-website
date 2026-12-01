@@ -6,11 +6,11 @@ if (isset($_SESSION['user_id'])) {
     exit;
 }
 
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $page_title = 'Welcome to English Stories & Learning';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 // Fetch Latest Stories
 $stmt = $pdo->query("
@@ -163,4 +163,4 @@ $categories = $stmt->fetchAll();
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

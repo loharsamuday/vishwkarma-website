@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/db.php';
+require_once __DIR__ . '/includes/db.php';
 
 $about_content = file_get_contents('about.php');
 $start_pos = strpos($about_content, '<!-- Header Banner -->');

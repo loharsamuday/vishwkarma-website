@@ -1,7 +1,7 @@
 <?php
 $page_title = "Matrimony";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 // Fetch recent profiles safely with fallback
 $recent_profiles = [];
@@ -50,8 +50,8 @@ if (isLoggedIn()) {
     }
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <style>
@@ -408,4 +408,4 @@ $banner_matrimony = function_exists('getUiImage') ? getUiImage('banner_matrimony
 </div>
 <?php endif; ?>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

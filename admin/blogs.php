@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Blogs";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -17,7 +17,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id']))
     
     if ($blog) {
         if ($blog['image_path']) {
-            $path = '../uploads/blogs/' . $blog['image_path'];
+            $path = dirname(__DIR__) . '/uploads/blogs/' . $blog['image_path'];
             if (file_exists($path)) {
                 unlink($path);
             }
@@ -41,7 +41,7 @@ $blogs = $pdo->query("
     ORDER BY b.created_at DESC
 ")->fetchAll();
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="main-content">
@@ -95,4 +95,4 @@ require_once 'includes/header.php';
         </div>
     </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

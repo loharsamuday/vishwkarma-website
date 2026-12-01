@@ -1,12 +1,12 @@
 <?php
 // search.php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $query = isset($_GET['q']) ? trim($_GET['q']) : '';
 $page_title = 'Search Results';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 $stories = [];
 $vocabularies = [];
@@ -91,4 +91,4 @@ if ($query) {
     <?php endif; ?>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

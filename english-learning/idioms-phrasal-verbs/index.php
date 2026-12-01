@@ -1,12 +1,12 @@
 <?php
 // idioms-phrasal-verbs/index.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $page_title = "Idioms & Phrasal Verbs for Competitive Exams";
 $seo_desc = "Learn Important Idioms & Phrasal Verbs with Hindi Meaning, Examples and Easy Memory Tricks for Bank, SSC, and other exams.";
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 
 // Fetch stats
 $stmt = $pdo->query("SELECT COUNT(*) FROM idioms WHERE status = 'Published'");
@@ -33,9 +33,9 @@ $recent_phrasal_verbs = $stmt->fetchAll();
         <h1 class="display-5 fw-bold mb-3">Idioms & Phrasal Verbs for Competitive Exams</h1>
         <p class="lead mb-4">Learn Important Idioms & Phrasal Verbs with Hindi Meaning, Examples and Easy Memory Tricks.</p>
         <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="idioms.php" class="btn btn-light btn-lg shadow-sm"><i class="fas fa-comment-dots me-2"></i>Explore Idioms</a>
-            <a href="phrasal-verbs.php" class="btn btn-outline-light btn-lg shadow-sm"><i class="fas fa-layer-group me-2"></i>Learn Phrasal Verbs</a>
-            <a href="practice.php" class="btn btn-warning btn-lg shadow-sm text-dark fw-bold"><i class="fas fa-question-circle me-2"></i>Practice Now</a>
+            <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/idioms.php" class="btn btn-light btn-lg shadow-sm"><i class="fas fa-comment-dots me-2"></i>Explore Idioms</a>
+            <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/phrasal-verbs.php" class="btn btn-outline-light btn-lg shadow-sm"><i class="fas fa-layer-group me-2"></i>Learn Phrasal Verbs</a>
+            <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/practice.php" class="btn btn-warning btn-lg shadow-sm text-dark fw-bold"><i class="fas fa-question-circle me-2"></i>Practice Now</a>
         </div>
     </div>
 </section>
@@ -45,7 +45,7 @@ $recent_phrasal_verbs = $stmt->fetchAll();
     <!-- Search Bar -->
     <div class="row justify-content-center mb-5">
         <div class="col-md-8">
-            <form action="search.php" method="GET" class="d-flex">
+            <form action="<?= EL_BASE_URL ?>idioms-phrasal-verbs/search.php" method="GET" class="d-flex">
                 <input type="text" name="q" class="form-control form-control-lg me-2 shadow-sm" placeholder="Search Idiom or Phrasal Verb..." required>
                 <button type="submit" class="btn btn-primary btn-lg shadow-sm"><i class="fas fa-search"></i> Search</button>
             </form>
@@ -88,7 +88,7 @@ $recent_phrasal_verbs = $stmt->fetchAll();
         <div class="col-lg-6">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h3 class="fw-bold mb-0">Recently Added Idioms</h3>
-                <a href="idioms.php" class="btn btn-sm btn-outline-primary">View All <i class="fas fa-arrow-right"></i></a>
+                <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/idioms.php" class="btn btn-sm btn-outline-primary">View All <i class="fas fa-arrow-right"></i></a>
             </div>
             
             <?php if (count($recent_idioms) > 0): ?>
@@ -98,7 +98,7 @@ $recent_phrasal_verbs = $stmt->fetchAll();
                             <div class="card border-0 shadow-sm h-100">
                                 <div class="card-body">
                                     <h5 class="card-title fw-bold">
-                                        <a href="view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-dark">
+                                        <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-dark">
                                             <?= htmlspecialchars($item['idiom']) ?>
                                         </a>
                                     </h5>
@@ -122,7 +122,7 @@ $recent_phrasal_verbs = $stmt->fetchAll();
         <div class="col-lg-6">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h3 class="fw-bold mb-0">Important Phrasal Verbs</h3>
-                <a href="phrasal-verbs.php" class="btn btn-sm btn-outline-success">View All <i class="fas fa-arrow-right"></i></a>
+                <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/phrasal-verbs.php" class="btn btn-sm btn-outline-success">View All <i class="fas fa-arrow-right"></i></a>
             </div>
             
             <?php if (count($recent_phrasal_verbs) > 0): ?>
@@ -132,7 +132,7 @@ $recent_phrasal_verbs = $stmt->fetchAll();
                             <div class="card border-0 shadow-sm h-100 border-start border-success border-4">
                                 <div class="card-body">
                                     <h5 class="card-title fw-bold">
-                                        <a href="view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-dark">
+                                        <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-dark">
                                             <?= htmlspecialchars($item['phrasal_verb']) ?>
                                         </a>
                                     </h5>
@@ -156,4 +156,4 @@ $recent_phrasal_verbs = $stmt->fetchAll();
 
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

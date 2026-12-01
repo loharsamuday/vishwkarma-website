@@ -1,7 +1,7 @@
 <?php
 $page_title = "Mock Test Details";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isset($_GET['slug'])) {
     header("Location: mock-tests.php");
@@ -66,8 +66,8 @@ if (isset($_SESSION['user_id'])) {
     }
 }
 ?>
-<?php require_once 'includes/header.php'; ?>
-<?php require_once 'includes/navbar.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/navbar.php'; ?>
 
 <div class="container py-5">
     <nav aria-label="breadcrumb" class="mb-4">
@@ -141,7 +141,7 @@ if (isset($_SESSION['user_id'])) {
                         <div class="alert alert-warning mb-4">
                             You must be logged in to take this test.
                         </div>
-                        <a href="login.php?redirect=mock-test-detail.php?slug=<?= urlencode($slug) ?>" class="btn btn-warning w-100 fw-bold py-2 mb-2">Login to Attempt</a>
+                        <a href="<?= BASE_URL ?>login.php?redirect=<?= urlencode('mock-test-detail.php?slug=' . $slug) ?>" class="btn btn-warning w-100 fw-bold py-2 mb-2">Login to Attempt</a>
                         <a href="register.php" class="btn btn-outline-dark w-100 py-2">Create an Account</a>
                     <?php else: ?>
                         <div class="mb-4">
@@ -183,4 +183,4 @@ if (isset($_SESSION['user_id'])) {
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

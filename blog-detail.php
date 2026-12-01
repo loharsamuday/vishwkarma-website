@@ -1,7 +1,7 @@
 <?php
-require_once 'includes/db.php';
-require_once 'includes/session.php';
-require_once 'includes/blog_helper.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/blog_helper.php';
 
 $blog_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -87,8 +87,8 @@ if (isset($_SESSION['user_id'])) {
 $current_url = urlencode((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]");
 $share_title = urlencode($blog['title']);
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <div class="container py-5">
@@ -122,7 +122,7 @@ require_once 'includes/navbar.php';
 
             <?php if ($blog['image_path']): ?>
                 <div class="mb-4 text-center">
-                    <img src="uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="img-fluid rounded shadow-sm w-100" style="max-height: 400px; object-fit: cover;" alt="<?= htmlspecialchars($blog['title']) ?>">
+                    <img src="<?= BASE_URL ?>uploads/blogs/<?= htmlspecialchars($blog['image_path']) ?>" class="img-fluid rounded shadow-sm w-100" style="max-height: 400px; object-fit: cover;" alt="<?= htmlspecialchars($blog['title']) ?>">
                 </div>
             <?php endif; ?>
 
@@ -208,4 +208,4 @@ require_once 'includes/navbar.php';
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -16,6 +16,27 @@ if (!defined('ENVIRONMENT')) {
     }
 }
 
+$proto = ((!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || ($_SERVER['SERVER_PORT'] ?? 80) == 443
+    || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https'))
+    ? 'https://' : 'http://';
+
+$basePath = (ENVIRONMENT === 'local') ? '/vishwkarma/' : '/';
+if (php_sapi_name() !== 'cli' && !empty($_SERVER['DOCUMENT_ROOT'])) {
+    $docRoot = realpath($_SERVER['DOCUMENT_ROOT']);
+    $appRoot = realpath(dirname(__DIR__));
+    if ($docRoot !== false && $appRoot !== false) {
+        $docRootNorm = rtrim(str_replace('\\', '/', $docRoot), '/');
+        $appRootNorm = rtrim(str_replace('\\', '/', $appRoot), '/');
+        if (strcasecmp($docRootNorm, $appRootNorm) === 0) {
+            $basePath = '/';
+        } elseif (stripos($appRootNorm, $docRootNorm . '/') === 0) {
+            $subPath = substr($appRootNorm, strlen($docRootNorm));
+            $basePath = '/' . trim($subPath, '/') . '/';
+        }
+    }
+}
+
 if (ENVIRONMENT === 'local') {
     // Local environment settings (XAMPP Windows)
     define('DB_HOST', 'localhost');
@@ -23,7 +44,8 @@ if (ENVIRONMENT === 'local') {
     define('DB_PASS', '');
     define('DB_NAME', 'Vishwkarma');
     
-    define('BASE_URL', 'http://localhost/vishwkarma/');
+    $localHost = (php_sapi_name() !== 'cli' && !empty($_SERVER['HTTP_HOST'])) ? $_SERVER['HTTP_HOST'] : 'localhost';
+    define('BASE_URL', $proto . $localHost . $basePath);
     // For local Telegram webhook testing via ngrok/localtunnel (Telegram requires HTTPS)
     define('LOCAL_TUNNEL_URL', ''); // e.g. 'https://abc123.ngrok-free.app/vishwkarma/'
 } else {
@@ -34,9 +56,8 @@ if (ENVIRONMENT === 'local') {
     define('DB_NAME', 'if0_42277227_vishwkarma');
     
     // Automatically match current protocol (http or https) to prevent mixed-content & SSL errors
-    $proto = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || ($_SERVER['SERVER_PORT'] ?? 80) == 443 || (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')) ? 'https://' : 'http://';
-    $host  = $_SERVER['HTTP_HOST'] ?? 'vishwkarma.great-site.net';
-    define('BASE_URL', $proto . $host . '/');
+    $host = $_SERVER['HTTP_HOST'] ?? 'vishwkarma.great-site.net';
+    define('BASE_URL', $proto . $host . $basePath);
 }
 
 // Telegram Webhook Secret Token for X-Telegram-Bot-Api-Secret-Token validation

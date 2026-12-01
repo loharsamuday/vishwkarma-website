@@ -1,12 +1,12 @@
 <?php
 $page_title = 'Download Software';
-require_once 'includes/db.php';
-require_once 'includes/session.php';
-require_once 'includes/software_helper.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/software_helper.php';
 softwareEnsureTable($pdo);
 $software = $pdo->query("SELECT * FROM software_downloads WHERE status = 'active' ORDER BY featured DESC, created_at DESC, id DESC")->fetchAll();
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 <main class="software-download-page pb-5">
     <section class="software-download-banner text-white text-center py-5 mb-5">
@@ -53,4 +53,4 @@ require_once 'includes/navbar.php';
         <?php endif; ?>
     </div>
 </main>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

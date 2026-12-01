@@ -3,8 +3,8 @@
 // Live Quiz Monitor — Real-time status, control buttons
 
 $page_title = "Live Quiz Monitor";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) { header("Location: ../index.php"); exit; }
 
@@ -32,7 +32,7 @@ if (!$session) {
     } catch (PDOException $e) {}
 }
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <style>
@@ -1165,4 +1165,4 @@ window.addEventListener('beforeunload', () => {
 </script>
 <?php endif; ?>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

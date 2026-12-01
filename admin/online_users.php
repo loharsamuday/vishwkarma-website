@@ -1,8 +1,8 @@
 <?php
 $page_title = "Live Users";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
-require_once 'includes/header.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
+require_once __DIR__ . '/includes/header.php';
 
 // Define online threshold (e.g., active within last 5 minutes)
 $threshold_minutes = 5;
@@ -112,4 +112,4 @@ $online_users = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

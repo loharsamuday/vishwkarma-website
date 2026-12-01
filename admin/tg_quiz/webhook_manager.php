@@ -4,9 +4,9 @@
 // Explicit registration, status checking, and deletion for Local & Production
 
 $page_title = "Telegram Webhook Manager";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
-require_once '../../api/tg_quiz/tg_helper.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../api/tg_quiz/tg_helper.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: ../index.php");
@@ -129,7 +129,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="main-content">
@@ -494,4 +494,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

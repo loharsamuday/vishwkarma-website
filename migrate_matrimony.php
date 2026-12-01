@@ -1,5 +1,5 @@
 <?php
-require "includes/db.php";
+require __DIR__ . '/includes/db.php';
 
 $queries = [
     "ALTER TABLE matrimony_profiles ADD COLUMN IF NOT EXISTS blood_group VARCHAR(10) NULL;",

@@ -1,7 +1,7 @@
 <?php
 $page_title = "My Mock Tests Dashboard";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -27,8 +27,8 @@ $stmt_att->execute([$user_id]);
 $attempts = $stmt_att->fetchAll();
 
 ?>
-<?php require_once 'includes/header.php'; ?>
-<?php require_once 'includes/navbar.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/navbar.php'; ?>
 
 <style>
     .dash-box { padding: 30px; border-radius: 12px; color: white; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: flex; align-items: center; }
@@ -146,4 +146,4 @@ $attempts = $stmt_att->fetchAll();
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

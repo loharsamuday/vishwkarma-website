@@ -594,7 +594,7 @@ document.addEventListener("DOMContentLoaded", function() {
         formData.append('estimated_minutes', estTime);
         if(goalId) formData.append('goal_id', goalId);
 
-        fetch('ajax/manage_task.php', { method: 'POST', body: formData })
+        fetch('<?= EL_BASE_URL ?>ajax/manage_task.php', { method: 'POST', body: formData })
             .then(r => r.json())
             .then(data => {
                 if(data.status === 'success') {
@@ -621,7 +621,7 @@ document.addEventListener("DOMContentLoaded", function() {
             formData.append('task_id', taskId);
             formData.append('is_completed', isCompleted);
 
-            fetch('ajax/manage_task.php', { method: 'POST', body: formData })
+            fetch('<?= EL_BASE_URL ?>ajax/manage_task.php', { method: 'POST', body: formData })
                 .then(r => r.json())
                 .then(data => {
                     if(data.status === 'success') {
@@ -644,7 +644,7 @@ document.addEventListener("DOMContentLoaded", function() {
             formData.append('action', 'delete');
             formData.append('task_id', taskId);
 
-            fetch('ajax/manage_task.php', { method: 'POST', body: formData })
+            fetch('<?= EL_BASE_URL ?>ajax/manage_task.php', { method: 'POST', body: formData })
                 .then(r => r.json())
                 .then(data => {
                     if(data.status === 'success') {
@@ -666,7 +666,7 @@ document.addEventListener("DOMContentLoaded", function() {
         formData.append('end_time', document.getElementById('routine_end').value);
         formData.append('category', document.getElementById('routine_category').value);
 
-        fetch('ajax/manage_routine.php', { method: 'POST', body: formData })
+        fetch('<?= EL_BASE_URL ?>ajax/manage_routine.php', { method: 'POST', body: formData })
             .then(r => r.json())
             .then(data => {
                 if(data.status === 'success') {
@@ -687,7 +687,7 @@ document.addEventListener("DOMContentLoaded", function() {
             formData.append('action', 'delete');
             formData.append('routine_id', routineId);
 
-            fetch('ajax/manage_routine.php', { method: 'POST', body: formData })
+            fetch('<?= EL_BASE_URL ?>ajax/manage_routine.php', { method: 'POST', body: formData })
                 .then(r => r.json())
                 .then(data => {
                     if(data.status === 'success') {
@@ -707,7 +707,7 @@ document.addEventListener("DOMContentLoaded", function() {
         formData.append('target_value', document.getElementById('goal_target').value);
         formData.append('target_date', document.getElementById('goal_date').value);
 
-        fetch('ajax/manage_goal.php', { method: 'POST', body: formData })
+        fetch('<?= EL_BASE_URL ?>ajax/manage_goal.php', { method: 'POST', body: formData })
             .then(r => r.json())
             .then(data => {
                 if(data.status === 'success') {
@@ -728,7 +728,7 @@ document.addEventListener("DOMContentLoaded", function() {
             formData.append('action', 'delete');
             formData.append('goal_id', goalId);
 
-            fetch('ajax/manage_goal.php', { method: 'POST', body: formData })
+            fetch('<?= EL_BASE_URL ?>ajax/manage_goal.php', { method: 'POST', body: formData })
                 .then(r => r.json())
                 .then(data => {
                     if(data.status === 'success') {
@@ -823,7 +823,7 @@ document.addEventListener("DOMContentLoaded", function() {
         btnComplete.innerText = 'Saving...';
         btnComplete.disabled = true;
 
-        fetch('ajax/manage_timer.php', { method: 'POST', body: formData })
+        fetch('<?= EL_BASE_URL ?>ajax/manage_timer.php', { method: 'POST', body: formData })
             .then(r => r.json())
             .then(data => {
                 if(data.status === 'success') {
@@ -853,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function() {
         btn.disabled = true;
         btn.innerText = 'Saving...';
 
-        fetch('ajax/manage_review.php', { method: 'POST', body: formData })
+        fetch('<?= EL_BASE_URL ?>ajax/manage_review.php', { method: 'POST', body: formData })
             .then(r => r.json())
             .then(data => {
                 btn.disabled = false;
@@ -874,7 +874,7 @@ document.addEventListener("DOMContentLoaded", function() {
 document.querySelector('.dashboard-bg').addEventListener('click', function(e) {
     e.preventDefault();
     e.stopPropagation();
-    window.location.href = 'login.php?redirect=dashboard.php&msg=login_required';
+    window.location.href = '<?= EL_BASE_URL ?>login.php?redirect=study-dashboard.php&msg=login_required';
 }, true); // Use capture phase to ensure it triggers before anything else
 <?php endif; ?>
 

@@ -1,7 +1,7 @@
 <?php
 // api/student_chat_api.php
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 header('Content-Type: application/json');
 
@@ -67,7 +67,7 @@ if ($action === 'send') {
         
         $formatted_messages = [];
         foreach($messages as $m) {
-            $pic = empty($m['profile_pic']) ? "https://ui-avatars.com/api/?background=random&name=" . strtoupper(substr($m['first_name'], 0, 1)) : "../uploads/profile/" . $m['profile_pic'];
+            $pic = empty($m['profile_pic']) ? "https://ui-avatars.com/api/?background=random&name=" . strtoupper(substr($m['first_name'], 0, 1)) : BASE_URL . "uploads/profile/" . $m['profile_pic'];
             $is_mine = ($m['sender_id'] == $user_id);
             $formatted_messages[] = [
                 'id' => $m['id'],

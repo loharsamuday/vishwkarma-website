@@ -1,7 +1,7 @@
 <?php
 $page_title = "Site Settings";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -26,8 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $old_img->execute([$image_key]);
             $old_img_val = $old_img->fetchColumn();
             
-            if ($old_img_val && file_exists('../uploads/banners/' . $old_img_val)) {
-                unlink('../uploads/banners/' . $old_img_val);
+            if ($old_img_val && file_exists(dirname(__DIR__) . '/uploads/banners/' . $old_img_val)) {
+                unlink(dirname(__DIR__) . '/uploads/banners/' . $old_img_val);
             }
             $pdo->prepare("UPDATE settings SET setting_value = '' WHERE setting_key = ?")->execute([$image_key]);
             
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
 
     // Handle File Uploads (Banners/Images)
-    $upload_dir = '../uploads/banners/';
+    $upload_dir = dirname(__DIR__) . '/uploads/banners/';
     if (!is_dir($upload_dir)) {
         mkdir($upload_dir, 0755, true);
     }
@@ -161,7 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Fetch existing settings
 $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->fetchAll(PDO::FETCH_KEY_PAIR);
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <button class="btn btn-dark d-md-none me-3" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
@@ -292,7 +292,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Website Logo</label>
                         <?php if(!empty($db_settings['logo_image'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['logo_image'] ?>" height="50" class="rounded border d-block mb-2 bg-light p-1">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['logo_image'] ?>" height="50" class="rounded border d-block mb-2 bg-light p-1">
                                 <button type="submit" name="delete_image" value="logo_image" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete the logo?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Logo
                                 </button>
@@ -306,7 +306,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Home Page: Main Welcome Banner</label>
                         <?php if(!empty($db_settings['banner_home'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_home'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_home'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_home" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -320,7 +320,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Home Page: About Us Image</label>
                         <?php if(!empty($db_settings['image_home_about'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['image_home_about'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['image_home_about'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="image_home_about" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -334,7 +334,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Matrimony Header Banner</label>
                         <?php if(!empty($db_settings['banner_matrimony'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_matrimony'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_matrimony'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_matrimony" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -348,7 +348,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Business Directory Banner</label>
                         <?php if(!empty($db_settings['banner_business'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_business'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_business'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_business" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -362,7 +362,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Blood Bank Banner</label>
                         <?php if(!empty($db_settings['banner_blood'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_blood'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_blood'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_blood" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -376,7 +376,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Education Banner</label>
                         <?php if(!empty($db_settings['banner_education'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_education'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_education'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_education" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -390,7 +390,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">Jobs Portal Banner</label>
                         <?php if(!empty($db_settings['banner_jobs'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['banner_jobs'] ?>" height="100" class="rounded border d-block mb-2">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['banner_jobs'] ?>" height="100" class="rounded border d-block mb-2">
                                 <button type="submit" name="delete_image" value="banner_jobs" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                     <i class="fa-solid fa-trash me-1"></i> Delete Image
                                 </button>
@@ -419,7 +419,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                             <label class="form-label fw-bold"><?= $label ?></label>
                             <?php if(!empty($db_settings[$key])): ?>
                                 <div class="mb-2">
-                                    <img src="../uploads/banners/<?= $db_settings[$key] ?>" height="80" class="rounded border d-block mb-2 w-100" style="object-fit: cover;">
+                                    <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings[$key] ?>" height="80" class="rounded border d-block mb-2 w-100" style="object-fit: cover;">
                                     <button type="submit" name="delete_image" value="<?= $key ?>" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete this image?');">
                                         <i class="fa-solid fa-trash me-1"></i> Delete Image
                                     </button>
@@ -609,7 +609,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
                         <label class="form-label fw-bold">QR Code Image</label>
                         <?php if(!empty($db_settings['payment_qr_code'])): ?>
                             <div class="mb-2">
-                                <img src="../uploads/banners/<?= $db_settings['payment_qr_code'] ?>" height="150" class="rounded border mb-2 d-block">
+                                <img src="<?= BASE_URL ?>uploads/banners/<?= $db_settings['payment_qr_code'] ?>" height="150" class="rounded border mb-2 d-block">
                                 <button type="submit" name="delete_image" value="payment_qr_code" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to permanently delete the QR Code? This action cannot be undone.');">
                                     <i class="fa-solid fa-trash me-1"></i> Hard Delete QR Code
                                 </button>
@@ -624,7 +624,7 @@ $db_settings = $pdo->query("SELECT setting_key, setting_value FROM settings")->f
             <button type="submit" class="btn btn-warning fw-bold btn-lg w-100 mt-4 shadow-sm">Save All Settings</button>
         </form>
     </div>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const btnTestSmtp = document.getElementById('btnTestSmtp');
@@ -663,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function() {
         formData.append('test_email', testEmail);
         formData.append('test_type', testType);
 
-        fetch('ajax_test_smtp.php', {
+        fetch('<?= BASE_URL ?>admin/ajax_test_smtp.php', {
             method: 'POST',
             body: formData
         })

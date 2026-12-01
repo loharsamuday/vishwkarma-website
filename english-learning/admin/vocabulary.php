@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['bulk_delete_by_date']
 }
 
 $page_title = 'Manage Vocabulary';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 15;
@@ -221,4 +221,4 @@ $vocabularies = $stmt->fetchAll();
   </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

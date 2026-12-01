@@ -74,6 +74,19 @@ function global_exception_handler($exception) {
         exit;
     }
 
+    $homeUrl = defined('BASE_URL') ? BASE_URL : '/';
+    if (!defined('BASE_URL') && !empty($_SERVER['DOCUMENT_ROOT'])) {
+        $docRoot = realpath($_SERVER['DOCUMENT_ROOT']);
+        $appRoot = realpath(dirname(__DIR__));
+        if ($docRoot !== false && $appRoot !== false) {
+            $docRootNorm = rtrim(str_replace('\\', '/', $docRoot), '/');
+            $appRootNorm = rtrim(str_replace('\\', '/', $appRoot), '/');
+            if (stripos($appRootNorm, $docRootNorm . '/') === 0) {
+                $homeUrl = '/' . trim(substr($appRootNorm, strlen($docRootNorm)), '/') . '/';
+            }
+        }
+    }
+
     // 3. Display a friendly, generic error page to the user
     http_response_code(500);
     echo '<!DOCTYPE html>
@@ -89,7 +102,7 @@ function global_exception_handler($exception) {
             <h1 class="display-1 fw-bold text-warning">500</h1>
             <h3 class="mb-4">Internal Server Error</h3>
             <p class="text-muted mb-4">We encountered an unexpected condition that prevented us from fulfilling the request. <br>Our engineers have been notified and are working to resolve the issue.</p>
-            <a href="/vishwkarma/index.php" class="btn btn-warning fw-bold">Return to Homepage</a>
+            <a href="' . htmlspecialchars($homeUrl, ENT_QUOTES, 'UTF-8') . '" class="btn btn-warning fw-bold">Return to Homepage</a>
         </div>
     </body>
     </html>';

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Subjects & Topics";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -68,7 +68,7 @@ if (isset($_GET['delete_topic'])) {
 $subjects = $pdo->query("SELECT * FROM mt_subjects ORDER BY name ASC")->fetchAll();
 $topics = $pdo->query("SELECT t.*, s.name as subject_name FROM mt_topics t JOIN mt_subjects s ON t.subject_id = s.id ORDER BY t.name ASC")->fetchAll();
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <button class="btn btn-dark d-md-none me-3" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
@@ -271,4 +271,4 @@ function editTopic(top) {
     new bootstrap.Modal(document.getElementById('topicModal')).show();
 }
 </script>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

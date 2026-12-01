@@ -2,7 +2,7 @@
 // admin/stories.php
 session_start();
 $page_title = 'Manage Stories';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 // Pagination setup
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
@@ -111,4 +111,4 @@ $stories = $stmt->fetchAll();
 </nav>
 <?php endif; ?>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

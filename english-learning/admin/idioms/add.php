@@ -1,13 +1,13 @@
 <?php
 // admin/idioms/add.php
 session_start();
-require_once '../../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 
 
 $page_title = "Add Idiom";
-require_once '../includes/header.php';
-require_once '../includes/sidebar.php';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/sidebar.php';
 
 // Fetch Categories
 $stmt = $pdo->query("SELECT id, name FROM exam_categories WHERE status='active' ORDER BY name ASC");
@@ -170,5 +170,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
     </form>
 </main>
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>
 

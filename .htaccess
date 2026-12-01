@@ -7,7 +7,7 @@
     RewriteRule ^ - [L]
 
     # Directly serve extensionless PHP files (e.g. /matrimony -> matrimony.php, /blogs -> blogs.php)
-    RewriteCond %{DOCUMENT_ROOT}/%{REQUEST_URI}\.php -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}\.php -f [OR]
     RewriteCond %{REQUEST_FILENAME}\.php -f
     RewriteRule ^([a-zA-Z0-9_-]+)/?$ $1.php [QSA,L]
 

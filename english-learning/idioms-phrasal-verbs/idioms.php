@@ -1,12 +1,12 @@
 <?php
 // idioms-phrasal-verbs/idioms.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $page_title = "Important Idioms for Competitive Exams with Hindi Meaning";
 $seo_desc = "Learn important English idioms with Hindi meaning, examples, and memory tricks for SSC, Bank, and other competitive exams.";
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = 20;
@@ -51,8 +51,8 @@ $categories = $stmt_cat->fetchAll();
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-                <li class="breadcrumb-item"><a href="index.php">Vocabulary</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>index.php">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/index.php">Vocabulary</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Idioms</li>
             </ol>
         </nav>
@@ -108,7 +108,7 @@ $categories = $stmt_cat->fetchAll();
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title fw-bold text-primary mb-0">
-                                            <a href="view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none">
+                                            <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none">
                                                 <?= htmlspecialchars($item['idiom']) ?>
                                             </a>
                                         </h5>
@@ -127,7 +127,7 @@ $categories = $stmt_cat->fetchAll();
                                         <span class="badge bg-light text-dark border">
                                             <?= htmlspecialchars($item['difficulty']) ?>
                                         </span>
-                                        <a href="view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="btn btn-sm btn-outline-primary stretched-link">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
+                                        <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-idiom.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="btn btn-sm btn-outline-primary stretched-link">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -187,7 +187,7 @@ $categories = $stmt_cat->fetchAll();
                     <i class="fas fa-search fa-3x mb-3 text-muted"></i>
                     <h4>No Idioms Found</h4>
                     <p>Try adjusting your filters or check back later for new content.</p>
-                    <a href="idioms.php" class="btn btn-outline-primary">View All Idioms</a>
+                    <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/idioms.php" class="btn btn-outline-primary">View All Idioms</a>
                 </div>
             <?php endif; ?>
         </div>
@@ -204,4 +204,4 @@ $categories = $stmt_cat->fetchAll();
 }
 </style>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

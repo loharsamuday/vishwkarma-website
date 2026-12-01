@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php?msg=login_required");
@@ -51,7 +51,7 @@ $stmt = $pdo->prepare($query);
 $stmt->execute($params);
 $items = $stmt->fetchAll();
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="bg-primary-custom py-4 mb-5 border-bottom text-white">
@@ -172,7 +172,7 @@ function removeFromMemory(mem_id) {
         formData.append('mem_id', mem_id);
         formData.append('action', 'remove');
         
-        fetch('memory_remove.php', {
+        fetch('<?= EL_BASE_URL ?>my-memory/memory_remove.php', {
             method: 'POST',
             body: formData
         }).then(r => r.json()).then(res => {
@@ -184,4 +184,4 @@ function removeFromMemory(mem_id) {
 }
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

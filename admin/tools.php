@@ -1,7 +1,7 @@
 <?php
 $page_title = "Advanced Tools";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -23,7 +23,7 @@ $stmt = $pdo->prepare("SELECT SUM(data_length + index_length) / 1024 / 1024 AS s
 $stmt->execute([$db_name]);
 $db_size = round($stmt->fetchColumn() ?? 0, 2);
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
@@ -89,4 +89,4 @@ $db_size = round($stmt->fetchColumn() ?? 0, 2);
         </div>
     </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

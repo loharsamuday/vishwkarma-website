@@ -1,11 +1,11 @@
 <?php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $page_title = 'English Vocabulary Test';
 $seo_desc = 'Practice English vocabulary with instant-feedback multiple choice questions.';
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 
 $stmt = $pdo->prepare("SELECT * FROM practice_questions WHERE status = 'Published' AND content_type = 'vocabulary' ORDER BY RAND() LIMIT 10");
 $stmt->execute();
@@ -108,4 +108,4 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 <?php endif; ?>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

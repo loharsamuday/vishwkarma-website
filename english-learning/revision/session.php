@@ -1,7 +1,7 @@
 <?php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
@@ -41,7 +41,7 @@ $stmt_count = $pdo->prepare("SELECT COUNT(*) FROM student_memory WHERE user_id =
 $stmt_count->execute([$user_id, $today]);
 $left = $stmt_count->fetchColumn();
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="container py-5">
@@ -132,4 +132,4 @@ function submitRevision(action, item_type, item_id) {
 }
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Business Directory";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 // Dynamic Search Logic
 $query = "SELECT * FROM business_directory WHERE 1=1";
@@ -21,8 +21,8 @@ $stmt = $pdo->prepare($query);
 $stmt->execute($params);
 $businesses = $stmt->fetchAll();
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <!-- Header Banner -->
@@ -103,4 +103,4 @@ $banner_business = function_exists('getUiImage') ? getUiImage('banner_business',
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

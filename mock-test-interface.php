@@ -1,8 +1,8 @@
 <?php
 // DO NOT include full header/footer to prevent user from navigating away easily.
 // Custom minimal layout for exam interface.
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
@@ -402,7 +402,7 @@ $js_questions_json = json_encode($js_questions, JSON_UNESCAPED_UNICODE);
         formData.append('status', currentItem.status);
 
         try {
-            const response = await fetch('api/save_test_progress.php', {
+            const response = await fetch('<?= BASE_URL ?>api/save_test_progress.php', {
                 method: 'POST',
                 body: formData,
                 headers: {

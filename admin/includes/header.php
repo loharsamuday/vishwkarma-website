@@ -1,7 +1,10 @@
 <?php
 // admin/includes/header.php
+if (!defined('BASE_URL')) {
+    require_once __DIR__ . '/../../config/config.php';
+}
 if (!isset($_SESSION['admin_id'])) {
-    header("Location: index.php");
+    header("Location: " . BASE_URL . "admin/index.php");
     exit;
 }
 $current_page = basename($_SERVER['PHP_SELF']);
@@ -93,11 +96,14 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <a href="<?= BASE_URL ?>admin/gallery.php" class="nav-item <?= $current_page == 'gallery.php' ? 'active' : '' ?> ps-4"><i class="fa-solid fa-images me-2"></i> Manage Gallery</a>
         </div>
 
-        <?php $software_pages = ['index.php', 'add.php', 'edit.php', 'delete.php', 'manage.php']; ?>
-        <a class="sidebar-category text-uppercase text-secondary fw-bold ps-3 pt-3 pb-2 d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#menuSoftware" role="button" aria-expanded="<?= in_array($current_page, $software_pages) ? 'true' : 'false' ?>" style="font-size: 0.75rem; letter-spacing: 0.05em;">
+        <?php
+        $software_pages = ['index.php', 'add.php', 'edit.php', 'delete.php', 'manage.php'];
+        $is_software_section = (strpos(str_replace('\\', '/', $_SERVER['PHP_SELF'] ?? ''), '/admin/software/') !== false) && in_array($current_page, $software_pages);
+        ?>
+        <a class="sidebar-category text-uppercase text-secondary fw-bold ps-3 pt-3 pb-2 d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#menuSoftware" role="button" aria-expanded="<?= $is_software_section ? 'true' : 'false' ?>" style="font-size: 0.75rem; letter-spacing: 0.05em;">
             <span>Software Management</span> <i class="fa-solid fa-chevron-down pe-3"></i>
         </a>
-        <div class="collapse <?= in_array($current_page, $software_pages) ? 'show' : '' ?>" id="menuSoftware" data-bs-parent="#sidebarAccordion">
+        <div class="collapse <?= $is_software_section ? 'show' : '' ?>" id="menuSoftware" data-bs-parent="#sidebarAccordion">
             <a href="<?= BASE_URL ?>admin/software/add.php" class="nav-item ps-4"><i class="fa-solid fa-plus me-2"></i> Add New Software</a>
             <a href="<?= BASE_URL ?>admin/software/manage.php" class="nav-item ps-4"><i class="fa-solid fa-table-list me-2"></i> Manage Software</a>
         </div>

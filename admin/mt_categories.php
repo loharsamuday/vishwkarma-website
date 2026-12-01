@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Exam Categories";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -70,7 +70,7 @@ if (isset($_GET['delete_exam'])) {
 $categories = $pdo->query("SELECT * FROM mt_exam_categories ORDER BY name ASC")->fetchAll();
 $exams = $pdo->query("SELECT e.*, c.name as category_name FROM mt_exams e JOIN mt_exam_categories c ON e.category_id = c.id ORDER BY e.name ASC")->fetchAll();
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <button class="btn btn-dark d-md-none me-3" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
@@ -273,4 +273,4 @@ function editExam(exam) {
     new bootstrap.Modal(document.getElementById('examModal')).show();
 }
 </script>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

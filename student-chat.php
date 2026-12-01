@@ -1,7 +1,7 @@
 <?php
 $page_title = "Class Group Chat";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 if (!isLoggedIn()) {
     header("Location: login.php");
@@ -22,8 +22,8 @@ if (!$user_data || $user_data['role_id'] != 4 || empty($user_data['class_name'])
 
 $class_name = $user_data['class_name'];
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <div class="container py-4">
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function() {
         if (isFetching) return;
         isFetching = true;
         
-        fetch('api/student_chat_api.php?action=fetch&last_id=' + lastMessageId)
+        fetch('<?= BASE_URL ?>api/student_chat_api.php?action=fetch&last_id=' + lastMessageId)
         .then(response => response.json())
         .then(data => {
             if (data.success && data.messages.length > 0) {
@@ -210,7 +210,7 @@ document.addEventListener("DOMContentLoaded", function() {
         formData.append('action', 'send');
         formData.append('message', text);
         
-        fetch('api/student_chat_api.php', {
+        fetch('<?= BASE_URL ?>api/student_chat_api.php', {
             method: 'POST',
             body: formData
         })
@@ -233,4 +233,4 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 </script>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

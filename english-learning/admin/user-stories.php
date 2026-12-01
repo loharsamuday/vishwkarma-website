@@ -2,7 +2,7 @@
 // admin/user-stories.php
 session_start();
 $page_title = 'Review User Stories';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 $stmt = $pdo->query("
     SELECT us.*, c.name as category_name 
@@ -69,4 +69,4 @@ $user_stories = $stmt->fetchAll();
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

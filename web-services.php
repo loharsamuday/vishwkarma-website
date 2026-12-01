@@ -1,9 +1,9 @@
 <?php
 $page_title = "Web Development Services";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 
 // Get WhatsApp Number for CTA
 if (!isset($global_settings)) {
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) 
         $form_msg = "Please fill in all required fields (Name and Phone).";
         $form_msg_type = "danger";
     } else {
-        require_once "includes/mailer.php";
+        require_once __DIR__ . '/includes/mailer.php';
 
         $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
         try {
@@ -431,4 +431,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['book_appointment'])) 
     </div>
 </section>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

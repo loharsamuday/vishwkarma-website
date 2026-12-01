@@ -2,8 +2,8 @@
 // admin/view-user-story.php
 session_start();
 $page_title = 'Review User Story';
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: login.php");
@@ -26,7 +26,7 @@ if (!$story) {
 }
 
 $page_title = 'Review User Story';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container-fluid px-4 py-4">
@@ -177,4 +177,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

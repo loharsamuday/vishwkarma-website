@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Gallery";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -16,7 +16,7 @@ if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id']))
     $image = $stmt->fetch();
     
     if ($image) {
-        $path = '../uploads/gallery/' . $image['image_path'];
+        $path = dirname(__DIR__) . '/uploads/gallery/' . $image['image_path'];
         if (file_exists($path)) {
             unlink($path);
         }
@@ -51,7 +51,7 @@ foreach ($images as $img) {
     $grouped_images[$user_key]['images'][] = $img;
 }
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
@@ -77,8 +77,8 @@ foreach ($images as $img) {
                         <?php foreach ($user_data['images'] as $img): ?>
                             <div class="col-md-2 col-sm-4 col-6">
                                 <div class="position-relative border rounded p-2 bg-white">
-                                    <a href="../uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" target="_blank">
-                                        <img src="../uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="img-fluid rounded w-100" style="height: 120px; object-fit: cover;" alt="User Upload">
+                                    <a href="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" target="_blank">
+                                        <img src="<?= BASE_URL ?>uploads/gallery/<?= htmlspecialchars($img['image_path']) ?>" class="img-fluid rounded w-100" style="height: 120px; object-fit: cover;" alt="User Upload">
                                     </a>
                                     <div class="mt-2 text-center">
                                         <small class="text-muted d-block mb-2" style="font-size: 0.75rem;"><?= date('d M Y', strtotime($img['created_at'])) ?></small>
@@ -93,4 +93,4 @@ foreach ($images as $img) {
         <?php endforeach; ?>
     <?php endif; ?>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

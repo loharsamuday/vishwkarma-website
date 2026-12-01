@@ -1,7 +1,7 @@
 <?php
 // api/matrimony_search_ajax.php
-require_once '../config/config.php';
-require_once '../includes/db.php';
+require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../includes/db.php';
 session_start();
 
 header('Content-Type: application/json');
@@ -72,7 +72,10 @@ $profiles = $stmt->fetchAll();
 $html = '';
 foreach ($profiles as $p) {
     $age = date_diff(date_create($p['dob']), date_create('today'))->y;
-    $pic = $p['profile_pic'] ? BASE_URL . "uploads/profile/" . $p['profile_pic'] : BASE_URL . "assets/images/default-avatar.png";
+    $fallbackPic = (($p['gender'] ?? '') === 'Male')
+        ? 'https://placehold.co/150x150/2c3e50/white?text=Groom'
+        : 'https://placehold.co/150x150/f39c12/white?text=Bride';
+    $pic = !empty($p['profile_pic']) ? BASE_URL . "uploads/profile/" . $p['profile_pic'] : $fallbackPic;
     $city = $p['city_name'] ? $p['city_name'] : 'Not Specified';
     
     // Calculate Smart Match Score

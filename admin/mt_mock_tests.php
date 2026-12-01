@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage Mock Tests";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -27,7 +27,7 @@ $sql = "SELECT t.*, e.name as exam_name, tt.name as type_name,
 $tests = $pdo->query($sql)->fetchAll();
 
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <h3 class="mb-0 text-dark"><i class="fa-solid fa-file-signature text-primary me-2"></i> Manage Mock Tests</h3>
@@ -93,4 +93,4 @@ $tests = $pdo->query($sql)->fetchAll();
         </div>
     </div>
 </div>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage UI Images";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
     // Handle File Upload
     if (isset($_FILES['image_file']) && $_FILES['image_file']['error'] === UPLOAD_ERR_OK) {
-        $upload_dir = '../uploads/ui/';
+        $upload_dir = dirname(__DIR__) . '/uploads/ui/';
         
         // Ensure directory exists
         if (!is_dir($upload_dir)) {
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 // Fetch all images
 $images = $pdo->query("SELECT * FROM ui_images ORDER BY page_name ASC, title ASC")->fetchAll();
 
-require_once 'includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="main-content">

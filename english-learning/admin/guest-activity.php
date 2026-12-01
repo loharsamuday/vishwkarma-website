@@ -2,7 +2,7 @@
 // admin/guest-activity.php
 session_start();
 $page_title = 'Guest Study Activity';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 
 // Fetch Guest Routines
 $stmt_routines = $pdo->query("SELECT * FROM study_routines WHERE guest_id IS NOT NULL ORDER BY created_at DESC LIMIT 50");
@@ -159,4 +159,4 @@ $guest_targets = $stmt_targets->fetchAll();
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

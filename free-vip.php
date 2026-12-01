@@ -1,7 +1,7 @@
 <?php
 $page_title = "Exclusive VIP Offer";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 
 // If already logged in, redirect to index
 if (isLoggedIn()) {

@@ -1,7 +1,7 @@
 <?php
 $page_title = "Admin Dashboard";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -15,7 +15,7 @@ $total_business = $pdo->query("SELECT COUNT(*) FROM business_directory")->fetchC
 $total_visitors = $pdo->query("SELECT COUNT(*) FROM site_visitors")->fetchColumn();
 $today_visitors = $pdo->query("SELECT COUNT(*) FROM site_visitors WHERE visit_date = CURDATE()")->fetchColumn();
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <button class="btn btn-dark d-md-none me-3" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
@@ -57,4 +57,4 @@ $today_visitors = $pdo->query("SELECT COUNT(*) FROM site_visitors WHERE visit_da
             </div>
         </div>
     </div>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

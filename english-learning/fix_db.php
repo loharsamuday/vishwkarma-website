@@ -1,7 +1,7 @@
 <?php
 // fix_db.php
 // Run this file in your browser to fix the missing columns on the live server
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
 
 echo "<h2>Database Fix Tool</h2>";
 

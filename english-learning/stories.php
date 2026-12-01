@@ -1,7 +1,7 @@
 <?php
 // stories.php
 session_start();
-require_once 'config/database.php';
+require_once __DIR__ . '/config/database.php';
 
 $category_filter = isset($_GET['category']) ? (int)$_GET['category'] : null;
 $difficulty_filter = isset($_GET['difficulty']) ? $_GET['difficulty'] : null;
@@ -48,7 +48,7 @@ $stories = $stmt->fetchAll();
 $categories = $pdo->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll();
 
 $page_title = 'English Stories';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="bg-light py-4 mb-5 border-bottom">
@@ -185,4 +185,4 @@ include 'includes/header.php';
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

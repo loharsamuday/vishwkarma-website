@@ -1,12 +1,12 @@
 <?php
 // idioms-phrasal-verbs/practice.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $page_title = "Practice Idioms & Phrasal Verbs - MCQ Quiz";
 $seo_desc = "Test your knowledge of English idioms and phrasal verbs with our interactive practice questions and mock tests.";
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 
 // Build filter for practice questions
 $type = isset($_GET['type']) ? $_GET['type'] : '';
@@ -28,8 +28,8 @@ $questions = $stmt->fetchAll();
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-                <li class="breadcrumb-item"><a href="index.php">Vocabulary</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>index.php">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/index.php">Vocabulary</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Practice</li>
             </ol>
         </nav>
@@ -196,4 +196,4 @@ $questions = $stmt->fetchAll();
     </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

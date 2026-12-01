@@ -1,8 +1,8 @@
 <?php
 // forgot-password.php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 if (isset($_SESSION['user_id'])) {
     header("Location: profile.php");
@@ -90,9 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $smtp = $stmt_smtp->fetch();
                 
                 if ($smtp && !empty($smtp['smtp_user'])) {
-                    require_once 'includes/PHPMailer/Exception.php';
-                    require_once 'includes/PHPMailer/PHPMailer.php';
-                    require_once 'includes/PHPMailer/SMTP.php';
+                    require_once __DIR__ . '/includes/PHPMailer/Exception.php';
+                    require_once __DIR__ . '/includes/PHPMailer/PHPMailer.php';
+                    require_once __DIR__ . '/includes/PHPMailer/SMTP.php';
                     
                     $mail = new PHPMailer\PHPMailer\PHPMailer(true);
                     
@@ -137,7 +137,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 $page_title = 'Forgot Password';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <style>
@@ -305,4 +305,4 @@ include 'includes/header.php';
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

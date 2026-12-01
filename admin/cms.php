@@ -1,7 +1,7 @@
 <?php
 $page_title = "Manage CMS Pages";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: index.php");
@@ -10,7 +10,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 $pages = $pdo->query("SELECT * FROM pages ORDER BY title ASC")->fetchAll();
 ?>
-<?php require_once 'includes/header.php'; ?>
+<?php require_once __DIR__ . '/includes/header.php'; ?>
 <div class="main-content">
     <div class="d-flex justify-content-between align-items-center mb-4 bg-white p-3 shadow-sm rounded">
         <button class="btn btn-dark d-md-none me-3" id="sidebarToggle"><i class="fa-solid fa-bars"></i></button>
@@ -45,4 +45,4 @@ $pages = $pdo->query("SELECT * FROM pages ORDER BY title ASC")->fetchAll();
             </table>
         </div>
     </div>
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

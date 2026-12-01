@@ -104,8 +104,7 @@ async function syncOfflineActions() {
             // Trigger a push notification to tell user sync is complete
             if (actions.length > 0 && self.registration && self.registration.showNotification) {
                  self.registration.showNotification("Offline Sync Complete", {
-                     body: actions.length + " saved actions were just synced with the server!",
-                     icon: 'assets/images/logo.png'
+                     body: actions.length + " saved actions were just synced with the server!"
                  });
             }
         };

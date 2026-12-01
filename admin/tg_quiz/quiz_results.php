@@ -3,9 +3,9 @@
 // Per-user score report for a Telegram quiz session
 
 $page_title = "Quiz Results";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
-require_once '../../api/tg_quiz/tg_results.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../api/tg_quiz/tg_results.php';
 
 if (!isset($_SESSION['admin_id'])) { header("Location: ../index.php"); exit; }
 
@@ -94,7 +94,7 @@ if (!$session) {
     $results = $resultsStmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="main-content">
@@ -363,4 +363,4 @@ require_once '../includes/header.php';
 <script>setTimeout(() => window.location.reload(), 4000);</script>
 <?php endif; ?>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

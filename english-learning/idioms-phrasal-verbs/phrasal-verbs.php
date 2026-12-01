@@ -1,12 +1,12 @@
 <?php
 // idioms-phrasal-verbs/phrasal-verbs.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $page_title = "Important Phrasal Verbs for Competitive Exams";
 $seo_desc = "Learn important English phrasal verbs with Hindi meaning, examples, and memory tricks for SSC, Bank, and other competitive exams.";
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = 20;
@@ -48,8 +48,8 @@ $categories = $stmt_cat->fetchAll();
     <div class="container">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb mb-2">
-                <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-                <li class="breadcrumb-item"><a href="index.php">Vocabulary</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>index.php">Home</a></li>
+                <li class="breadcrumb-item"><a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/index.php">Vocabulary</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Phrasal Verbs</li>
             </ol>
         </nav>
@@ -105,7 +105,7 @@ $categories = $stmt_cat->fetchAll();
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-start mb-2">
                                         <h5 class="card-title fw-bold text-success mb-0">
-                                            <a href="view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-success">
+                                            <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="text-decoration-none text-success">
                                                 <?= htmlspecialchars($item['phrasal_verb']) ?>
                                             </a>
                                         </h5>
@@ -124,7 +124,7 @@ $categories = $stmt_cat->fetchAll();
                                         <span class="badge bg-light text-dark border">
                                             <?= htmlspecialchars($item['difficulty']) ?>
                                         </span>
-                                        <a href="view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="btn btn-sm btn-outline-success stretched-link">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
+                                        <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/view-phrasal-verb.php?slug=<?= htmlspecialchars($item['slug']) ?>" class="btn btn-sm btn-outline-success stretched-link">Learn More <i class="fas fa-arrow-right ms-1"></i></a>
                                     </div>
                                 </div>
                             </div>
@@ -150,7 +150,7 @@ $categories = $stmt_cat->fetchAll();
                     <i class="fas fa-search fa-3x mb-3 text-muted"></i>
                     <h4>No Phrasal Verbs Found</h4>
                     <p>Try adjusting your filters or check back later for new content.</p>
-                    <a href="phrasal-verbs.php" class="btn btn-outline-success">View All</a>
+                    <a href="<?= EL_BASE_URL ?>idioms-phrasal-verbs/phrasal-verbs.php" class="btn btn-outline-success">View All</a>
                 </div>
             <?php endif; ?>
         </div>
@@ -167,4 +167,4 @@ $categories = $stmt_cat->fetchAll();
 }
 </style>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

@@ -1,8 +1,8 @@
 <?php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
-require_once 'includes/study_auth.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/study_auth.php';
 
 $condition = get_study_user_condition();
 $param = get_study_user_param();

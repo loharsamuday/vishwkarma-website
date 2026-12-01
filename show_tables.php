@@ -1,5 +1,5 @@
 <?php
-require 'includes/db.php';
+require __DIR__ . '/includes/db.php';
 $stmt = $pdo->query('SHOW TABLES');
 print_r($stmt->fetchAll(PDO::FETCH_COLUMN));
 ?>

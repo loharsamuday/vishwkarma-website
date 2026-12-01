@@ -1,8 +1,8 @@
 <?php
 // story.php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -57,7 +57,7 @@ foreach ($vocabularies as $vocab) {
 
 $page_title = escape($story['seo_title'] ?: $story['title']);
 $seo_desc = escape($story['seo_description'] ?: $story['short_description']);
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <style>
@@ -495,4 +495,4 @@ document.addEventListener('touchmove', draw, { passive: false });
 document.addEventListener('touchend', stopDrawing);
 </script>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

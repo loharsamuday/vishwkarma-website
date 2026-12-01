@@ -1,8 +1,8 @@
 <?php
 // admin/manage-admins.php
 session_start();
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 // Only super admin can access this page
 $stmt = $pdo->prepare("SELECT role FROM admins WHERE id = ?");
@@ -70,7 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $admins = $pdo->query("SELECT * FROM admins WHERE role = 'guest_admin' ORDER BY id DESC")->fetchAll();
 
 $page_title = 'Manage Guest Admins';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -217,4 +217,4 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

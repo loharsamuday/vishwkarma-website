@@ -1,7 +1,7 @@
 <?php
 $page_title = "My Dashboard";
-require_once 'includes/db.php';
-require_once 'includes/session.php';
+require_once __DIR__ . '/includes/db.php';
+require_once __DIR__ . '/includes/session.php';
 requireLogin();
 
 $user_id = $_SESSION['user_id'];
@@ -63,8 +63,8 @@ if ($is_admin && isset($_GET['admin_action'], $_GET['profile_id'])) {
         $stmt = $pdo->prepare("SELECT id_document FROM users WHERE id = ?");
         $stmt->execute([$u_id]);
         $doc = $stmt->fetchColumn();
-        if($doc && file_exists("uploads/id_documents/" . $doc)) {
-            unlink("uploads/id_documents/" . $doc);
+        if ($doc && file_exists(__DIR__ . "/uploads/id_documents/" . $doc)) {
+            unlink(__DIR__ . "/uploads/id_documents/" . $doc);
         }
         $pdo->prepare("UPDATE users SET id_status = 'rejected', id_document = NULL WHERE id = ?")->execute([$u_id]);
         setFlashMessage('success', 'User ID has been rejected.');
@@ -73,8 +73,8 @@ if ($is_admin && isset($_GET['admin_action'], $_GET['profile_id'])) {
     exit;
 }
 
-require_once 'includes/header.php';
-require_once 'includes/navbar.php';
+require_once __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/navbar.php';
 ?>
 
 <style>
@@ -426,4 +426,4 @@ require_once 'includes/navbar.php';
     </div>
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

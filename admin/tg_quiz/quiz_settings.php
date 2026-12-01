@@ -3,8 +3,8 @@
 // Quiz Settings & Launch
 
 $page_title = "Quiz Settings & Launch";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) { header("Location: ../index.php"); exit; }
 
@@ -38,7 +38,7 @@ try {
     $chats = $stmt3->fetchAll();
 } catch (PDOException $e) {}
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="main-content">
@@ -406,4 +406,4 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

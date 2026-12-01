@@ -3,8 +3,8 @@
 // Telegram Quiz Manager — Bot & Chat Dashboard
 
 $page_title = "Telegram Quiz Manager";
-require_once '../../includes/db.php';
-require_once '../../includes/session.php';
+require_once __DIR__ . '/../../includes/db.php';
+require_once __DIR__ . '/../../includes/session.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: ../index.php");
@@ -22,7 +22,7 @@ if (!defined('TG_ENCRYPTION_KEY')) {
 }
 
 // Auto-finalize any due sessions that completed
-require_once '../../api/tg_quiz/tg_results.php';
+require_once __DIR__ . '/../../api/tg_quiz/tg_results.php';
 if (function_exists('checkAndFinalizeDueSessions')) {
     checkAndFinalizeDueSessions($pdo);
 }
@@ -60,7 +60,7 @@ try {
     $active_sessions = $activeStmt->fetchAll();
 } catch (PDOException $e) {}
 
-require_once '../includes/header.php';
+require_once __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="main-content">
@@ -490,4 +490,4 @@ async function deleteChat(id) {
 }
 </script>
 
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

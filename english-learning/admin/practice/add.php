@@ -1,11 +1,11 @@
 <?php
 // admin/practice/add.php
 session_start();
-require_once '../../config/database.php';
+require_once __DIR__ . '/../../config/database.php';
 
 $page_title = "Add Practice Question";
-require_once '../includes/header.php';
-require_once '../includes/sidebar.php';
+require_once __DIR__ . '/../includes/header.php';
+require_once __DIR__ . '/../includes/sidebar.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $content_type = $_POST['content_type'];
@@ -143,4 +143,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
     </form>
 </main>
-<?php require_once '../includes/footer.php'; ?>
+<?php require_once __DIR__ . '/../includes/footer.php'; ?>

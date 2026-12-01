@@ -98,7 +98,7 @@ $stmt = $pdo->query("SELECT id, name, email FROM users WHERE status != 'blocked'
 $all_users = $stmt->fetchAll();
 
 $page_title = 'Send Email Updates';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
@@ -203,4 +203,4 @@ function toggleSelective() {
 }
 </script>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

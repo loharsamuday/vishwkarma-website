@@ -1,8 +1,8 @@
 <?php
 // profile.php
 session_start();
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/includes/functions.php';
 
 // Require login
 if (!isset($_SESSION['user_id'])) {
@@ -31,9 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['profile_photo'])) {
     if ($file['error'] === UPLOAD_ERR_OK) {
         $allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/webp'];
         if (in_array($file['type'], $allowedTypes)) {
-            $uploadDir = 'uploads/profiles/';
+            $uploadDirRel = 'uploads/profiles/';
+            $uploadDir = __DIR__ . '/' . $uploadDirRel;
             if (!is_dir($uploadDir)) {
-                mkdir($uploadDir, 0777, true);
+                mkdir($uploadDir, 0755, true);
             }
             
             $sourceFile = $file['tmp_name'];
@@ -71,18 +72,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['profile_photo'])) {
                     
                     $filename = 'user_' . $user_id . '_' . time() . '.webp';
                     $destPath = $uploadDir . $filename;
+                    $dbPhotoPath = $uploadDirRel . $filename;
                     
                     imagewebp($resizedImage, $destPath, 85);
                     imagedestroy($image);
                     imagedestroy($resizedImage);
                     
                     // Remove old photo if exists
-                    if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])) {
-                        unlink($user['profile_photo']);
+                    $oldPhotoRel = ltrim((string)$user['profile_photo'], '/');
+                    if (!empty($oldPhotoRel) && file_exists(__DIR__ . '/' . $oldPhotoRel)) {
+                        unlink(__DIR__ . '/' . $oldPhotoRel);
                     }
                     
                     $stmt = $pdo->prepare("UPDATE users SET profile_photo = ? WHERE id = ?");
-                    $stmt->execute([$destPath, $user_id]);
+                    $stmt->execute([$dbPhotoPath, $user_id]);
                     
                     header("Location: profile.php?msg=photo_updated");
                     exit();
@@ -143,7 +146,7 @@ $stmt->execute([$user_id]);
 $my_stories = $stmt->fetchAll();
 
 $page_title = 'My Account';
-include 'includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <div class="py-5 text-center text-white position-relative" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1a5f91 100%); margin-bottom: 50px;">
@@ -171,9 +174,10 @@ include 'includes/header.php';
                     <?php endif; ?>
                     
                     <div class="position-relative d-inline-block mb-3 mt-n4 group-hover-show">
-                        <?php if (!empty($user['profile_photo']) && file_exists($user['profile_photo'])): ?>
+                        <?php $profilePhotoRel = !empty($user['profile_photo']) ? ltrim($user['profile_photo'], '/') : ''; ?>
+                        <?php if (!empty($profilePhotoRel) && file_exists(__DIR__ . '/' . $profilePhotoRel)): ?>
                             <div class="rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm text-white fw-bold overflow-hidden" style="width: 100px; height: 100px; border: 5px solid #fff; background-color: #f8f9fa;">
-                                <img src="<?= escape($user['profile_photo']) ?>" alt="<?= escape($user['name']) ?>" class="w-100 h-100 object-fit-cover">
+                                <img src="<?= EL_BASE_URL . escape($profilePhotoRel) ?>" alt="<?= escape($user['name']) ?>" class="w-100 h-100 object-fit-cover">
                             </div>
                         <?php else: ?>
                             <div class="rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm text-white fw-bold" style="width: 100px; height: 100px; font-size: 2.5rem; background: linear-gradient(135deg, #0b3b60 0%, #3498db 100%); border: 5px solid #fff;">
@@ -291,4 +295,4 @@ include 'includes/header.php';
     </div>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

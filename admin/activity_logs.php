@@ -1,8 +1,8 @@
 <?php
 $page_title = "Activity Logs";
-require_once '../includes/db.php';
-require_once '../includes/session.php';
-require_once 'includes/header.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/session.php';
+require_once __DIR__ . '/includes/header.php';
 
 // Pagination setup
 $limit = 50;
@@ -105,4 +105,4 @@ $total_pages = ceil($total_logs / $limit);
 
 </div>
 
-<?php require_once 'includes/footer.php'; ?>
+<?php require_once __DIR__ . '/includes/footer.php'; ?>

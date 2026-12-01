@@ -1,8 +1,8 @@
 <?php
 // matrimony-profile-seo.php - Individual SEO Profile Page
 
-require_once 'config/config.php';
-require_once 'includes/seo_helper.php';
+require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/includes/seo_helper.php';
 
 $slug = $_GET['slug'] ?? '';
 
@@ -68,7 +68,15 @@ $json_ld = generate_json_ld_profile($profile, BASE_URL . ltrim($_GET['url'] ?? '
     
     <div class="profile-header">
         <div class="container text-center">
-            <img src="<?= BASE_URL ?>assets/images/default-avatar.png" alt="<?= $profile['first_name'] ?> Vishwakarma Groom Patna" class="profile-img mb-3">
+            <?php
+            $seoGender = $profile['gender'] ?? 'Male';
+            $seoAvatar = !empty($profile['profile_pic'])
+                ? BASE_URL . 'uploads/profile/' . htmlspecialchars($profile['profile_pic'])
+                : ($seoGender === 'Female'
+                    ? 'https://placehold.co/150x150/f39c12/white?text=Bride'
+                    : 'https://placehold.co/150x150/2c3e50/white?text=Groom');
+            ?>
+            <img src="<?= $seoAvatar ?>" alt="<?= $profile['first_name'] ?> Vishwakarma <?= $seoGender === 'Female' ? 'Bride' : 'Groom' ?> Patna" class="profile-img mb-3">
             <h1 class="h2"><?= htmlspecialchars($profile['first_name'] . ' ' . $profile['last_name']) ?></h1>
             <p class="lead text-muted">
                 <?= $profile['age'] ?> Yrs, <?= $profile['height'] ?> | <?= $profile['city_name'] ?>, <?= $profile['state_name'] ?> | <?= $profile['occupation_name'] ?>

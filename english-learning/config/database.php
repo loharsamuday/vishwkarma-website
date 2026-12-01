@@ -1,8 +1,30 @@
 <?php
 // config/database.php
 
-// Check if running on localhost or CLI
-$is_localhost = (php_sapi_name() === 'cli' || (isset($_SERVER['HTTP_HOST']) && ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1')));
+// Dynamic host & EL_BASE_URL detection (works on XAMPP subfolder & live hosting)
+$hostName = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+$is_localhost = (php_sapi_name() === 'cli' || in_array($hostName, ['localhost', '127.0.0.1'], true));
+
+$elBasePath = $is_localhost ? '/vishwkarma/english-learning/' : '/english-learning/';
+if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+    $rawDoc = str_replace('\\', '/', rtrim($_SERVER['DOCUMENT_ROOT'], '/\\'));
+    $rawEl  = str_replace('\\', '/', dirname(__DIR__));
+    if ($rawDoc !== '' && stripos($rawEl . '/', $rawDoc . '/') === 0) {
+        $rel = trim(substr($rawEl, strlen($rawDoc)), '/');
+        $elBasePath = '/' . ($rel !== '' ? $rel . '/' : '');
+    } else {
+        $realDoc = realpath($_SERVER['DOCUMENT_ROOT']);
+        $realEl  = realpath(dirname(__DIR__));
+        if ($realDoc && $realEl) {
+            $normDoc = str_replace('\\', '/', rtrim($realDoc, '/\\'));
+            $normEl  = str_replace('\\', '/', $realEl);
+            if ($normDoc !== '' && stripos($normEl . '/', $normDoc . '/') === 0) {
+                $rel = trim(substr($normEl, strlen($normDoc)), '/');
+                $elBasePath = '/' . ($rel !== '' ? $rel . '/' : '');
+            }
+        }
+    }
+}
 
 if ($is_localhost) {
     // -----------------------------------------
@@ -15,9 +37,6 @@ if ($is_localhost) {
     $db_name = 'english_learning';
     $username = 'root';
     $password = '';
-    if (!defined('EL_BASE_URL')) {
-        define('EL_BASE_URL', '/vishwkarma/english-learning/');
-    }
 } else {
     // -----------------------------------------
     // LIVE SERVER CONFIGURATION (InfinityFree)
@@ -31,9 +50,9 @@ if ($is_localhost) {
     $db_name = 'if0_42277227_vishwkarma';
     $username = 'if0_42277227';
     $password = 'LiAc40aALrDAS';
-    if (!defined('EL_BASE_URL')) {
-        define('EL_BASE_URL', '/english-learning/');
-    }
+}
+if (!defined('EL_BASE_URL')) {
+    define('EL_BASE_URL', $elBasePath);
 }
 
 try {
