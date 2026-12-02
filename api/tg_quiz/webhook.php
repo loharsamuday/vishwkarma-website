@@ -74,6 +74,7 @@ if (!is_array($update)) {
 }
 
 $updateId = $update['update_id'] ?? 0;
+$pollAnswerFailed = false;
 
 // ── 4. Process Event Types ─────────────────────────────────────
 try {
@@ -154,6 +155,13 @@ try {
 
 } catch (\Throwable $e) {
     logWebhookEvent('EXCEPTION', $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+    $pollAnswerFailed = isset($update['poll_answer']);
+}
+
+if ($pollAnswerFailed) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => 'Poll answer could not be saved']);
+    exit;
 }
 
 // ── 5. Auto-Finalize Any Completed Sessions Due for Results ────

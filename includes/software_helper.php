@@ -1,17 +1,24 @@
 <?php
 function softwareStorageDirectory(): string {
-    $directory = dirname(__DIR__) . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'software_storage';
+    $directory = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'software_storage';
+    if (!is_dir($directory) && !@mkdir($directory, 0750, true) && !is_dir($directory)) {
+        throw new RuntimeException('Unable to create the APK storage directory.');
+    }
     $directory = realpath($directory) ?: $directory;
-    if (!is_dir($directory)) {
-        mkdir($directory, 0750, true);
+    if (!is_writable($directory)) {
+        throw new RuntimeException('The APK storage directory is not writable.');
     }
     $htaccess = $directory . DIRECTORY_SEPARATOR . '.htaccess';
     if (!file_exists($htaccess)) {
-        file_put_contents($htaccess, "Require all denied\nDeny from all\n");
+        if (@file_put_contents($htaccess, "Require all denied\nDeny from all\n") === false) {
+            throw new RuntimeException('Unable to protect the APK storage directory.');
+        }
     }
     $index = $directory . DIRECTORY_SEPARATOR . 'index.html';
     if (!file_exists($index)) {
-        file_put_contents($index, '');
+        if (@file_put_contents($index, '') === false) {
+            throw new RuntimeException('Unable to initialize the APK storage directory.');
+        }
     }
     return rtrim($directory, DIRECTORY_SEPARATOR);
 }
@@ -150,18 +157,35 @@ function softwareValidateApk(array $file): ?string {
 function softwareSaveApk(array $file): array {
     $error = softwareValidateApk($file);
     if ($error) return ['success' => false, 'message' => $error];
-    $directory = softwareStorageDirectory();
-    $filename = 'apk_' . bin2hex(random_bytes(16)) . '.apk';
-    $target = $directory . DIRECTORY_SEPARATOR . $filename;
-    if (!move_uploaded_file($file['tmp_name'], $target)) {
-        return ['success' => false, 'message' => 'Failed to save the APK file. Check server permissions.'];
+    $reference = bin2hex(random_bytes(6));
+    $target = null;
+    try {
+        $directory = softwareStorageDirectory();
+        $filename = 'apk_' . bin2hex(random_bytes(16)) . '.apk';
+        $target = $directory . DIRECTORY_SEPARATOR . $filename;
+        if (!move_uploaded_file($file['tmp_name'], $target)) {
+            throw new RuntimeException('move_uploaded_file returned false.');
+        }
+        if (!@chmod($target, 0640)) {
+            throw new RuntimeException('Unable to set APK file permissions.');
+        }
+        $size = filesize($target);
+        if ($size === false) {
+            throw new RuntimeException('Unable to read the saved APK file size.');
+        }
+    } catch (Throwable $e) {
+        if ($target !== null && is_file($target)) @unlink($target);
+        error_log('Software APK storage failed [' . $reference . ']: ' . $e->getMessage());
+        return [
+            'success' => false,
+            'message' => 'The server could not save the APK. Contact support with reference ' . $reference . '.'
+        ];
     }
-    chmod($target, 0640);
     return [
         'success' => true,
         'filename' => $filename,
         'original_name' => basename($file['name']),
-        'size' => filesize($target)
+        'size' => $size
     ];
 }
 

@@ -27,6 +27,7 @@ $sessionStmt->execute([$session_id, $admin_id]);
 $session = $sessionStmt->fetch(PDO::FETCH_ASSOC);
 
 $publishMsg = null;
+$answerSyncWarning = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'publish_telegram') {
     $token = $_POST['csrf_token'] ?? '';
     if (!empty($token) && hash_equals($_SESSION['csrf_token'] ?? '', $token)) {
@@ -65,10 +66,15 @@ if (!$session) {
                 $botStmt->execute([$admin_id]);
                 $botRow = $botStmt->fetch(PDO::FETCH_ASSOC);
                 if ($botRow) {
-                    syncSessionPollAnswers($pdo, $session, $botRow, $token);
+                    if (!syncSessionPollAnswers($pdo, $session, $botRow, $token)) {
+                        $answerSyncWarning = 'Latest Telegram answers could not be synchronized. Refresh before relying on skipped counts.';
+                    }
                 }
             }
-        } catch (\Throwable $e) {}
+        } catch (\Throwable $e) {
+            error_log("Quiz result answer sync failed for session {$session_id}: " . $e->getMessage());
+            $answerSyncWarning = 'Latest Telegram answers could not be synchronized. Refresh before relying on skipped counts.';
+        }
     }
 
     $resultsStmt = $pdo->prepare("
@@ -77,11 +83,11 @@ if (!$session) {
                COALESCE(MAX(r.first_name), '') AS first_name,
                COALESCE(MAX(r.last_name), '') AS last_name,
                COUNT(*) AS answered_count,
-               SUM(r.is_correct = 1) AS correct_count,
-               SUM(r.is_correct = 0) AS wrong_count,
+               COALESCE(SUM(r.is_correct = 1), 0) AS correct_count,
+               COALESCE(SUM(r.is_correct = 0), 0) AS wrong_count,
                ROUND(
-                   (SUM(r.is_correct = 1) * ABS(COALESCE(s.correct_mark, 1.00))) -
-                   (SUM(r.is_correct = 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
+                   (COALESCE(SUM(r.is_correct = 1), 0) * ABS(COALESCE(s.correct_mark, 1.00))) -
+                   (COALESCE(SUM(r.is_correct = 0), 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
                    2
                ) AS score
         FROM tg_quiz_responses r
@@ -120,6 +126,11 @@ require_once __DIR__ . '/../includes/header.php';
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
   </div>
   <?php endif; ?>
+  <?php if ($answerSyncWarning): ?>
+  <div class="alert alert-warning" role="alert">
+    <i class="fa-solid fa-triangle-exclamation me-2"></i><?= htmlspecialchars($answerSyncWarning) ?>
+  </div>
+  <?php endif; ?>
 
   <?php if (!$session): ?>
   <div class="alert alert-danger">Quiz session not found.</div>
@@ -142,7 +153,9 @@ require_once __DIR__ . '/../includes/header.php';
             (int)$r['wrong_count'],
             $totalQ,
             $posMark,
-            $negMark
+            $negMark,
+            0.00,
+            (int)$r['answered_count']
         );
         if ($topScore === null || $m['final_score'] > $topScore) {
             $topScore = $m['final_score'];

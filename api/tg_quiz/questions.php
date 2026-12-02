@@ -77,6 +77,34 @@ function validateQuestion(array &$q, int $num): ?string {
     return null;
 }
 
+function questionImportDuplicateKey(string $questionText, string $optionA, string $optionB): string {
+    $values = [
+        rtrim(mb_strtolower($questionText, 'UTF-8')),
+        rtrim(mb_strtolower($optionA, 'UTF-8')),
+        rtrim(mb_strtolower($optionB, 'UTF-8')),
+    ];
+    return hash('sha256', serialize($values));
+}
+
+function insertQuestionImportBatch(PDO $pdo, array $rows): void {
+    if (!$rows) return;
+
+    $rowPlaceholders = array_fill(0, count($rows), '(?,?,?,?,?,?,?,?,?,?)');
+    $values = [];
+    foreach ($rows as $row) {
+        foreach ($row as $value) {
+            $values[] = $value;
+        }
+    }
+
+    $stmt = $pdo->prepare(
+        'INSERT INTO tg_quiz_questions ' .
+        '(quiz_set_id, question_number, question_text, option_a, option_b, option_c, option_d, correct_answer, explanation, time_limit) VALUES ' .
+        implode(',', $rowPlaceholders)
+    );
+    $stmt->execute($values);
+}
+
 function extractCorrectLetter(string $rawAns, string $optA, string $optB, string $optC, string $optD): string {
     $raw = cleanUtf8String($rawAns);
     if ($raw === '') return 'A';
@@ -784,27 +812,81 @@ switch ($action) {
 
             $pdo->beginTransaction();
             try {
+                $lockSet = $pdo->prepare("SELECT id FROM tg_quiz_sets WHERE id=? AND admin_id=? FOR UPDATE");
+                $lockSet->execute([$quiz_set_id, $admin_id]);
+                if (!$lockSet->fetchColumn()) {
+                    $pdo->rollBack();
+                    echo json_encode(['success'=>false,'message'=>'Quiz set not found'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                    break;
+                }
+
                 if ($upload_mode === 'replace') {
                     $pdo->prepare("DELETE FROM tg_quiz_questions WHERE quiz_set_id=?")->execute([$quiz_set_id]);
                     $startNum = 1;
+                    $seenQuestions = [];
                 } else {
                     $maxStmt = $pdo->prepare("SELECT MAX(question_number) FROM tg_quiz_questions WHERE quiz_set_id=?");
                     $maxStmt->execute([$quiz_set_id]);
                     $startNum = ((int)$maxStmt->fetchColumn()) + 1;
+
+                    $existingQuestions = $pdo->prepare("SELECT question_text, option_a, option_b FROM tg_quiz_questions WHERE quiz_set_id=?");
+                    $existingQuestions->execute([$quiz_set_id]);
+                    $seenQuestions = [];
+                    while ($existing = $existingQuestions->fetch(PDO::FETCH_ASSOC)) {
+                        $key = questionImportDuplicateKey($existing['question_text'], $existing['option_a'], $existing['option_b']);
+                        $seenQuestions[$key] = true;
+                    }
                 }
 
-                $ins = $pdo->prepare("INSERT INTO tg_quiz_questions (quiz_set_id, question_number, question_text, option_a, option_b, option_c, option_d, correct_answer, explanation, time_limit) VALUES (?,?,?,?,?,?,?,?,?,?)");
+                $packetLimitStmt = $pdo->query('SELECT @@max_allowed_packet');
+                $maxBatchBytes = min(4 * 1024 * 1024, max(1024, intdiv((int)$packetLimitStmt->fetchColumn(), 2)));
                 $imported = 0;
                 $failedRows = [];
+                $batchRows = [];
+                $batchBytes = 0;
                 foreach ($parsed['questions'] as $i => $q) {
-                    $dupCheck = $pdo->prepare("SELECT id FROM tg_quiz_questions WHERE quiz_set_id=? AND question_text=? AND option_a=? AND option_b=? LIMIT 1");
-                    $dupCheck->execute([$quiz_set_id, $q['question_text'], $q['option_a'], $q['option_b']]);
-                    if ($dupCheck->fetchColumn()) {
+                    $key = questionImportDuplicateKey($q['question_text'], $q['option_a'], $q['option_b']);
+                    if (isset($seenQuestions[$key])) {
                         $failedRows[] = 'Row ' . ($i + 2) . ': Duplicate question found in this quiz set.';
                         continue;
                     }
-                    $ins->execute([$quiz_set_id, $startNum + $imported, $q['question_text'], $q['option_a'], $q['option_b'], $q['option_c'], $q['option_d'], $q['correct_answer'], $q['explanation'], $q['time_limit']]);
+                    $seenQuestions[$key] = true;
+                    $insertRow = [
+                        $quiz_set_id,
+                        $startNum + $imported,
+                        $q['question_text'],
+                        $q['option_a'],
+                        $q['option_b'],
+                        $q['option_c'],
+                        $q['option_d'],
+                        $q['correct_answer'],
+                        $q['explanation'],
+                        $q['time_limit'],
+                    ];
+                    $rowBytes = 256;
+                    foreach ($insertRow as $value) {
+                        if (is_string($value)) $rowBytes += strlen($value);
+                    }
+
+                    if ($batchRows && (count($batchRows) >= 100 || $batchBytes + $rowBytes > $maxBatchBytes)) {
+                        insertQuestionImportBatch($pdo, $batchRows);
+                        $batchRows = [];
+                        $batchBytes = 0;
+                    }
+
+                    $batchRows[] = $insertRow;
+                    $batchBytes += $rowBytes;
                     $imported++;
+
+                    if (count($batchRows) >= 100 || $batchBytes >= $maxBatchBytes) {
+                        insertQuestionImportBatch($pdo, $batchRows);
+                        $batchRows = [];
+                        $batchBytes = 0;
+                    }
+                }
+
+                if ($batchRows) {
+                    insertQuestionImportBatch($pdo, $batchRows);
                 }
 
                 $pdo->prepare("UPDATE tg_quiz_sets SET total_questions=(SELECT COUNT(*) FROM tg_quiz_questions WHERE quiz_set_id=?) WHERE id=?")->execute([$quiz_set_id, $quiz_set_id]);

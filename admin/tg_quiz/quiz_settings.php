@@ -178,6 +178,36 @@ require_once __DIR__ . '/../includes/header.php';
                   </label>
                 </div>
                 <small class="text-muted">Automatically sends upcoming quiz announcement message before countdown starts.</small>
+                <div class="form-check form-switch mt-3">
+                  <input class="form-check-input" type="checkbox" id="shareGroupLink" checked>
+                  <label class="form-check-label fw-bold" for="shareGroupLink">
+                    📢 Share group link after every 10 questions
+                  </label>
+                </div>
+                <small class="text-muted">Uses the Telegram group invite link saved in Quiz Share settings. This can be turned off for each quiz.</small>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-bold" for="announcementText">Pre-Quiz Alert Message</label>
+                <textarea class="form-control" id="announcementText" rows="6" maxlength="3500">🔔 &lt;b&gt;UPCOMING QUIZ ALERT&lt;/b&gt;
+
+📚 &lt;b&gt;Quiz:&lt;/b&gt; {{quiz_title}}
+❓ &lt;b&gt;Questions:&lt;/b&gt; {{start_question}}–{{end_question}} ({{total_questions}} total)
+⏰ &lt;b&gt;Starts in {{countdown_seconds}} seconds!&lt;/b&gt;
+
+Get ready! The quiz will begin shortly.</textarea>
+                <small class="text-muted d-block mt-1">
+                  Placeholders: <code>{{quiz_title}}</code>, <code>{{chat_title}}</code>,
+                  <code>{{total_questions}}</code>, <code>{{start_question}}</code>,
+                  <code>{{end_question}}</code>, <code>{{countdown_seconds}}</code>.
+                  Telegram HTML formatting such as <code>&lt;b&gt;bold&lt;/b&gt;</code> is supported.
+                </small>
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" id="announcementSound" checked>
+                  <label class="form-check-label" for="announcementSound">
+                    🔔 Send as a normal notification (sound if allowed by Telegram chat settings)
+                  </label>
+                </div>
+                <small class="text-muted">Telegram does not allow bots to override a member's muted-chat or notification settings.</small>
               </div>
             </div>
           </div>
@@ -364,6 +394,9 @@ async function startQuiz() {
 
   const countdown = parseInt(document.getElementById('countdownSelect')?.value) || 0;
   const sendAnnounce = document.getElementById('sendAnnouncement')?.checked ? 1 : 0;
+  const shareGroupLink = document.getElementById('shareGroupLink')?.checked ? 1 : 0;
+  const announcementText = document.getElementById('announcementText').value;
+  const announcementSound = document.getElementById('announcementSound').checked ? 1 : 0;
 
   const fd = new FormData();
   fd.append('action','start'); fd.append('csrf_token',CSRF);
@@ -374,6 +407,9 @@ async function startQuiz() {
   fd.append('start_question', start_q); fd.append('end_question', end_q);
   fd.append('countdown', countdown);
   fd.append('send_announcement', sendAnnounce);
+  fd.append('share_group_link', shareGroupLink);
+  fd.append('announcement_text', announcementText);
+  fd.append('announcement_sound', announcementSound);
 
   const el = document.getElementById('launchResult');
   let res;
@@ -387,13 +423,21 @@ async function startQuiz() {
     return;
   }
 
-  el.innerHTML = `<div class="alert alert-${res.success?'success':'danger'} py-2">${res.message}</div>`;
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+  }[character]));
+  const announcementFailed = res.success && res.announcement && !res.announcement.success;
+  const alertHtml = `<div class="alert alert-${res.success?'success':'danger'} py-2">${escapeHtml(res.message || '')}</div>`;
+  const announcementHtml = announcementFailed
+    ? `<div class="alert alert-warning py-2">Quiz started, but the pre-alert was not sent: ${escapeHtml(res.announcement.message || 'Unknown Telegram error')}</div>`
+    : '';
+  el.innerHTML = alertHtml + announcementHtml;
 
   if (res.success) {
     btn.innerHTML = '<i class="fa-solid fa-check me-2"></i>Quiz Started!';
     setTimeout(() => {
       window.location.href = `quiz_live.php?session_id=${res.session_id}`;
-    }, 1000);
+    }, announcementFailed ? 3000 : 1000);
   } else {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-play me-2"></i>START QUIZ';

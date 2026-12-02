@@ -1,5 +1,6 @@
 /uploads/*
 !/uploads/.gitkeep
+/software_storage/
 /logs/*
 !/logs/.gitkeep
 .env

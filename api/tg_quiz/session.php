@@ -126,6 +126,9 @@ switch ($action) {
         $timer              = max(5, min(300, (int)($_POST['timer'] ?? 15)));
         $countdown          = isset($_POST['countdown']) ? max(0, min(300, (int)$_POST['countdown'])) : 30;
         $send_announcement  = !empty($_POST['send_announcement']) && $_POST['send_announcement'] !== '0' && $_POST['send_announcement'] !== 'false';
+        $announcement_text  = trim((string)($_POST['announcement_text'] ?? ''));
+        $announcement_sound = !isset($_POST['announcement_sound']) || !in_array(strtolower((string)$_POST['announcement_sound']), ['0', 'false', 'off'], true);
+        $share_group_link   = !isset($_POST['share_group_link']) || !in_array(strtolower((string)$_POST['share_group_link']), ['0', 'false', 'off'], true);
         $correct_mark       = round((float)($_POST['correct_mark'] ?? 1), 2);
         $wrong_mark         = round((float)($_POST['wrong_mark'] ?? -0.25), 2);
         $order              = ($_POST['question_order'] ?? 'original') === 'random' ? 'random' : 'original';
@@ -139,6 +142,10 @@ switch ($action) {
         }
         if ($correct_mark < 0 || $correct_mark > 1000 || $wrong_mark > 0 || $wrong_mark < -1000) {
             echo json_encode(['success' => false, 'message' => 'Marks must be between 0 and 1000; wrong-answer marks must be between -1000 and 0'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            break;
+        }
+        if (mb_strlen($announcement_text, 'UTF-8') > 3500) {
+            echo json_encode(['success' => false, 'message' => 'Pre-alert template must be 3500 characters or fewer'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
             break;
         }
 
@@ -213,26 +220,32 @@ switch ($action) {
                 (quiz_set_id, admin_id, chat_id, chat_title, title, status,
                  total_questions, current_question, questions_sent, question_order,
                  question_ids_json, timer_seconds, countdown_seconds, countdown_ends_at,
-                 correct_mark, wrong_mark, start_question, end_question, start_time, next_question_at)
+                 correct_mark, wrong_mark, start_question, end_question, start_time, next_question_at,
+                 announcement_text, announcement_sound, share_group_link)
             VALUES
                 (?, ?, ?, ?, ?, ?,
                  ?, 0, 0, ?,
                  ?, ?, ?, ?,
-                 ?, ?, ?, ?, ?, ?)
+                 ?, ?, ?, ?, ?, ?,
+                 ?, ?, ?)
         ");
         $ins->execute([
             $quiz_set_id, $admin_id, $chat_id, $chatRow['chat_title'], $title, $initialStatus,
             $total, $order, json_encode(array_values($filtered)), $timer, $countdown, $countdownEndsAt,
-            $correct_mark, $wrong_mark, $start_q, $end_q, $nowDt, $nextQuestionAt
+            $correct_mark, $wrong_mark, $start_q, $end_q, $nowDt, $nextQuestionAt,
+            $announcement_text !== '' ? $announcement_text : null, $announcement_sound ? 1 : 0,
+            $share_group_link ? 1 : 0
         ]);
         $session_id = (int)$pdo->lastInsertId();
 
         // 1. Send Pre-Quiz Announcement Alert if requested
+        $announcementResult = null;
         if ($send_announcement) {
             try {
-                sendTelegramQuizAnnouncement($pdo, $session_id);
+                $announcementResult = sendTelegramQuizAnnouncement($pdo, $session_id);
             } catch (\Throwable $e) {
                 error_log("Pre-quiz announcement error: " . $e->getMessage());
+                $announcementResult = ['success' => false, 'message' => 'Could not send pre-alert. Check the server log.'];
             }
         }
 
@@ -264,7 +277,8 @@ switch ($action) {
             'session_id'  => $session_id,
             'status'      => $initialStatus,
             'countdown'   => $countdown,
-            'dispatch'    => $dispatchRes
+            'dispatch'    => $dispatchRes,
+            'announcement'=> $announcementResult
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         break;
 
@@ -643,11 +657,11 @@ switch ($action) {
                    COALESCE(MAX(r.first_name), '') AS first_name,
                    COALESCE(MAX(r.last_name), '') AS last_name,
                    COUNT(*) AS answered_count,
-                   SUM(r.is_correct = 1) AS correct_count,
-                   SUM(r.is_correct = 0) AS wrong_count,
+                   COALESCE(SUM(r.is_correct = 1), 0) AS correct_count,
+                   COALESCE(SUM(r.is_correct = 0), 0) AS wrong_count,
                    ROUND(
-                       (SUM(r.is_correct = 1) * ABS(COALESCE(s.correct_mark, 1.00))) -
-                       (SUM(r.is_correct = 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
+                       (COALESCE(SUM(r.is_correct = 1), 0) * ABS(COALESCE(s.correct_mark, 1.00))) -
+                       (COALESCE(SUM(r.is_correct = 0), 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
                        2
                    ) AS score
             FROM tg_quiz_responses r
@@ -669,7 +683,9 @@ switch ($action) {
                 (int)$res['wrong_count'],
                 $totalQ,
                 $posMark,
-                $negMark
+                $negMark,
+                0.00,
+                (int)$res['answered_count']
             );
             $res['attempted']      = $metrics['attempted'];
             $res['skipped']        = $metrics['skipped'];

@@ -41,7 +41,7 @@ function syncSessionPollAnswers(PDO $pdo, array $session, array $bot, string $to
             if (!empty($updates['description'])) {
                 error_log("syncSessionPollAnswers notice: " . $updates['description']);
             }
-            break;
+            return false;
         }
 
         $resultList = $updates['result'] ?? [];
@@ -68,7 +68,7 @@ function syncSessionPollAnswers(PDO $pdo, array $session, array $bot, string $to
         }
     } while ($receivedCount === 100 && $batchCount < $maxBatches);
 
-    return true;
+    return $receivedCount < 100;
 }
 
 /**
@@ -159,13 +159,20 @@ function finalizeTelegramQuiz(PDO $pdo, int $sessionId, bool $force = false): ar
 
     try {
         // Attempt polling sync (safely handled: in webhook mode, 409 is treated as normal)
+        $answersSynced = false;
         try {
-            syncSessionPollAnswers($pdo, $session, [
+            $answersSynced = syncSessionPollAnswers($pdo, $session, [
                 'id'             => $session['bot_id'] ?? 0,
                 'last_update_id' => $session['last_update_id'] ?? 0,
             ], $token);
         } catch (\Throwable $e) {
             error_log("Notice during poll answers sync for session {$sessionId}: " . $e->getMessage());
+        }
+        if (!$answersSynced) {
+            $message = 'Could not sync the latest poll answers before publishing results';
+            $pdo->prepare("UPDATE tg_quiz_sessions SET results_claimed_at = NULL, error_message = ? WHERE id = ?")
+                ->execute([$message, $sessionId]);
+            return ['success' => false, 'message' => $message];
         }
 
         // Calculate participant scores from tg_quiz_responses using standardized formula
@@ -175,11 +182,11 @@ function finalizeTelegramQuiz(PDO $pdo, int $sessionId, bool $force = false): ar
                    COALESCE(MAX(r.first_name), '') AS first_name,
                    COALESCE(MAX(r.last_name), '') AS last_name,
                    COUNT(*) AS answered_count,
-                   SUM(r.is_correct = 1) AS correct_count,
-                   SUM(r.is_correct = 0) AS wrong_count,
+                   COALESCE(SUM(r.is_correct = 1), 0) AS correct_count,
+                   COALESCE(SUM(r.is_correct = 0), 0) AS wrong_count,
                    ROUND(
-                       (SUM(r.is_correct = 1) * ABS(COALESCE(s.correct_mark, 1.00))) -
-                       (SUM(r.is_correct = 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
+                       (COALESCE(SUM(r.is_correct = 1), 0) * ABS(COALESCE(s.correct_mark, 1.00))) -
+                       (COALESCE(SUM(r.is_correct = 0), 0) * ABS(COALESCE(s.wrong_mark, 0.25))),
                        2
                    ) AS score
             FROM tg_quiz_responses r
@@ -227,7 +234,9 @@ function finalizeTelegramQuiz(PDO $pdo, int $sessionId, bool $force = false): ar
                     (int)$result['wrong_count'],
                     $totalQuestions,
                     $correctMark,
-                    $wrongMark
+                    $wrongMark,
+                    0.00,
+                    (int)$result['answered_count']
                 );
 
                 $scoreVal    = number_format($metrics['final_score'], 2);

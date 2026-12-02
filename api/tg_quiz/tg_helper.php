@@ -202,6 +202,9 @@ if (!function_exists('ensureTgTablesExist')) {
                     `last_telegram_status_text` TEXT DEFAULT NULL,
                     `last_telegram_update` DATETIME DEFAULT NULL,
                     `announcement_sent_at` DATETIME DEFAULT NULL,
+                    `announcement_text` TEXT DEFAULT NULL,
+                    `announcement_sound` TINYINT(1) NOT NULL DEFAULT 1,
+                    `share_group_link` TINYINT(1) NOT NULL DEFAULT 1,
                     `results_announced_at` DATETIME DEFAULT NULL,
                     `error_message` TEXT DEFAULT NULL,
                     `start_time` DATETIME DEFAULT NULL,
@@ -286,6 +289,9 @@ if (!function_exists('ensureTgTablesExist')) {
                 ['tg_bots', 'last_update_id', 'BIGINT NOT NULL DEFAULT 0'],
                 ['tg_quiz_sessions', 'current_question_id', 'INT UNSIGNED NULL'],
                 ['tg_quiz_sessions', 'remaining_time', 'INT UNSIGNED DEFAULT 0'],
+                ['tg_quiz_sessions', 'announcement_text', 'TEXT NULL'],
+                ['tg_quiz_sessions', 'announcement_sound', 'TINYINT(1) NOT NULL DEFAULT 1'],
+                ['tg_quiz_sessions', 'share_group_link', 'TINYINT(1) NOT NULL DEFAULT 1'],
                 ['tg_quiz_sessions', 'results_claimed_at', 'DATETIME NULL'],
                 ['tg_quiz_sessions', 'results_announced_at', 'DATETIME NULL'],
             ];
@@ -503,6 +509,52 @@ function sendQuizPoll(string $token, $chat_id, array $q, int $timerSeconds = 0, 
 }
 
 /**
+ * Send the configured Telegram group link after each tenth sent question.
+ */
+function sendTelegramQuizGroupLinkIfDue(PDO $pdo, array $session, string $token, int $sentQuestionCount): ?array {
+    if (empty($session['share_group_link']) || $sentQuestionCount < 1 || $sentQuestionCount % 10 !== 0) {
+        return null;
+    }
+
+    $promo = getTelegramPromoSettings($pdo);
+    $groupLink = trim((string)($promo['group_link'] ?? ''));
+    $linkParts = parse_url($groupLink);
+    if (
+        !$linkParts
+        || strtolower((string)($linkParts['scheme'] ?? '')) !== 'https'
+        || strtolower((string)($linkParts['host'] ?? '')) !== 't.me'
+        || empty($linkParts['path'])
+    ) {
+        return ['success' => false, 'message' => 'Configured Telegram group link is invalid'];
+    }
+
+    $groupName = trim((string)($promo['group_name'] ?? ''));
+    if ($groupName === '') {
+        $groupName = 'our Telegram group';
+    }
+
+    $text = "📢 <b>Join our Telegram group!</b>\n"
+        . '<a href="' . htmlspecialchars($groupLink, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">'
+        . escapeTelegramHtml($groupName)
+        . '</a>';
+    $result = callTelegramAPI($token, 'sendMessage', [
+        'chat_id' => $session['chat_id'],
+        'text' => $text,
+        'parse_mode' => 'HTML',
+        'disable_web_page_preview' => true,
+    ]);
+
+    if (!empty($result['ok'])) {
+        return ['success' => true, 'message' => 'Group link sent'];
+    }
+
+    return [
+        'success' => false,
+        'message' => (string)($result['description'] ?? 'Telegram rejected the group-link message'),
+    ];
+}
+
+/**
  * Dispatch Next Due Question for a Session
  * Thread-safe: Atomically claims the turn so multiple drivers / workers
  * NEVER send duplicate questions.
@@ -713,6 +765,18 @@ function dispatchSessionQuestion(PDO $pdo, int $session_id, bool $force = false)
                 error_log("Notice: Telegram live status sync in dispatch: " . $e->getMessage());
             }
 
+            $sentQuestionCount = (int)($session['questions_sent'] ?? $current_q) + 1;
+            $groupLinkAnnouncement = null;
+            try {
+                $groupLinkAnnouncement = sendTelegramQuizGroupLinkIfDue($pdo, $session, $token, $sentQuestionCount);
+                if ($groupLinkAnnouncement !== null && empty($groupLinkAnnouncement['success'])) {
+                    error_log("Quiz group-link announcement failed for session {$session_id}: " . $groupLinkAnnouncement['message']);
+                }
+            } catch (\Throwable $e) {
+                error_log("Quiz group-link announcement error for session {$session_id}: " . $e->getMessage());
+                $groupLinkAnnouncement = ['success' => false, 'message' => 'Could not send the group-link message'];
+            }
+
             return [
                 'success'         => true,
                 'status'          => 'sent',
@@ -721,6 +785,7 @@ function dispatchSessionQuestion(PDO $pdo, int $session_id, bool $force = false)
                 'poll_id'         => $poll_id,
                 'is_completed'    => false,
                 'awaiting_results' => $is_final,
+                'group_link_announcement' => $groupLinkAnnouncement,
                 'message'         => "Question {$displayQNum} of {$displayTotalQ} sent to Telegram!"
             ];
         } catch (PDOException $e) {
@@ -901,6 +966,7 @@ if (!function_exists('calculateCandidateQuizScore')) {
      * @param float $correctMark    Positive marks per correct answer (e.g. 1.00)
      * @param float $wrongMark      Negative penalty per wrong answer (can be 0.25 or -0.25, normalized via abs())
      * @param float $skippedMark    Marks for skipped questions (defaults to 0.00)
+     * @param int|null $answeredCount Number of stored answers, when available
      * @return array
      */
     function calculateCandidateQuizScore(
@@ -909,7 +975,8 @@ if (!function_exists('calculateCandidateQuizScore')) {
         int $totalQuestions,
         float $correctMark = 1.00,
         float $wrongMark = 0.25,
-        float $skippedMark = 0.00
+        float $skippedMark = 0.00,
+        ?int $answeredCount = null
     ): array {
         $posMark  = abs((float)$correctMark);
         $negMark  = abs((float)$wrongMark);
@@ -918,7 +985,7 @@ if (!function_exists('calculateCandidateQuizScore')) {
         $totalQ    = max(0, $totalQuestions);
         $correct   = max(0, $correctCount);
         $wrong     = max(0, $wrongCount);
-        $attempted = $correct + $wrong;
+        $attempted = max($correct + $wrong, max(0, $answeredCount ?? 0));
         $skipped   = max(0, $totalQ - $attempted);
 
         // Core score calculation
@@ -957,7 +1024,7 @@ if (!function_exists('recordTelegramPollAnswer')) {
      *
      * @param PDO   $pdo
      * @param array $answer Telegram poll_answer payload
-     * @return bool True if recorded or handled, false on failure
+     * @return bool True if recorded or handled, false if the poll is not mapped
      */
     function recordTelegramPollAnswer(PDO $pdo, array $answer): bool {
         $pollId = (string)($answer['poll_id'] ?? '');
@@ -982,8 +1049,13 @@ if (!function_exists('recordTelegramPollAnswer')) {
                 ORDER BY l.id DESC
                 LIMIT 1
             ");
-            $qStmt->execute([$pollId]);
-            $question = $qStmt->fetch(PDO::FETCH_ASSOC);
+            $question = false;
+            for ($attempt = 0; $attempt < 6; $attempt++) {
+                $qStmt->execute([$pollId]);
+                $question = $qStmt->fetch(PDO::FETCH_ASSOC);
+                if ($question) break;
+                if ($attempt < 5) usleep(100000);
+            }
 
             if (!$question) {
                 return false;
@@ -1047,7 +1119,7 @@ if (!function_exists('recordTelegramPollAnswer')) {
             ]);
         } catch (\Throwable $e) {
             error_log("recordTelegramPollAnswer error: " . $e->getMessage());
-            return false;
+            throw $e;
         }
     }
 }
@@ -1080,25 +1152,36 @@ if (!function_exists('sendTelegramQuizAnnouncement')) {
             return ['success' => false, 'message' => 'Bot token not available'];
         }
 
-        $titleHtml = htmlspecialchars((string)($session['title'] ?: 'Telegram Quiz'));
+        $title = (string)($session['title'] ?: 'Telegram Quiz');
         $totalQ = max(1, (int)$session['total_questions']);
         $startQ = (int)($session['start_question'] ?? 1);
         $endQ   = !empty($session['end_question']) ? (int)$session['end_question'] : ($startQ + $totalQ - 1);
+        $template = trim((string)($session['announcement_text'] ?? ''));
+        if ($template === '') {
+            $template = "🔔 <b>UPCOMING QUIZ ALERT</b>\n\n"
+                . "📚 <b>Quiz:</b> {{quiz_title}}\n"
+                . "❓ <b>Questions:</b> {{start_question}}–{{end_question}} ({{total_questions}} total)\n"
+                . "⏰ <b>Starts in {{countdown_seconds}} seconds!</b>\n\n"
+                . "Get ready! The quiz will begin shortly.";
+        }
 
-        $qInfo = ($startQ > 1 || (!empty($session['end_question']) && $endQ !== $totalQ))
-            ? "📝 <b>Questions:</b> #{$startQ} to #{$endQ} ({$totalQ} Questions)\n"
-            : "📝 <b>Total Questions:</b> {$totalQ}\n";
-
-        $msg = "🔔 <b>UPCOMING QUIZ ALERT</b>\n\n"
-             . "📚 <b>Quiz:</b> {$titleHtml}\n"
-             . $qInfo
-             . "⏰ <b>Quiz Starting Soon!</b>\n\n"
-             . "Get ready! The quiz will begin shortly.";
+        $msg = strtr($template, [
+            '{{quiz_title}}'       => htmlspecialchars($title, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+            '{{total_questions}}'  => (string)$totalQ,
+            '{{start_question}}'   => (string)$startQ,
+            '{{end_question}}'     => (string)$endQ,
+            '{{countdown_seconds}}'=> (string)max(0, (int)($session['countdown_seconds'] ?? 0)),
+            '{{chat_title}}'       => htmlspecialchars((string)($session['chat_title'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
+        ]);
+        if (mb_strlen($msg, 'UTF-8') > 4096) {
+            return ['success' => false, 'message' => 'Pre-alert message is too long after placeholders are filled (maximum 4096 characters).'];
+        }
 
         $res = callTelegramAPI($token, 'sendMessage', [
-            'chat_id'    => $session['chat_id'],
-            'text'       => $msg,
-            'parse_mode' => 'HTML',
+            'chat_id'             => $session['chat_id'],
+            'text'                => $msg,
+            'parse_mode'          => 'HTML',
+            'disable_notification'=> empty($session['announcement_sound']),
         ]);
 
         if (!empty($res['ok'])) {

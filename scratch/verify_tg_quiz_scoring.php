@@ -30,7 +30,13 @@ echo "Attempted: {$r3['attempted']}, Skipped: {$r3['skipped']}, Score: {$r3['fin
 $p3 = ($r3['attempted'] === 25 && $r3['skipped'] === 25 && $r3['final_score'] == 18.75);
 echo "Status: " . ($p3 ? "PASS" : "FAIL") . "\n\n";
 
-if ($p1 && $p2 && $p3) {
+$r4 = calculateCandidateQuizScore(2, 1, 10, 1.0, 0.25, 0.0, 5);
+echo "Case 4 (5 saved answers, two without correctness flags, out of 10):\n";
+echo "Attempted: {$r4['attempted']}, Skipped: {$r4['skipped']} (Expected: 5 attempted, 5 skipped)\n";
+$p4 = ($r4['attempted'] === 5 && $r4['skipped'] === 5);
+echo "Status: " . ($p4 ? "PASS" : "FAIL") . "\n\n";
+
+if ($p1 && $p2 && $p3 && $p4) {
     echo ">> ALL TELEGRAM QUIZ SCORING CASES PASSED!\n";
 } else {
     echo ">> SOME TELEGRAM QUIZ SCORING CASES FAILED!\n";
